@@ -87,7 +87,7 @@ class Setting(Declaration, Generic[Value]):
     def _get_settings(self, instance: Any) -> dict[str, Any]:
         settings = instance.raw if self.group is None else instance.raw[self.group]
         if self.key not in settings:
-            raise InvalidValueError(f'{self.key} is unavailable here')
+            raise InvalidValueError(f'{self.key} is unavailable on {type(instance).__name__}')
         return settings
 
     @overload
@@ -357,13 +357,13 @@ class LoopWindow(Declaration):
             (self.end.key, 'Loop end', stored_end, 1, self.no_end - 1),
         ):
             try:
-                validate_integer(label, value, minimum, maximum)
+                validate_integer(label, value, minimum, maximum, unit='ticks')
             except InvalidValueError as error:
                 raise LoopBoundaryError(field, str(error)) from error
             if min(value, duration) % self.step_in_ticks:
-                raise LoopBoundaryError(field, f'{label} must fall on a sixteenth note')
+                raise LoopBoundaryError(field, f'{label} at tick {value} must fall on a sixteenth note (every {self.step_in_ticks} ticks)')
         if stored_end <= start:
-            raise LoopBoundaryError(self.end.key, 'Loop end must follow the start')
+            raise LoopBoundaryError(self.end.key, f'Loop end at tick {stored_end} must be later than the start at tick {start}')
         return end
 
     def iter_faults(self, record: dict[str, Any], context: RecordContext) -> Iterable[Fault]:

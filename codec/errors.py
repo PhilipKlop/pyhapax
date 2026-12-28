@@ -1,5 +1,3 @@
-import json
-
 from ..errors import HapaxError
 
 
@@ -24,4 +22,6 @@ class FormatError(CodecError):
         return self
 
     def __str__(self):
-        return '%s %s' % (self.refusal, json.dumps(self.values, default=str))
+        from .hapaxformat.diagnostics import format_error
+
+        return format_error(self)

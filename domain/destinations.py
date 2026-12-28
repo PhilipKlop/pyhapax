@@ -51,7 +51,14 @@ def create_destination(destination_type, fields):
         raise InvalidValueError(f'Unsupported automation destination {destination_type!r}')
     parts = DESTINATION_PARTS[destination_type]
     if parts.keys() != fields.keys():
-        raise InvalidValueError(f'{destination_type} expects {list(parts)}')
+        missing = sorted(parts.keys() - fields.keys())
+        extra = sorted(fields.keys() - parts.keys())
+        problems = []
+        if missing:
+            problems.append('missing ' + ', '.join(missing))
+        if extra:
+            problems.append('unexpected ' + ', '.join(extra))
+        raise InvalidValueError(f'Invalid {destination_type} destination fields ({", ".join(problems)})')
     for key, must_be in parts.items():
         must_be.accept(key, fields[key])
     if destination_type == 'NRPN' and fields['bits'] not in (7, 14):
@@ -69,7 +76,7 @@ def get_destination_value_rule(destination: dict[str, Any]) -> IntegerRange:
     if target == 'NRPN' and destination.get('bits') == 14:
         target = HIGH_RESOLUTION_NRPN
     if target not in DESTINATION_VALUES:
-        raise InvalidValueError('Unknown automation destination')
+        raise InvalidValueError(f'Unknown automation destination {target!r}')
     return DESTINATION_VALUES[target]
 
 

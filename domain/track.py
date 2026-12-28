@@ -177,12 +177,12 @@ class Track(TrackSettings):
                     Hit.pitch.check(lanes[index].note, hit.transpose)
                 except InvalidValueError as error:
                     raise InvalidValueError(
-                        f'Invalid pitch in pattern {pattern.number}, lane {index}'
+                        f'Invalid pitch in pattern {pattern.number}, lane {index}. {error}'
                     ) from error
 
     def set_type(self, track_type):
         if track_type not in TRACK_TYPES:
-            raise InvalidValueError('Expected POLY, DRUM, AFTR or MPE')
+            raise InvalidValueError(f'Unknown track type {track_type!r}. Choose POLY, DRUM, AFTR or MPE')
         if self.type == track_type:
             return
         if track_type == DRUM:
@@ -204,8 +204,10 @@ class Track(TrackSettings):
         routing.set_midi_input(self, port, channel, cable=cable)
 
     def set_mpe_zone(self, zone, member_channels):
-        if self.type != MPE or zone not in ('LOWER', 'UPPER'):
-            raise InvalidValueError('Select LOWER or UPPER on an MPE track')
+        if self.type != MPE:
+            raise InvalidValueError(f'Track {self.number} is a {self.type} track. Only MPE tracks have zones')
+        if zone not in ('LOWER', 'UPPER'):
+            raise InvalidValueError(f'Unknown MPE zone {zone!r}. Choose LOWER or UPPER')
         validate_integer('Member channels', member_channels, 1, 15)
         routing.update_mpe_zones(self.project)
         for output in self.project.raw['outputs']:

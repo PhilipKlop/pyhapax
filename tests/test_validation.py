@@ -30,6 +30,35 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(issubclass(InvalidValueError, DomainError))
         self.assertTrue(issubclass(CapacityError, DomainError))
 
+    def test_transposition_errors_distinguish_the_interval_from_the_resulting_pitch(self):
+        note = self.pattern.add_note(126, position_in_ticks=0)
+        with self.assertRaisesRegex(InvalidValueError, 'Transposition.*-127 and 127 semitones.*128'):
+            self.pattern.transpose(128)
+        with self.assertRaisesRegex(InvalidValueError, r'MIDI note 126.*\+2 semitones.*128.*0 to 127'):
+            self.pattern.transpose(2)
+        self.assertEqual(note.pitch, 126)
+
+    def test_edit_errors_identify_units_and_choices(self):
+        with self.assertRaisesRegex(InvalidValueError, 'Loop end.*97.*48 ticks'):
+            self.pattern.set_loop(end_in_ticks=97)
+        with self.assertRaisesRegex(InvalidValueError, r'Elasticity.*0\.01%.*655\.35%.*Got 0'):
+            self.track.elasticity = 0
+        with self.assertRaisesRegex(InvalidValueError, 'MIN DORAN.*MIN DORIAN'):
+            self.project.scale = 'MIN DORAN'
+        with self.assertRaisesRegex(InvalidValueError, 'MIDI input.*C.*A, B, USB DEVICE, USB HOST'):
+            self.track.set_midi_input('C')
+        with self.assertRaisesRegex(InvalidValueError, 'Live jump in semitones.*20.*8, 12, 16'):
+            self.track.live_jump = 20
+        with self.assertRaisesRegex(InvalidValueError, 'muted.*True, False.*yes'):
+            self.track.muted = 'yes'
+
+    def test_format_errors_display_the_same_message_as_the_cli(self):
+        with self.assertRaises(codec.FormatError) as failure:
+            codec.encode_project_files({'format': 'other'})
+        self.assertEqual(str(failure.exception), codec.format_error(failure.exception))
+        self.assertIn('"hapaxOS project"', str(failure.exception))
+        self.assertIn('"other"', str(failure.exception))
+
     def test_invalid_document_structure(self):
         document = self.project.to_dict()
         for content in (None, {}, {'versions': {}}, {'versions': [], 'content': {}}):

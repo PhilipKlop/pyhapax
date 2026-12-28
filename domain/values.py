@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Collection
 from dataclasses import dataclass
 from typing import Any, Generic, Protocol, TypeVar
 
@@ -12,6 +12,7 @@ from ..definitions.catalog import (
     read_stored_number,
 )
 from .errors import InvalidValueError
+from .names import describe_choices
 from .numbers import is_integer, is_number, validate_integer
 from .timing import convert_units
 
@@ -45,15 +46,15 @@ def find_acceptance_fault(rule: ValueRule[Any], label: str, value: Any) -> str |
     return None
 
 
-def validate_boolean(value: Any) -> bool:
+def validate_boolean(value: Any, label: str) -> bool:
     if not isinstance(value, bool):
-        raise InvalidValueError('Expected True or False')
+        raise InvalidValueError(f'{label} must be True or False. Got {value!r}')
     return value
 
 
-def validate_choice(label: str, value: Value, choices: Iterable[Any]) -> Value:
+def validate_choice(label: str, value: Value, choices: Collection[Any]) -> Value:
     if isinstance(value, bool) or value not in choices:
-        raise InvalidValueError(f'Invalid {label} {value!r}')
+        raise InvalidValueError(f'{label} does not accept {value!r}. {describe_choices(value, choices)}')
     return value
 
 
@@ -65,7 +66,7 @@ class IntegerRange:
     def accept(self, label: str, value: Any) -> int:
         if self.minimum is None or self.maximum is None:
             if not is_integer(value):
-                raise InvalidValueError(f'{label} must be an integer')
+                raise InvalidValueError(f'{label} must be an integer. Got {value!r}')
             return value
         return validate_integer(label, value, self.minimum, self.maximum)
 
@@ -128,11 +129,16 @@ class FixedPoint:
     parts_name: str
 
     def accept(self, label: str, value: Any) -> float:
-        parts = convert_units(value, self.parts_per_unit, self.parts_name)
-        return (
-            validate_integer(f'{label} in {self.parts_name}', parts, self.minimum, self.maximum)
-            / self.parts_per_unit
-        )
+        try:
+            parts = convert_units(value, self.parts_per_unit, self.parts_name)
+            return validate_integer(label, parts, self.minimum, self.maximum) / self.parts_per_unit
+        except InvalidValueError:
+            minimum = self.minimum / self.parts_per_unit
+            maximum = self.maximum / self.parts_per_unit
+            raise InvalidValueError(
+                f'{label} must be between {minimum:g}% and {maximum:g}% '
+                f'in increments of {1 / self.parts_per_unit:g}%. Got {value!r}'
+            ) from None
 
     def find_fault(self, label: str, value: Any) -> str | None:
         return find_acceptance_fault(self, label, value) if is_number(value) else find_boolean_fault(value)
@@ -159,7 +165,7 @@ class NamedChoice:
     def find_fault(self, label: str, value: Any) -> str | None:
         if value is None or isinstance(value, str) or self.has_named_value(value):
             return None
-        return f'must use a named choice from {self.table}, got {read_stored_number(value)!r}'
+        return f'has unknown code {read_stored_number(value)!r}. {describe_choices(value, self.choices)}'
 
 
 @dataclass(frozen=True)
@@ -180,8 +186,9 @@ class IntegerOrNamedChoice:
         return (*range(self.count), *list_names(get_table(self.table)))
 
     def accept(self, label: str, value: Any) -> int:
-        choices = self.choices
-        return validate_choice(label, validate_integer(label, value, 0, max(choices)), choices)
+        if not is_integer(value):
+            raise InvalidValueError(f'{label} must be an integer. Got {value!r}. {describe_choices(value, self.choices)}')
+        return validate_choice(label, value, self.choices)
 
     def find_fault(self, label: str, value: Any) -> str | None:
         names = get_table(self.table)
@@ -218,7 +225,7 @@ class OrText(Generic[Value]):
 @dataclass(frozen=True)
 class Boolean:
     def accept(self, label: str, value: Any) -> bool:
-        return validate_boolean(value)
+        return validate_boolean(value, label)
 
     def find_fault(self, label: str, value: Any) -> str | None:
         return None
@@ -231,7 +238,12 @@ class Switch:
     def accept(self, label: str, value: Any) -> bool | int:
         if isinstance(value, bool):
             return value
-        return validate_integer('Switch code', value, 0, self.maximum)
+        try:
+            return validate_integer(label, value, 0, self.maximum)
+        except InvalidValueError:
+            raise InvalidValueError(
+                f'{label} must be True, False or an integer from 0 to {self.maximum}. Got {value!r}'
+            ) from None
 
     def find_fault(self, label: str, value: Any) -> str | None:
         if is_integer(value) and value > self.maximum:
@@ -242,10 +254,13 @@ class Switch:
 @dataclass(frozen=True)
 class Latin1Text:
     def accept(self, label: str, value: Any) -> str:
-        if not isinstance(value, str) or any(
-            ord(character) > 255 or character == '\x00' for character in value
-        ):
-            raise InvalidValueError('Use Latin-1 text without embedded zero bytes')
+        if not isinstance(value, str):
+            raise InvalidValueError(f'{label} must be text. Got {value!r}')
+        for index, character in enumerate(value):
+            if character == '\x00':
+                raise InvalidValueError(f'Remove the zero byte at index {index} from {label}')
+            if ord(character) > 255:
+                raise InvalidValueError(f'{label} contains {character!r} at index {index}. Use a Latin-1 character')
         return value
 
     def find_fault(self, label: str, value: Any) -> str | None:
@@ -257,7 +272,7 @@ class Float32Percent:
     def accept(self, label: str, value: Any) -> float:
         largest = float.fromhex('0x1.fffffep+127') * 100
         if not is_number(value) or not -largest <= value <= largest:
-            raise InvalidValueError(f'{label} must fit in a finite 32-bit float after conversion from percent')
+            raise InvalidValueError(f'{label} must be a finite percentage between {-largest:g} and {largest:g}. Got {value!r}')
         return float(value)
 
     def find_fault(self, label: str, value: Any) -> str | None:
@@ -272,7 +287,7 @@ class Tempo:
     def accept(self, label: str, value: Any) -> float:
         if not is_number(value) or not self.minimum <= value <= self.maximum or round(value, 1) != value:
             raise InvalidValueError(
-                f'Tempo must be {self.minimum} to {self.maximum} BPM in increments of 0.1'
+                f'Tempo must be {self.minimum} to {self.maximum} BPM in increments of 0.1. Got {value!r}'
             )
         return float(value)
 

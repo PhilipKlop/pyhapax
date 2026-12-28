@@ -304,9 +304,9 @@ class Pattern(PatternSettings, EventTransforms):
         return target
 
     def resize(self, *, length_in_sixteenth_notes=None, length_in_beats=None, length_in_bars=None):
+        if sum(value is not None for value in (length_in_sixteenth_notes, length_in_beats, length_in_bars)) != 1:
+            raise InvalidValueError('Specify pattern length in exactly one unit (bars, beats or sixteenth notes)')
         if length_in_bars is not None:
-            if length_in_sixteenth_notes is not None or length_in_beats is not None:
-                raise InvalidValueError('Specify length in exactly one unit')
             self.length_in_sixteenth_notes = convert_units(
                 length_in_bars, self.project.sixteenth_notes_per_bar, 'sixteenth notes'
             )
@@ -371,8 +371,8 @@ class Pattern(PatternSettings, EventTransforms):
             end_in_sixteenth_notes,
             end_in_beats,
         )
-        validate_integer('Start', start, 0, self.length_in_ticks - 1)
-        validate_integer('End', end, start + 1, self.length_in_ticks)
+        validate_integer('Selection start in ticks', start, 0, self.length_in_ticks - 1)
+        validate_integer('Selection end in ticks', end, start + 1, self.length_in_ticks)
         validate_integer('Minimum velocity', min_velocity, *MIDI_DATA_LIMITS)
         validate_integer('Maximum velocity', max_velocity, min_velocity, MIDI_DATA_LIMITS[1])
         if lane is not None:

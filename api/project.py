@@ -2,8 +2,7 @@ import os
 
 from .codec import conversion
 from .codec.panel import Panel
-from .domain.errors import InvalidValueError
-from .domain.names import validate_name
+from .domain.names import validate_project_folder_name
 from .domain.project import ProjectEditor
 from .storage import ProjectData
 
@@ -40,10 +39,5 @@ class Project(ProjectEditor):
         return conversion.export_project_document(self._data.files)
 
     def save(self, folder, report_warning=None):
-        name = validate_name('a project name', os.path.basename(os.path.normpath(folder)))
-        if name.endswith(' '):
-            raise InvalidValueError(
-                "a project folder's name does not end in a space: FatFs drops trailing spaces, so hapaxOS "
-                'saves a project named %r in the folder %r' % (name, name.rstrip(' '))
-            )
+        validate_project_folder_name(os.path.basename(os.path.normpath(folder)))
         conversion.save_project_files(folder, self._data.files, report_warning)

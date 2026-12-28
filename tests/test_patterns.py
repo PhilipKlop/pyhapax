@@ -200,7 +200,7 @@ class PatternsTests(EditingCase):
         self.track.set_type('AFTR')
         note = self.pattern.add_note(48, position_in_ticks=0)
         note.set_expression_curve('pressure', [(0, 10), (12, 100)])
-        with self.assertRaises(DomainError):
+        with self.assertRaisesRegex(DomainError, 'AFTR.*only the pressure curve.*pitchbend'):
             note.set_expression_point('pitchbend', 1, position_in_ticks=0)
         self.assertEqual(self.reopen().tracks[0].patterns[0].mpe_notes[0].curves['pressure'][-1], (12, 100))
 

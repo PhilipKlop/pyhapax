@@ -83,12 +83,14 @@ def iter_differences(left_value, right_value, path=''):
 
 def list_project_paths(folder):
     if not os.path.isdir(folder):
+        if not os.path.exists(folder):
+            raise CodecError(f'Project folder {folder} does not exist')
         raise CodecError('%s is not a folder' % folder)
     paths = [
         os.path.join(folder, name) for name in PROJECT_FILENAMES if os.path.exists(os.path.join(folder, name))
     ]
     if not paths:
-        raise CodecError('%s contains none of %s' % (folder, ', '.join(PROJECT_FILENAMES)))
+        raise CodecError('No Hapax project files found in %s. Expected at least one of %s' % (folder, ', '.join(PROJECT_FILENAMES)))
     return paths
 
 
@@ -142,7 +144,7 @@ def verify_project_round_trip(folder):
 def does_file_round_trip_exactly(path):
     name = os.path.basename(path)
     if name not in PROJECT_FILENAMES:
-        raise CodecError('not a project file (%s)' % ', '.join(PROJECT_FILENAMES))
+        raise CodecError('Unknown project file %s. Expected one of %s' % (path, ', '.join(PROJECT_FILENAMES)))
     with open(path, 'rb') as project_file:
         data = project_file.read()
     project_json_text = jsonformat.format_json(build_project_document({name: decode_project_file(name, data)}))

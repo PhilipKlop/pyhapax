@@ -18,9 +18,9 @@ class TimeSignature:
     denominator: int
 
     def __post_init__(self):
-        validate_integer('Numerator', self.numerator, *TIME_SIGNATURE_NUMERATOR_LIMITS)
+        validate_integer('Time signature numerator', self.numerator, *TIME_SIGNATURE_NUMERATOR_LIMITS)
         if not is_integer(self.denominator) or self.denominator not in TIME_SIGNATURE_DENOMINATORS:
-            raise InvalidValueError('Denominator must be a power of two from 1 to 256')
+            raise InvalidValueError(f'Time signature denominator must be a power of two from 1 to 256. Got {self.denominator!r}')
 
     def __str__(self):
         return f'{self.numerator}/{self.denominator}'
@@ -28,7 +28,7 @@ class TimeSignature:
     @classmethod
     def accept(cls, label, value):
         if not isinstance(value, tuple) or len(value) != 2:
-            raise InvalidValueError('Expected a time signature such as (7, 8)')
+            raise InvalidValueError(f'Time signature must be a tuple such as (7, 8). Got {value!r}')
         return str(cls(*value))
 
     @classmethod
@@ -50,15 +50,15 @@ def calculate_sixteenth_notes_per_bar(numerator, denominator):
 
 def convert_units(value, multiplier, unit):
     if isinstance(value, (bool, str, bytes)):
-        raise InvalidValueError(f'Expected a number of {unit}')
+        raise InvalidValueError(f'Expected a number to convert to {unit}. Got {value!r}')
     try:
         result = Fraction(str(value) if isinstance(value, float) else value) * multiplier
     except (ValueError, TypeError, OverflowError) as error:
-        raise InvalidValueError(f'Expected a finite number of {unit}') from error
+        raise InvalidValueError(f'Expected a finite number to convert to {unit}. Got {value!r}') from error
     if result.denominator != 1:
         if isinstance(value, float) and round(result) / multiplier == value:
             return round(result)
-        raise InvalidValueError(f'{value} does not give a whole number of {unit}')
+        raise InvalidValueError(f'{value} converts to {result} {unit}. Choose a value that gives a whole number of {unit}')
     return int(result)
 
 
@@ -66,7 +66,7 @@ def resolve_ticks(project, label, ticks, sixteenths, beats, default=None):
     if ticks is None and sixteenths is None and beats is None and default is not None:
         return default
     if sum(value is not None for value in (ticks, sixteenths, beats)) != 1:
-        raise InvalidValueError(f'Specify {label} in exactly one unit')
+        raise InvalidValueError(f'Specify {label} in exactly one unit (ticks, sixteenth notes or beats)')
     if ticks is not None:
         return ticks
     if sixteenths is not None:

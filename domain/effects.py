@@ -36,7 +36,7 @@ def iter_destinations(track):
 
 
 def remove_effect(track, effect, *, remove_references=False):
-    validate_boolean(remove_references)
+    validate_boolean(remove_references, 'remove_references')
     if not isinstance(effect, Effect) or effect.track is not track or effect.slot == 0:
         raise InvalidValueError('Expected an effect from slots 1 to 7 on this track')
 
@@ -78,7 +78,10 @@ def remove_effect(track, effect, *, remove_references=False):
 def create_effect(track, effect_type, *, slot=None, source_id=None):
     defaults = RELEASE['effect_parameter_defaults']
     if not isinstance(effect_type, str) or effect_type not in defaults or effect_type == 'MATRIX':
-        raise InvalidValueError(f'Cannot add effect {effect_type!r}')
+        if effect_type == 'MATRIX':
+            raise InvalidValueError('Every track already has a MATRIX in slot 0')
+        choices = ', '.join(name for name in defaults if name != 'MATRIX')
+        raise InvalidValueError(f'Unknown effect {effect_type!r}. Choose from {choices}')
     slots = track.raw['effects']['slots']
     identifiers = {effect['effect_id'] for effect in slots.values()}
     if slot is None:
@@ -86,7 +89,7 @@ def create_effect(track, effect_type, *, slot=None, source_id=None):
     else:
         slot = str(validate_integer('Effect slot', slot, 1, 7))
         if slot in slots:
-            raise CopyError('The destination effect slot is occupied')
+            raise CopyError(f'Effect slot {slot} already contains {slots[slot]["type"]}. Choose an empty slot')
     identifiers.add(source_id)
     identifier = next((number for number in range(1, 8) if number not in identifiers), None)
     if slot is None or identifier is None:
@@ -140,7 +143,7 @@ class Effect:
     @muted.setter
     def muted(self, value):
         _, parameter = self._find_parameter('ON/OFF')
-        enabled = int(not validate_boolean(value))
+        enabled = int(not validate_boolean(value, 'muted'))
         current = str(self.track.raw['current_pattern'])
         if current in parameter['pattern_locks']:
             parameter['pattern_locks'][current] = enabled
@@ -194,7 +197,7 @@ class Effect:
             for offset, parameter in enumerate(self.raw['parameters']):
                 if parameter['name'].split() == name.split():
                     return offset, parameter
-        raise NameLookupError(f'{self.type} has no parameter named {name!r}')
+        raise NameLookupError(f'{self.type} has no parameter named {name!r}. Choose from {", ".join(self.parameter_names)}')
 
     def _resolve_value(self, offset, value):
         name = self.parameter_names[offset]
@@ -204,15 +207,15 @@ class Effect:
         if isinstance(value, str):
             label, separator, suffix = value.rpartition(' [')
             if separator and suffix.endswith(']') and len(suffix) <= 6 and suffix[:-1].isdecimal():
-                number = validate_integer(name, int(suffix[:-1]), minimum, maximum)
+                number = validate_integer(f'{self.type} {name}', int(suffix[:-1]), minimum, maximum)
                 if self._format_label(offset, number) != label:
                     raise InvalidValueError(f'{name} label does not match stored value {number}')
                 return number
             try:
                 value = self.track.project._panel.parse_parameter(self.type, offset, value)
             except (ValueError, IndexError, KeyError, OverflowError) as error:
-                raise InvalidValueError(f'Unknown {self.type} {name} value {value!r}') from error
-        return validate_integer(name, value, minimum, maximum)
+                raise InvalidValueError(f'Unknown {self.type} {name} value {value!r}. Use a panel label or an integer from {minimum} to {maximum}') from error
+        return validate_integer(f'{self.type} {name}', value, minimum, maximum)
 
     def parse_parameter_value(self, name: str, value: str) -> int:
         offset, _ = self._find_parameter(name)
@@ -286,7 +289,7 @@ class Effect:
         offset, _ = self._find_parameter(name)
         value = self._resolve_value(offset, value)
         label = self._format_label(offset, value)
-        if validate_boolean(panel_only):
+        if validate_boolean(panel_only, 'panel_only'):
             return label
         try:
             if self._resolve_value(offset, label) == value:

@@ -16,7 +16,7 @@ class PatternSettings:
     _stored_length = Setting(
         key='length_in_sixteenth_notes',
         must_be=IntegerRange(1, MAX_PATTERN_LENGTH_IN_SIXTEENTH_NOTES),
-        label='Pattern length',
+        label='Pattern length in sixteenth notes',
     )
     run_mode = Setting(must_be=NamedChoice('RUN_MODES'))
     trigger_mode = Setting(must_be=NamedChoice('PATTERN_TRIGGER_MODES'), write_policy=WritePolicy.PRESERVE_VALUE)

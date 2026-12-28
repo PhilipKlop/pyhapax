@@ -23,7 +23,7 @@ class EventTransforms:
 
     def scale_velocities(self, factor):
         if not is_number(factor) or not 0 <= factor < float('inf'):
-            raise InvalidValueError('Velocity factor must be a finite nonnegative number')
+            raise InvalidValueError(f'Velocity multiplier must be a finite number greater than or equal to zero. Got {factor!r}')
         for event in self._get_active_events():
             event.velocity = round(min(127, event.velocity * factor))
 
@@ -31,7 +31,7 @@ class EventTransforms:
         self._move_events(lambda event: -event.position_in_ticks - event.length_in_ticks)
 
     def transpose(self, semitones):
-        validate_integer('Semitones', semitones, -127, 127)
+        validate_integer('Transposition', semitones, -127, 127, unit='semitones')
         events = self._get_active_events()
         if not semitones or not events:
             return
@@ -67,7 +67,7 @@ class EventTransforms:
             self.project, 'shift', position_in_ticks, position_in_sixteenth_notes, position_in_beats
         )
         if not is_integer(position_in_ticks):
-            raise InvalidValueError('Shift must be an integer number of ticks')
+            raise InvalidValueError(f'Time shift must be a whole number of ticks. Got {position_in_ticks!r}')
         self._move_events(lambda event: event.position_in_ticks + position_in_ticks)
 
     def quantize(
@@ -80,7 +80,7 @@ class EventTransforms:
             resolution_in_sixteenth_notes,
             resolution_in_beats,
         )
-        resolution = validate_integer('Resolution', resolution_in_ticks, 1, self.length_in_ticks)
+        resolution = validate_integer('Quantization interval', resolution_in_ticks, 1, self.length_in_ticks, unit='ticks')
 
         def find_nearest_grid_position(event):
             position = event.position_in_ticks
@@ -99,7 +99,7 @@ class EventSelection(EventTransforms, Sequence):
         return self._pattern
 
     def __init__(self, pattern, events, *, origin_in_ticks=0):
-        self._origin_in_ticks = validate_integer('Selection origin', origin_in_ticks, 0, 65535)
+        self._origin_in_ticks = validate_integer('Selection start in ticks', origin_in_ticks, 0, 65535)
         self._pattern = pattern
         self._events = tuple(events)
         self._track_type = pattern.track.type
@@ -123,7 +123,7 @@ class EventSelection(EventTransforms, Sequence):
 
     def _get_active_events(self):
         if self.pattern.track.type != self._track_type:
-            raise DetachedObjectError('The track type changed after selection')
+            raise DetachedObjectError('The track type changed. Select the events again before editing')
         for event in self._events:
             event._check_attached()
         return self._events
@@ -135,7 +135,7 @@ class EventSelection(EventTransforms, Sequence):
         return replaced
 
     def set_muted(self, muted: bool) -> None:
-        validate_boolean(muted)
+        validate_boolean(muted, 'muted')
         for event in self._get_active_events():
             event.muted = muted
 
@@ -160,7 +160,7 @@ class EventSelection(EventTransforms, Sequence):
             position_in_beats,
             self._origin_in_ticks,
         )
-        validate_integer('Paste position', origin, 0, 65535)
+        validate_integer('Paste position in ticks', origin, 0, 65535)
         if pitch is not None and self._track_type == 'DRUM':
             raise CopyError('Use lane to move drum hits')
         if lane is not None and self._track_type != 'DRUM':
@@ -178,9 +178,9 @@ class EventSelection(EventTransforms, Sequence):
         for event in events:
             raw = deepcopy(event.raw)
             position = event.position_in_ticks + origin - self._origin_in_ticks
-            raw['position_in_ticks'] = validate_integer('Copied position', position, 0, 65535)
+            raw['position_in_ticks'] = validate_integer('Copied event position in ticks', position, 0, 65535)
             if isinstance(event, Hit):
-                index = validate_integer('Copied lane', event.lane.index + lane_shift, 0, len(lanes) - 1)
+                index = validate_integer('Destination drum lane index', event.lane.index + lane_shift, 0, len(lanes) - 1)
                 Hit.pitch.check(lanes[index].note, event.transpose)
                 raw['lane'] = index
             elif pitch_shift:

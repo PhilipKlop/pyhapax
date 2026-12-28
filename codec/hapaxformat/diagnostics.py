@@ -1,4 +1,3 @@
-import difflib
 import json
 
 from ...definitions.catalog import (
@@ -8,12 +7,12 @@ from ...definitions.catalog import (
     read_stored_number,
 )
 from ...domain.errors import InvalidValueError
+from ...domain.names import describe_choices, find_closest_name
 from ...domain.pitch import format_note_name, parse_note_number
 from ..errors import FormatError
 
 FORMAT_DEFINITION = get_default_format_definition()
 LOCATION_FIELDS = ('track', 'pattern', 'position_in_ticks')
-MAX_LISTED_NAMES = 16
 ENCODING_DESCRIPTIONS = {
     'u8': 'one byte, 0 to 255',
     'i8': 'one signed byte, -128 to 127',
@@ -35,27 +34,20 @@ FIELD_NAMES = collect_field_names(FORMAT_DEFINITION['objects'])
 
 
 def format_value(value):
-    return json.dumps(value)
+    return json.dumps(value, default=str)
 
 
 def format_value_list(values):
     return ', '.join(map(format_value, values))
 
 
-def find_closest_name(name, names):
-    by_text = {str(candidate).upper(): candidate for candidate in names if candidate is not None}
-    matches = difflib.get_close_matches(str(name).upper(), list(by_text), 1)
-    return by_text[matches[0]] if matches else None
-
-
-def format_name_suggestions(noun, name, names):
-    closest_name = find_closest_name(name, names)
-    texts = []
-    if closest_name is not None:
-        texts.append('the nearest %s is %s' % (noun, format_value(closest_name)))
-    if len(names) <= MAX_LISTED_NAMES or closest_name is None:
-        texts.append('the %ss are %s' % (noun, format_value_list(names)))
-    return '; '.join(texts)
+def format_unknown_field(field, known):
+    closest = find_closest_name(field, known)
+    if closest is not None:
+        return f'Unknown field {format_value(field)}. Did you mean {format_value(closest)}?'
+    if not known:
+        return f'Unknown field {format_value(field)}'
+    return f'Unknown field {format_value(field)}. {describe_choices(field, known, format_value)}'
 
 
 def normalize_pitch_name(text):
@@ -68,19 +60,10 @@ def normalize_pitch_name(text):
 def format_invalid_name(value, names):
     if names == get_table(FORMAT_DEFINITION, 'PANEL_NOTE_NAMES') and isinstance(value, str):
         pitch = normalize_pitch_name(value)
-        return '%s is not a pitch; a pitch is written like "C3", "C#3" or "C10"%s' % (
-            format_value(value),
-            '' if pitch is None else ', and this one is %s' % format_value(pitch),
-        )
-    if any(isinstance(name, (int, float)) for name in names):
-        return '%s is not a value of this field; the values the format names are %s' % (
-            format_value(value),
-            format_value_list(names),
-        )
-    return '%s is not a name of this field; %s' % (
-        format_value(value),
-        format_name_suggestions('name', value, names),
-    )
+        if pitch is not None:
+            return f'Use {format_value(pitch)} for the note {format_value(value)}'
+        return f'Invalid note name {format_value(value)}. Use a name such as "C3", "F#3" or "Bb2"'
+    return f'{format_value(value)} is not a valid choice. {describe_choices(value, names, format_value)}'
 
 
 def format_destination_limit(limit, destination):
@@ -126,10 +109,10 @@ def format_limit(limit, value=None):
 
 ERROR_FORMATTERS = {
     'file_ends': lambda error_details: (
-        'file ends at %d, %d more bytes wanted'
+        'The file ends after %d bytes, before a read of %d bytes could finish'
         % (error_details['file_size_in_bytes'], error_details['requested_bytes'])
     ),
-    'text_unended': lambda error_details: 'string at %d has no end' % error_details['offset'],
+    'text_unended': lambda error_details: 'The text starting at byte %d has no terminating zero byte' % error_details['offset'],
     'const_differs': lambda error_details: (
         '%s: 0x%02x at %d, 0x%02x expected'
         % (
@@ -149,10 +132,10 @@ ERROR_FORMATTERS = {
         )
     ),
     'bytes_left': lambda error_details: (
-        '%d bytes left after the end, at %d' % (error_details['count'], error_details['offset'])
+        'Found %d unexpected bytes starting at byte %d' % (error_details['count'], error_details['offset'])
     ),
     'two_versions': lambda error_details: (
-        '%s at %d has version %r, another %s in the file %r; hapaxOS writes one version of '
+        '%s at byte %d has version %r. Another %s has version %r. hapaxOS writes one version of '
         'each object in a file'
         % (
             error_details['object'],
@@ -163,7 +146,7 @@ ERROR_FORMATTERS = {
         )
     ),
     'unknown_version': lambda error_details: (
-        '%s (tag 0x%02x) at %d has version %s; this codec knows %s'
+        '%s (tag 0x%02x) at byte %d has version %s. Supported versions include %s'
         % (
             error_details['object'],
             error_details['tag'],
@@ -173,7 +156,7 @@ ERROR_FORMATTERS = {
         )
     ),
     'unknown_effect_version': lambda error_details: (
-        'effect %s at %d has version %s; this codec knows %s'
+        'effect %s at byte %d has version %s. Supported versions include %s'
         % (
             error_details['effect'],
             error_details['offset'],
@@ -182,11 +165,11 @@ ERROR_FORMATTERS = {
         )
     ),
     'no_version': lambda error_details: (
-        'versions gives no version for %s; hapaxOS %s writes %s'
+        'Missing version for %s. hapaxOS %s uses %s'
         % (error_details['object'], error_details['release'], format_value(error_details['latest']))
     ),
     'version_not_read': lambda error_details: (
-        'versions gives %s version %s; this codec knows %s'
+        '%s has version %s. Supported versions include %s'
         % (
             error_details['object'],
             format_value(error_details['version']),
@@ -194,11 +177,11 @@ ERROR_FORMATTERS = {
         )
     ),
     'no_effect_version': lambda error_details: (
-        'versions gives no version for effect %s; hapaxOS %s writes %s'
+        'Missing version for effect %s. hapaxOS %s uses %s'
         % (error_details['effect'], error_details['release'], format_value(error_details['latest']))
     ),
     'effect_version_not_read': lambda error_details: (
-        'versions gives effect %s version %s; this codec knows %s'
+        'Effect %s has version %s. Supported versions include %s'
         % (
             error_details['effect'],
             format_value(error_details['version']),
@@ -206,7 +189,7 @@ ERROR_FORMATTERS = {
         )
     ),
     'effect_version_unwritten': lambda error_details: (
-        'effect %s version %r, which no release writes' % (error_details['effect'], error_details['version'])
+        'No supported hapaxOS release writes effect %s version %r' % (error_details['effect'], error_details['version'])
     ),
     'value_does_not_fit': lambda error_details: (
         '%s does not fit in %s'
@@ -219,40 +202,37 @@ ERROR_FORMATTERS = {
     'text_not_latin1': lambda error_details: (
         '%s has characters outside Latin-1' % format_value(error_details['value'])
     ),
-    'field_missing': lambda error_details: 'the field is missing',
-    'unknown_field': lambda error_details: (
-        'the format has no such field here; '
-        + format_name_suggestions('field', error_details['field'], error_details['known'])
-    ),
-    'not_an_object': lambda error_details: '%s in place of an object' % format_value(error_details['value']),
-    'not_a_list': lambda error_details: '%s in place of a list' % format_value(error_details['value']),
-    'not_text': lambda error_details: '%s in place of a string' % format_value(error_details['value']),
+    'field_missing': lambda error_details: 'Required field is missing',
+    'unknown_field': lambda error_details: format_unknown_field(error_details['field'], error_details['known']),
+    'not_an_object': lambda error_details: 'Expected a JSON object. Got %s' % format_value(error_details['value']),
+    'not_a_list': lambda error_details: 'Expected a JSON array. Got %s' % format_value(error_details['value']),
+    'not_text': lambda error_details: 'Expected text. Got %s' % format_value(error_details['value']),
     'not_byte_list': lambda error_details: (
-        '%s in place of a list of %d bytes' % (format_value(error_details['value']), error_details['length'])
+        'Received %s. Expected a list of %d bytes' % (format_value(error_details['value']), error_details['length'])
     ),
     'wrong_count': lambda error_details: (
-        '%d items, %d expected' % (error_details['count'], error_details['expected'])
+        'Received %d items. Expected exactly %d' % (error_details['count'], error_details['expected'])
     ),
     'not_keyed': lambda error_details: (
-        'an object keyed by position (0 to %d) expected' % (error_details['last'],)
+        'Use a JSON object with position numbers from 0 to %d as keys' % (error_details['last'],)
     ),
     'keys_not_positions': lambda error_details: (
         'keys %s are not positions 0 to %d'
         % (format_value_list(error_details['keys']), error_details['last'])
     ),
     'too_many': lambda error_details: (
-        '%d items, at most %d' % (error_details['count'], error_details['max_elements'])
+        'Received %d items. The maximum is %d' % (error_details['count'], error_details['max_elements'])
     ),
     'not_name_or_number': lambda error_details: (
-        '%s is neither a number nor a name' % format_value(error_details['value'])
+        'Expected a number or a name. Got %s' % format_value(error_details['value'])
     ),
     'not_a_name': lambda error_details: format_invalid_name(error_details['value'], error_details['names']),
-    'not_a_number': lambda error_details: '%s in place of a number' % format_value(error_details['value']),
+    'not_a_number': lambda error_details: 'Expected a number. Got %s' % format_value(error_details['value']),
     'not_whole_division': lambda error_details: (
-        '%s is not a whole number of 1/%d' % (format_value(error_details['value']), error_details['divisor'])
+        'Cannot store %s exactly. Use a multiple of 1/%d' % (format_value(error_details['value']), error_details['divisor'])
     ),
     'not_whole_number': lambda error_details: (
-        '%s in place of a whole number' % format_value(error_details['value'])
+        'Expected an integer. Got %s' % format_value(error_details['value'])
     ),
     'below_display_offset': lambda error_details: (
         '%s is below %d, the lowest value'
@@ -265,10 +245,10 @@ ERROR_FORMATTERS = {
         'the denominator of %s is not a power of two from 1 to 2^255' % format_value(error_details['value'])
     ),
     'id_without_type': lambda error_details: (
-        'a destination is an object with a type, not %s' % format_value(error_details['value'])
+        'Expected a destination object with a "type" field. Got %s' % format_value(error_details['value'])
     ),
     'out_of_range': lambda error_details: (
-        '%s is outside the values hapaxOS keeps, %s'
+        '%s is outside the supported range of %s'
         % (format_value(error_details['value']), format_limit(error_details['range'], error_details['value']))
     ),
     'not_a_port': lambda error_details: (
@@ -276,10 +256,10 @@ ERROR_FORMATTERS = {
         % (format_value(error_details['value']), format_value_list(error_details['ports']))
     ),
     'cable_not_whole': lambda error_details: (
-        '%s in place of a whole number' % format_value(error_details['value'])
+        'Expected an integer. Got %s' % format_value(error_details['value'])
     ),
     'port_input_not_object': lambda error_details: (
-        '%s stands for a port, which is written as an object such as {"port": "A"}'
+        'Expected a port such as {"port": "A"}. Got %s'
         % format_value(error_details['value'])
     ),
     'not_lane_input': lambda error_details: (
@@ -303,17 +283,18 @@ ERROR_FORMATTERS = {
             + (', '.join(error_details['names']),)
         )
     ),
-    'file_entry_invalid': lambda error_details: 'a file is an object with the objects versions and content',
-    'wrong_value_type': lambda error_details: 'the value has the wrong type',
+    'file_entry_invalid': lambda error_details: 'Each file entry must contain exactly two JSON objects named "versions" and "content"',
+    'wrong_value_type': lambda error_details: 'The value has the wrong type for this field',
     'not_project_format': lambda error_details: (
-        'the JSON\'s format is %r, not %r' % (error_details['found'], error_details['expected'])
+        f'Expected "format" to be {format_value(error_details["expected"])}. '
+        f'Got {format_value(error_details["found"])}'
     ),
     'unknown_format_version': lambda error_details: (
         'the project has format_version %r. Expected format_version %s'
         % (error_details['version'], ', '.join(map(str, error_details['readable'])))
     ),
     'not_project_text': lambda error_details: (
-        'a project\'s text file has the keys format, format_version and files'
+        'A project must contain exactly "format", "format_version" and "files". The "files" value must be a JSON object'
     ),
     'unknown_files': lambda error_details: (
         'files %s are not project files (%s)'
@@ -350,18 +331,18 @@ ERROR_FORMATTERS = {
     'unknown_condition': lambda error_details: (
         'the format description has an unknown condition %s' % json.dumps(error_details['condition'])
     ),
-    'not_shown': lambda error_details: 'the format description gives no format',
-    'no_absent_value': lambda error_details: 'the format description gives no value for a missing value',
-    'absent_value_unresolved': lambda error_details: 'no range of numbers for the destination',
+    'not_shown': lambda error_details: 'No panel display format is defined for this field',
+    'no_absent_value': lambda error_details: 'No default is defined for this field',
+    'absent_value_unresolved': lambda error_details: 'Cannot determine the value range for this destination',
     'value_not_shown': lambda error_details: (
-        'the format gives no text for %s' % (json.dumps(error_details['value']))
+        'No panel label is defined for %s' % (json.dumps(error_details['value']))
     ),
-    'text_not_shown': lambda error_details: 'no value is shown as %s' % (json.dumps(error_details['text'])),
+    'text_not_shown': lambda error_details: 'Unknown panel label %s' % (json.dumps(error_details['text'])),
     'text_out_of_range': lambda error_details: (
         '%s is outside the panel\'s range, %s'
         % (format_value(error_details['value']), format_limit(error_details['range']))
     ),
-    'no_parts': lambda error_details: 'the value has no parts',
+    'no_parts': lambda error_details: 'This field does not support separate components',
     'value_not_parts': lambda error_details: (
         '%s is not numbers joined by %s'
         % (format_value(error_details['value']), format_value(error_details['joined_by']))
@@ -422,7 +403,7 @@ def suggest_unknown_field(error, entry):
     holder = get_value_at_path(entry['content'], error.location['path'][:-1])
     unknown = [key for key in holder if key not in FIELD_NAMES] if isinstance(holder, dict) else []
     closest_name = find_closest_name(error.values['field'], unknown)
-    return '' if closest_name is None else ', and the format has no field %s' % closest_name
+    return '' if closest_name is None else f'. Rename {format_value(closest_name)} to {format_value(error.values["field"])}'
 
 
 def format_range_warning(file_name, entry, warning):

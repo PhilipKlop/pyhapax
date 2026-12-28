@@ -128,7 +128,7 @@ class Hit(PatternEvent):
     _collection = EventCollection.HITS
 
     lane = HitLane(DrumLane, lookup=Index(DRUM_LANE_COUNT))
-    transpose = Setting(must_be=IntegerRange(), label='Transpose')
+    transpose = Setting(must_be=IntegerRange(), label='Drum hit transposition in semitones')
     pitch = SumConstraint(lane.get_referenced_setting(DrumLane.note), transpose, must_be=MidiPitch)
     original_velocity = StoredValue[int]()
 

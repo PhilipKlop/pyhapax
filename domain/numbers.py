@@ -15,7 +15,8 @@ def require_iterable(label, values):
     raise InvalidValueError(f'Expected a sequence of {label}')
 
 
-def validate_integer(label, value, minimum, maximum):
+def validate_integer(label, value, minimum, maximum, *, unit=''):
     if not is_integer(value) or not minimum <= value <= maximum:
-        raise InvalidValueError(f'{label} must be an integer from {minimum} to {maximum}, got {value!r}')
+        units = f' {unit}' if unit else ''
+        raise InvalidValueError(f'{label} must be an integer between {minimum} and {maximum}{units}. Got {value!r}')
     return value

@@ -61,7 +61,7 @@ class TrackSettings:
     live_key = Setting(must_be=PitchName)
     live_scale = Setting(must_be=NamedChoice('SCALES'))
     live_play = Setting(must_be=NamedChoice('LIVE_PLAY'))
-    live_jump = Setting(must_be=IntegerOrNamedChoice(9, 'LIVE_JUMPS'), label='Jump')
+    live_jump = Setting(must_be=IntegerOrNamedChoice(9, 'LIVE_JUMPS'), label='Live jump in semitones')
     live_page = Setting(must_be=NamedChoice('LIVE_PAGES', or_code_up_to=255), write_policy=WritePolicy.PRESERVE_VALUE)
     live_view = Setting(must_be=NamedChoice('LIVE_VIEWS', or_code_up_to=255), write_policy=WritePolicy.PRESERVE_VALUE)
     live_first_lane = Setting(group='drum_lanes', must_be=IntegerRange(0, 8), write_policy=WritePolicy.PRESERVE_VALUE)

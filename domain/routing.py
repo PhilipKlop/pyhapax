@@ -21,8 +21,13 @@ USB_CABLE = IntegerRange(1, 16)
 def select_port(port, cable, *, is_input=False):
     if port in USB_PORTS:
         return {'port': port, 'cable': USB_CABLE.accept('USB cable', 1 if cable is None else cable)}
-    if cable is not None or port not in (DIN_PORTS[:2] if is_input else DIN_PORTS):
-        raise InvalidValueError('Choose a valid MIDI port and specify a cable only for USB')
+    ports = DIN_PORTS[:2] if is_input else DIN_PORTS
+    if port not in ports:
+        direction = 'input' if is_input else 'output'
+        choices = ', '.join((*ports, *USB_PORTS))
+        raise InvalidValueError(f'Unknown MIDI {direction} port {port!r}. Choose from {choices}')
+    if cable is not None:
+        raise InvalidValueError(f'Omit cable for DIN port {port}. Cable numbers apply only to USB ports')
     return {'port': port}
 
 
@@ -54,7 +59,7 @@ def update_mpe_zones(project):
 def set_midi_output(track, port, channel=None, *, cable=None):
     selected = select_port(port, cable)
     if track.type == 'MPE' and channel is not None:
-        raise InvalidValueError('MPE tracks use a zone instead of a channel')
+        raise InvalidValueError('Omit channel for MPE output. Use set_mpe_zone() to select a zone and member channels')
     previous = track.raw['output']
     if channel is None:
         channel = previous['channel']
@@ -72,15 +77,17 @@ def set_midi_output(track, port, channel=None, *, cable=None):
 
 def set_midi_input(track, port, channel=None, *, cable=None):
     if port in ('NONE', 'ALL', 'CV/GATE'):
-        if channel is not None or cable is not None or (track.type == 'MPE' and port != 'NONE'):
-            raise InvalidValueError('This input does not support the selected channel, cable or track type')
+        if track.type == 'MPE' and port != 'NONE':
+            raise InvalidValueError(f'MPE tracks cannot use {port} as input. Select a MIDI port or NONE')
+        if channel is not None or cable is not None:
+            raise InvalidValueError(f'Omit channel and cable for input {port}')
         source = port
     else:
         source = select_port(port, cable, is_input=True)
     inputs = track.raw['input']
     if track.type == 'MPE':
         if channel is not None:
-            raise InvalidValueError('MPE input uses no fixed channel')
+            raise InvalidValueError('Omit channel for MPE input. The MPE zone determines the channels')
         inputs['mpe'] = source
     else:
         if isinstance(source, dict):

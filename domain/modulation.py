@@ -106,10 +106,9 @@ def resolve_destination(track, destination_type, fields, *, automation=False):
         effect = fields['effect']
         target = getattr(effect, 'track', None)
         if target is not track and (not automation or getattr(target, 'project', None) is not track.project):
-            raise InvalidValueError(
-                'Expected an effect on this track or an automation target in this project'
-            )
+            scope = 'project' if automation else 'track'
+            raise InvalidValueError(f'Choose an effect from this {scope} as the FX destination')
         if not any(item.raw is effect.raw for item in target.effects):
-            raise InvalidValueError('Expected an attached effect')
+            raise InvalidValueError('The selected effect is missing. Choose an effect on the track')
         return effect._create_destination(fields['parameter'])
     return create_destination(destination_type, fields)

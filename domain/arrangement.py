@@ -67,7 +67,7 @@ class Section:
 
     def mute_track(self, track, muted=True):
         index = resolve_index(self.project.tracks, track, 'track')
-        self.raw['muted'][index] = validate_boolean(muted)
+        self.raw['muted'][index] = validate_boolean(muted, 'muted')
 
     def unmute_track(self, track):
         self.mute_track(track, False)
@@ -88,7 +88,7 @@ class SongEntry:
 
     section = Reference(Section, lookup=Section.number)
     duration_in_sixteenth_notes = Setting(
-        must_be=IntegerRange(0, 65535), label='Song duration', write_policy=WritePolicy.CHECK_ENCODING
+        must_be=IntegerRange(0, 65535), label='Song entry duration in sixteenth notes', write_policy=WritePolicy.CHECK_ENCODING
     )
 
     @property
@@ -153,7 +153,7 @@ class Song(Sequence):
         ):
             raise InvalidValueError('Expected a section from this project')
         if (duration_in_bars is None) == (duration_in_sixteenth_notes is None):
-            raise InvalidValueError('Specify duration in either bars or sixteenth notes')
+            raise InvalidValueError('Specify exactly one of duration_in_bars and duration_in_sixteenth_notes')
         if duration_in_bars is not None:
             duration_in_sixteenth_notes = convert_units(
                 duration_in_bars, self.project.sixteenth_notes_per_bar, 'sixteenth notes'

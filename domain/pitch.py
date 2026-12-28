@@ -23,8 +23,17 @@ class MidiPitch:
 
     def transpose(self, semitones):
         if not is_integer(semitones):
-            raise InvalidValueError('Transpose must be an integer')
-        return MidiPitch(self.number + semitones)
+            raise InvalidValueError(f'Transposition must be a whole number of semitones. Got {semitones!r}')
+        result = self.number + semitones
+        try:
+            return MidiPitch(result)
+        except InvalidValueError:
+            minimum, maximum = self.limits
+            raise InvalidValueError(
+                f'Transposing MIDI note {self.number} by {semitones:+d} '
+                f'{"semitone" if abs(semitones) == 1 else "semitones"} would produce '
+                f'{result}, outside the MIDI note range of {minimum} to {maximum}'
+            ) from None
 
     @classmethod
     def accept(cls, label: str, value) -> int:
@@ -48,7 +57,7 @@ class PitchName:
 def get_pitch_code(value):
     if isinstance(value, str):
         if value not in NOTE_NAMES_BY_MIDI_NUMBER:
-            raise InvalidValueError('%r is not a pitch in the form hapaxOS shows' % value)
+            raise InvalidValueError(f'Use a Hapax note name such as C5, F#3 or Bb2. Got {value!r}')
         return NOTE_NAMES_BY_MIDI_NUMBER.index(value)
     return value
 
@@ -61,16 +70,16 @@ def parse_note_number(pitch) -> int:
     if is_integer(pitch):
         number = pitch
     elif not isinstance(pitch, str):
-        raise InvalidValueError('Pitch must be a note name or MIDI note number')
+        raise InvalidValueError(f'Pitch must be a note name such as C5 or a MIDI note number from 0 to 127. Got {pitch!r}')
     else:
         match = NOTE_PATTERN.fullmatch(pitch.strip().upper().replace(' ', ''))
         if not match:
             raise InvalidValueError(
-                '%r is not a note name like C5, F#3, Bb2 or E#4 (hapaxOS shows 60 as C5)' % pitch
+                f'{pitch!r} is not a note name. Use a letter and octave, such as C5, F#3 or Bb2'
             )
         letter, accidental, octave = match.groups()
         number = int(octave) * 12 + LETTER_SEMITONES[letter] + ACCIDENTALS[accidental]
     try:
         return MidiPitch(number).number
     except InvalidValueError as error:
-        raise InvalidValueError('pitch %r is outside MIDI notes 0-127' % (pitch,)) from error
+        raise InvalidValueError(f'Pitch {pitch!r} is outside MIDI notes 0 to 127 (C0 to G10)') from error

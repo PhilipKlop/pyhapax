@@ -58,7 +58,7 @@ class TimedEvent:
     __slots__ = ('_pattern', '_raw', '_revision')
 
     _stored_position = Setting(
-        key='position_in_ticks', must_be=IntegerRange(0, 65535), label='Position', write_policy=WritePolicy.CHECK_ENCODING
+        key='position_in_ticks', must_be=IntegerRange(0, 65535), label='Event position in ticks', write_policy=WritePolicy.CHECK_ENCODING
     )
 
     @property
@@ -128,10 +128,10 @@ class PatternEvent(TimedEvent):
     __slots__ = ()
 
     velocity = Setting(must_be=IntegerRange(0, 127), label='Velocity')
-    chance = Setting(must_be=IntegerRange(0, 100), label='Chance')
+    chance = Setting(must_be=IntegerRange(0, 100), label='Chance in percent')
     math = Setting(must_be=NamedChoice('MATH'))
     roll = Setting(must_be=NamedChoice('ROLL'))
-    length_in_ticks = Setting(must_be=IntegerRange(0, 65535), label='Length')
+    length_in_ticks = Setting(must_be=IntegerRange(0, 65535), label='Event length in ticks')
     muted = Setting(must_be=Boolean(), write_policy=WritePolicy.PRESERVE_VALUE, read_as=bool)
 
     def _replace_conflicting_events(self):
@@ -190,7 +190,7 @@ class MpeNote(Note):
     _location = 'mpe.dat tracks[].patterns[].notes[]'
     _collection = EventCollection.MPE_NOTES
 
-    length_in_ticks = Setting(must_be=IntegerRange(1, 65535), label='Length')
+    length_in_ticks = Setting(must_be=IntegerRange(1, 65535), label='Event length in ticks')
 
     @property
     def curves(self):
@@ -200,13 +200,15 @@ class MpeNote(Note):
         }
 
     def _get_expression_points(self, name):
-        if name not in EXPRESSION_CURVE_NAMES or (self.pattern.track.type == 'AFTR' and name != 'pressure'):
-            raise InvalidValueError(f'Unsupported expression curve {name!r}')
+        if self.pattern.track.type == 'AFTR' and name != 'pressure':
+            raise InvalidValueError(f'AFTR tracks support only the pressure curve. Got {name!r}')
+        if name not in EXPRESSION_CURVE_NAMES:
+            raise InvalidValueError(f'Unknown expression curve {name!r}. Choose from {", ".join(EXPRESSION_CURVE_NAMES)}')
         return self.raw['curves'][name]['points']
 
     def _create_expression_point(self, name, position, value):
         return dict(
-            position_in_ticks=validate_integer('Expression position', position, 0, 65535),
+            position_in_ticks=validate_integer('Expression point position in ticks', position, 0, 65535),
             value=EXPRESSION_POINTS[name].value.accept(value),
         )
 
@@ -250,7 +252,7 @@ class MpeNote(Note):
             left['position_in_ticks'] >= right['position_in_ticks']
             for left, right in zip(replacement, replacement[1:])
         ):
-            raise InvalidValueError('Expression positions must increase strictly')
+            raise InvalidValueError('Each expression point must occur later than the previous point')
         self.pattern.project._check_capacity(curve_points=len(replacement) - len(current))
         current[:] = replacement
 
@@ -265,9 +267,9 @@ class MpeNote(Note):
             position_in_beats,
         )
         points = self._get_expression_points(name)
-        validate_integer('Expression position', position_in_ticks, 0, 65535)
+        validate_integer('Expression point position in ticks', position_in_ticks, 0, 65535)
         for index, point in enumerate(points):
             if point['position_in_ticks'] == position_in_ticks:
                 del points[index]
                 return
-        raise DomainError('No expression point at this position')
+        raise DomainError(f'The {name} curve has no point at tick {position_in_ticks}')

@@ -1,0 +1,618 @@
+[
+  {
+    "object_type": "project",
+    "from_version": "4",
+    "to_version": "5",
+    "operations": [
+      {"operation": "set", "key": "pattern_sync", "value": "1 BAR"},
+      {"operation": "set", "key": "track_order", "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    ]
+  },
+  {
+    "object_type": "project",
+    "from_version": "5",
+    "to_version": "6",
+    "operations": [
+      {
+        "operation": "set",
+        "key": "lfo_a",
+        "value": {"waveform": "SINE", "sync": 1, "free_rate": 60, "rate": "1/4", "phase": 0, "level": 50}
+      },
+      {
+        "operation": "set",
+        "key": "lfo_b",
+        "value": {"waveform": "SINE", "sync": 1, "free_rate": 60, "rate": "1/4", "phase": 0, "level": 50}
+      }
+    ]
+  },
+  {
+    "object_type": "project",
+    "from_version": "6",
+    "to_version": "7",
+    "operations": [
+      {
+        "operation": "set",
+        "key": "track_lists",
+        "value": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
+      }
+    ]
+  },
+  {
+    "object_type": "project",
+    "from_version": "7",
+    "to_version": "8",
+    "operations": [
+      {"operation": "set", "key": "pattern_mode", "value": "PERFORM"},
+      {
+        "operation": "map",
+        "keys": ["quantize"],
+        "value_operations": [{"code": {"release": "QUANTIZE", "of": "from"}}, {"name": {"release": "QUANTIZE", "of": "to"}}]
+      }
+    ]
+  },
+  {
+    "object_type": "project",
+    "from_version": "8",
+    "to_version": "9",
+    "operations": [{"operation": "set", "key": "pattern_muted", "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]
+  },
+  {"object_type": "project", "from_version": "9", "to_version": ":", "operations": []},
+  {
+    "object_type": "project",
+    "from_version": ":",
+    "to_version": ";",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["scale"],
+        "value_operations": [
+          {"code": {"release": "scales", "of": "from"}},
+          {"ranges": [{"from": 8, "to": 23, "add": 2}, {"from": 24, "add": 3}]},
+          {"and": 255},
+          {"at_least": 1},
+          {"clamp_to_last_code_of": {"release": "scales", "of": "to"}},
+          {"name": {"release": "scales", "of": "to"}}
+        ]
+      },
+      {
+        "operation": "collect",
+        "from": "tracks[*]",
+        "where": {"track_type": "MPE", "output.type": "MIDI"},
+        "take": {"port": "output.port", "cable": "output.cable", "value": "output.value", "zone": "output.zone", "member_channels": "output.member_channels"},
+        "distinct": ["port", "cable", "value"],
+        "to": "outputs"
+      }
+    ]
+  },
+  {"object_type": "project", "from_version": ";", "to_version": "<", "operations": []},
+  {
+    "object_type": "lfo",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "set", "key": "level", "value": 50}]
+  },
+  {"object_type": "section", "from_version": "1", "to_version": "2", "operations": []},
+  {
+    "object_type": "section",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [
+      {"operation": "map", "keys": ["patterns[*]"], "value_operations": [{"and": 127}]},
+      {"operation": "set", "key": "muted", "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "8",
+    "to_version": "9",
+    "operations": [
+      {"operation": "set", "key": "live_jump", "value": 3},
+      {"operation": "set", "key": "instrument_definition", "value": null},
+      {"operation": "set", "key": "follow_project_scale", "value": 1},
+      {"operation": "set", "key": "program_change_pre_send", "value": 0},
+      {
+        "operation": "move",
+        "at": "drum_lanes.lanes[*]",
+        "from": "channel",
+        "to": "output_channel",
+        "value_operations": [{"or": 256}, {"name": "LANE_OUTPUT_CHANNELS"}]
+      }
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "9",
+    "to_version": ":",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["name"],
+        "value_operations": [{"null_if_equal_to_entry": "DEFAULT_TRACK_NAMES", "at": "number"}, {"cut": 15}]
+      }
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": ":",
+    "to_version": ";",
+    "operations": [
+      {
+        "operation": "append",
+        "key": "patterns",
+        "items": [
+          {"number": 8, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 9, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 10, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 11, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 12, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 13, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 14, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0},
+          {"number": 15, "run_mode": "--", "trigger_mode": "FREE", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "program_change_send_mode": "CHANGED", "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0}
+        ]
+      }
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": ";",
+    "to_version": "<",
+    "operations": [{"operation": "set", "key": "chord_modifiers", "value": []}]
+  },
+  {
+    "object_type": "track",
+    "from_version": "<",
+    "to_version": "=",
+    "operations": [{"operation": "set", "key": "mono_edit", "value": 0}]
+  },
+  {"object_type": "track", "from_version": "=", "to_version": ">", "operations": []},
+  {
+    "object_type": "track",
+    "from_version": ">",
+    "to_version": "?",
+    "operations": [
+      {"operation": "set", "key": "live_view", "value": "KEY"},
+      {"operation": "set", "key": "live_velocity", "value": 100}
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "?",
+    "to_version": "@",
+    "operations": [
+      {"operation": "remove", "key": "output_unused"},
+      {
+        "operation": "move",
+        "from": "output_code",
+        "to": "output",
+        "value_operations": [{"lookup": "OUTPUT_CODES", "refusal": "output_code_refused"}]
+      },
+      {"operation": "move", "from": "output_channel", "to": "output.channel", "value_operations": [{"add": 1}]},
+      {"operation": "set", "key": "input", "value": {}},
+      {
+        "operation": "move",
+        "from": "input_code",
+        "to": "input.mpe",
+        "value_operations": [{"lookup": "INPUT_CODES", "refusal": "input_code_refused"}]
+      },
+      {"operation": "copy", "from": "input.mpe", "to": "input.poly"},
+      {"operation": "move", "from": "input_channel", "to": "input.channel"},
+      {"operation": "version", "type": "drum_lanes", "set": "1", "if_absent": true}
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "@",
+    "to_version": "A",
+    "operations": [
+      {"operation": "set", "key": "live_pressure", "value": 127},
+      {"operation": "set", "key": "live_timbre", "value": 64}
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "A",
+    "to_version": "B",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["live_scale"],
+        "value_operations": [
+          {"code": {"release": "scales", "of": "from"}},
+          {"ranges": [{"from": 8, "to": 23, "add": 2}, {"from": 24, "add": 3}]},
+          {"and": 255},
+          {"clamp_to_last_code_of": {"release": "scales", "of": "to"}},
+          {"name": {"release": "scales", "of": "to"}}
+        ]
+      }
+    ]
+  },
+  {
+    "object_type": "track",
+    "from_version": "B",
+    "to_version": "C",
+    "operations": [{"operation": "set", "key": "poly_aftertouch", "value": 0}]
+  },
+  {"object_type": "pattern", "from_version": "1", "to_version": "2", "operations": []},
+  {
+    "object_type": "pattern",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [{"operation": "set", "key": "color", "value": 1}]
+  },
+  {
+    "object_type": "pattern",
+    "from_version": "3",
+    "to_version": "4",
+    "operations": [
+      {"operation": "set", "key": "follow_action_1", "value": "--"},
+      {"operation": "set", "key": "follow_action_2", "value": "--"},
+      {"operation": "set", "key": "follow_action_1_probability_in_percent", "value": 100},
+      {"operation": "set", "key": "follow_length_in_sixteenth_notes", "value": 0}
+    ]
+  },
+  {
+    "object_type": "pattern",
+    "from_version": "4",
+    "to_version": "5",
+    "operations": [
+      {"operation": "set", "key": "program_change_send_mode", "value": "CHANGED"},
+      {
+        "operation": "map",
+        "keys": ["run_mode"],
+        "value_operations": [{"code": "RUN_MODES"}, {"and": 7}, {"name": "RUN_MODES"}]
+      },
+      {
+        "operation": "map",
+        "keys": ["trigger_mode"],
+        "value_operations": [{"code": "PATTERN_TRIGGER_MODES"}, {"and": 1}, {"name": "PATTERN_TRIGGER_MODES"}]
+      },
+      {
+        "operation": "map",
+        "keys": ["root_note"],
+        "value_operations": [{"code": "PANEL_NOTE_NAMES"}, {"and": 127}, {"name": "PANEL_NOTE_NAMES"}]
+      },
+      {"operation": "map", "keys": ["length_in_sixteenth_notes"], "value_operations": [{"and": 1023}]},
+      {"operation": "map", "keys": ["length_set_by_hand"], "value_operations": [{"and": 1}]},
+      {"operation": "map", "keys": ["color"], "value_operations": [{"add": -1}, {"and": 15}, {"add": 1}]},
+      {
+        "operation": "map",
+        "keys": ["follow_action_1"],
+        "value_operations": [{"code": "FOLLOW_ACTIONS"}, {"and": 15}, {"name": "FOLLOW_ACTIONS"}]
+      },
+      {
+        "operation": "map",
+        "keys": ["follow_action_2"],
+        "value_operations": [{"code": "FOLLOW_ACTIONS"}, {"and": 15}, {"name": "FOLLOW_ACTIONS"}]
+      },
+      {"operation": "map", "keys": ["follow_action_1_probability_in_percent"], "value_operations": [{"and": 127}]}
+    ]
+  },
+  {
+    "object_type": "parameter",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "remove", "key": "unused"}]
+  },
+  {
+    "object_type": "parameter",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [{"operation": "remove", "key": "index_unused"}]
+  },
+  {
+    "object_type": "parameter",
+    "from_version": "3",
+    "to_version": "4",
+    "operations": [{"operation": "truncate", "key": "pattern_locks", "length": 8}]
+  },
+  {
+    "object_type": "matrix_row",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "set", "key": "consume", "value": 0}, {"operation": "set", "key": "offset_percent", "value": 50}]
+  },
+  {
+    "object_type": "matrix_row",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [{"operation": "move", "from": "offset_percent", "to": "offset"}]
+  },
+  {
+    "object_type": "transposer",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "remove", "key": "transposer_unused"}]
+  },
+  {
+    "object_type": "drum_lanes",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "append",
+        "key": "lanes",
+        "items": [
+          {"name": "D8", "note": 63, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D7", "note": 62, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D6", "note": 61, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D5", "note": 60, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D4", "note": 59, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D3", "note": 58, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D2", "note": 57, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"},
+          {"name": "D1", "note": 56, "output_channel": "TRACK CH", "cv_gate_output": null, "input": "LINKED"}
+        ]
+      }
+    ]
+  },
+  {
+    "object_type": "drum_lanes",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [{"operation": "set", "key": "live_first_lane", "value": 0}]
+  },
+  {
+    "object_type": "held_note",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "remove", "key": "unused"}]
+  },
+  {
+    "object_type": "effect_slot",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["type"],
+        "value_operations": [{"code": {"release": "effect_names", "of": "from"}}, {"name": {"release": "effect_names", "of": "to"}}]
+      }
+    ]
+  },
+  {
+    "object_type": "effect_slot",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["type"],
+        "value_operations": [{"code": {"release": "effect_names", "of": "from"}}, {"name": {"release": "effect_names", "of": "to"}}]
+      }
+    ]
+  },
+  {
+    "object_type": "effect_slot",
+    "from_version": "3",
+    "to_version": "4",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["type"],
+        "value_operations": [{"code": {"release": "effect_names", "of": "from"}}, {"name": {"release": "effect_names", "of": "to"}}]
+      },
+      {"operation": "map", "keys": ["effect_id"], "value_operations": [{"shift_right": 5}]}
+    ]
+  },
+  {
+    "object_type": "effect_slot",
+    "from_version": "4",
+    "to_version": "5",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["type"],
+        "value_operations": [{"code": {"release": "effect_names", "of": "from"}}, {"name": {"release": "effect_names", "of": "to"}}]
+      },
+      {"operation": "remove", "key": "parameter_count"},
+      {
+        "operation": "map",
+        "keys": ["parameters[0].value", "parameters[0].current", "parameters[0].pattern_locks[*]"],
+        "value_operations": [{"negate": true}, {"add": 36}, {"at_least": 0}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "map",
+        "keys": ["parameters[1].value", "parameters[1].current", "parameters[1].pattern_locks[*]"],
+        "value_operations": [{"add": 36}, {"at_most": 72}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "map",
+        "keys": ["parameters[2].value", "parameters[2].current", "parameters[2].pattern_locks[*]"],
+        "value_operations": [{"negate": true}, {"add": 5}, {"at_least": 0}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "map",
+        "keys": ["parameters[3].value", "parameters[3].current", "parameters[3].pattern_locks[*]"],
+        "value_operations": [{"add": 5}, {"at_most": 10}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "map",
+        "keys": ["parameters[4].value", "parameters[4].current", "parameters[4].pattern_locks[*]"],
+        "value_operations": [{"negate": true}, {"add": 100}, {"at_least": 0}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "map",
+        "keys": ["parameters[5].value", "parameters[5].current", "parameters[5].pattern_locks[*]"],
+        "value_operations": [{"add": 100}, {"at_most": 200}],
+        "when": {"type": "RANDOM"}
+      },
+      {
+        "operation": "rebase",
+        "key": "parameters",
+        "base": {"release": "effect_parameter_defaults", "by": "type"},
+        "item": {
+          "name": {"entry": 0},
+          "index": {"entry": 1},
+          "value": {"entry": 2},
+          "current": {"entry": 2},
+          "pattern_locks": {}
+        },
+        "keep": ["name"]
+      },
+      {
+        "operation": "select",
+        "at": "parameters[*]",
+        "key": "current",
+        "from": "pattern_locks",
+        "position": {"in": "track", "field": "current_pattern"}
+      },
+      {"operation": "version", "effect_of": "type", "set": "latest"}
+    ]
+  },
+  {
+    "effect_name": "CHANCE",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "rebase",
+        "key": "parameters",
+        "base": {"release": "effect_parameter_defaults", "by": "type"},
+        "item": {
+          "name": {"entry": 0},
+          "index": {"entry": 1},
+          "value": {"entry": 2},
+          "current": {"entry": 2},
+          "pattern_locks": {}
+        },
+        "keep": ["name"]
+      }
+    ]
+  },
+  {
+    "effect_name": "FILTER",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "rebase",
+        "key": "parameters",
+        "base": {"release": "effect_parameter_defaults", "by": "type"},
+        "item": {
+          "name": {"entry": 0},
+          "index": {"entry": 1},
+          "value": {"entry": 2},
+          "current": {"entry": 2},
+          "pattern_locks": {}
+        },
+        "keep": ["name"]
+      }
+    ]
+  },
+  {
+    "effect_name": "OUTPUT",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "rebase",
+        "key": "parameters",
+        "base": {"release": "effect_parameter_defaults", "by": "type"},
+        "item": {
+          "name": {"entry": 0},
+          "index": {"entry": 1},
+          "value": {"entry": 2},
+          "current": {"entry": 2},
+          "pattern_locks": {}
+        },
+        "keep": ["name"]
+      }
+    ]
+  },
+  {
+    "effect_name": "SCALER",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "map",
+        "keys": ["parameters[0].current"],
+        "value_operations": [
+          {"ranges": [{"from": 8, "to": 23, "add": 2}, {"from": 24, "add": 3}]},
+          {"and": 65535},
+          {"clamp_to_last_code_of": "SCALES"}
+        ]
+      }
+    ]
+  },
+  {
+    "object_type": "curve",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "set", "key": "interpolate", "value": 0}]
+  },
+  {"object_type": "notes_file", "from_version": "1", "to_version": "2", "operations": []},
+  {"object_type": "mpe_file", "from_version": "1", "to_version": "2", "operations": []},
+  {"object_type": "drums_file", "from_version": "1", "to_version": "2", "operations": []},
+  {
+    "object_type": "lane_hits",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {"operation": "remove", "key": "unused_byte", "at": "hits[*]"},
+      {"operation": "set", "key": "transpose", "value": 0, "at": "hits[*]"}
+    ]
+  },
+  {
+    "object_type": "hit_list",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {
+        "operation": "flatten",
+        "from": "lanes",
+        "items": "hits",
+        "take": {"lane": "lane"},
+        "to": "hits",
+        "sort": "position_in_ticks"
+      }
+    ]
+  },
+  {
+    "object_type": "track_automation",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [
+      {"operation": "set", "key": "patterns[8][*].points", "value": []},
+      {"operation": "append", "key": "patterns", "items": [[], [], [], [], [], [], [], []]}
+    ]
+  },
+  {
+    "object_type": "track_automation",
+    "from_version": "2",
+    "to_version": "3",
+    "operations": [
+      {
+        "operation": "transpose",
+        "from": "patterns",
+        "keys": "lane_destinations",
+        "match": "destination",
+        "ignore": ["bytes_6_7"],
+        "to": "lanes",
+        "list": "patterns",
+        "fill": {"muted": 0, "interpolate": 1, "locked": 0, "max_rate": "48PPQN", "points": []},
+        "item": {"default": null, "row_values": null}
+      },
+      {
+        "operation": "join",
+        "from": "defaults",
+        "to": "lanes",
+        "match": "destination",
+        "ignore": ["bytes_6_7"],
+        "take": {"value": "default"}
+      },
+      {"operation": "set", "key": "lanes[*].patterns[16].points", "value": []},
+      {"operation": "version", "type": "lane", "set": "latest"}
+    ]
+  },
+  {
+    "object_type": "lane",
+    "from_version": "1",
+    "to_version": "2",
+    "operations": [{"operation": "set", "key": "row_values", "value": null}]
+  }
+]

@@ -1,0 +1,4098 @@
+[
+  {"id": "shown track.new_note_velocity 0 {}", "owner": "track", "path": ["new_note_velocity"], "value": 0, "text": "0"},
+  {"id": "shown track.new_note_velocity 1 {}", "owner": "track", "path": ["new_note_velocity"], "value": 1, "text": "1"},
+  {
+    "id": "shown track.new_note_velocity 64 {}",
+    "owner": "track",
+    "path": ["new_note_velocity"],
+    "value": 64,
+    "text": "64"
+  },
+  {
+    "id": "shown track.new_note_velocity 127 {}",
+    "owner": "track",
+    "path": ["new_note_velocity"],
+    "value": 127,
+    "text": "127"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 48 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 48,
+    "text": "1"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 96 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 96,
+    "text": "2"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 144 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 144,
+    "text": "3"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 768 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 768,
+    "text": "16"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 72 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 72,
+    "text": "1+",
+    "typed": 49
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 3 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 3,
+    "text": "1/16"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 4 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 4,
+    "text": "1/12"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 6 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 6,
+    "text": "1/8"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 8 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 8,
+    "text": "1/6"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 16 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 16,
+    "text": "1/3"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 24 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 24,
+    "text": "1/2"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 5 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 5,
+    "text": "1/10+"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 7 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 7,
+    "text": "1/7+"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 10 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 10,
+    "text": "1/5+"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 12 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 12,
+    "text": "1/4"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 13 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 13,
+    "text": "1/4+"
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 20 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 20,
+    "text": "1/3+",
+    "typed": 17
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 30 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 30,
+    "text": "1/2+",
+    "typed": 25
+  },
+  {
+    "id": "shown track.new_note_length_in_ticks 47 {}",
+    "owner": "track",
+    "path": ["new_note_length_in_ticks"],
+    "value": 47,
+    "text": "1/2+",
+    "typed": 25
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 12 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 12,
+    "text": "+25%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -12 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -12,
+    "text": "-25%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 23 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 23,
+    "text": "+47%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -24 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -24,
+    "text": "-50%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -23 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -23,
+    "text": "-47%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -1 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -1,
+    "text": "-2%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 1 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 1,
+    "text": "+2%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 6 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 6,
+    "text": "+12%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -6 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -6,
+    "text": "-12%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 2 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 2,
+    "text": "+4%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks -2 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": -2,
+    "text": "-4%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 3 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 3,
+    "text": "+6%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 11 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 11,
+    "text": "+22%"
+  },
+  {
+    "id": "shown track.new_note_utime_in_ticks 13 {}",
+    "owner": "track",
+    "path": ["new_note_utime_in_ticks"],
+    "value": 13,
+    "text": "+27%"
+  },
+  {"id": "shown track.new_note_chance 0 {}", "owner": "track", "path": ["new_note_chance"], "value": 0, "text": "0%"},
+  {"id": "shown track.new_note_chance 1 {}", "owner": "track", "path": ["new_note_chance"], "value": 1, "text": "1%"},
+  {"id": "shown track.new_note_chance 2 {}", "owner": "track", "path": ["new_note_chance"], "value": 2, "text": "2%"},
+  {"id": "shown track.new_note_chance 3 {}", "owner": "track", "path": ["new_note_chance"], "value": 3, "text": "3%"},
+  {"id": "shown track.new_note_chance 5 {}", "owner": "track", "path": ["new_note_chance"], "value": 5, "text": "5%"},
+  {"id": "shown track.new_note_chance 10 {}", "owner": "track", "path": ["new_note_chance"], "value": 10, "text": "10%"},
+  {"id": "shown track.new_note_chance 20 {}", "owner": "track", "path": ["new_note_chance"], "value": 20, "text": "20%"},
+  {"id": "shown track.new_note_chance 25 {}", "owner": "track", "path": ["new_note_chance"], "value": 25, "text": "25%"},
+  {"id": "shown track.new_note_chance 33 {}", "owner": "track", "path": ["new_note_chance"], "value": 33, "text": "33%"},
+  {"id": "shown track.new_note_chance 49 {}", "owner": "track", "path": ["new_note_chance"], "value": 49, "text": "49%"},
+  {"id": "shown track.new_note_chance 50 {}", "owner": "track", "path": ["new_note_chance"], "value": 50, "text": "50%"},
+  {"id": "shown track.new_note_chance 51 {}", "owner": "track", "path": ["new_note_chance"], "value": 51, "text": "51%"},
+  {"id": "shown track.new_note_chance 66 {}", "owner": "track", "path": ["new_note_chance"], "value": 66, "text": "66%"},
+  {"id": "shown track.new_note_chance 75 {}", "owner": "track", "path": ["new_note_chance"], "value": 75, "text": "75%"},
+  {"id": "shown track.new_note_chance 80 {}", "owner": "track", "path": ["new_note_chance"], "value": 80, "text": "80%"},
+  {"id": "shown track.new_note_chance 90 {}", "owner": "track", "path": ["new_note_chance"], "value": 90, "text": "90%"},
+  {"id": "shown track.new_note_chance 95 {}", "owner": "track", "path": ["new_note_chance"], "value": 95, "text": "95%"},
+  {"id": "shown track.new_note_chance 98 {}", "owner": "track", "path": ["new_note_chance"], "value": 98, "text": "98%"},
+  {"id": "shown track.new_note_chance 99 {}", "owner": "track", "path": ["new_note_chance"], "value": 99, "text": "99%"},
+  {"id": "shown track.live_key \"C 5\" {}", "owner": "track", "path": ["live_key"], "value": "C 5", "text": "C 5"},
+  {"id": "shown track.live_key \"C 0\" {}", "owner": "track", "path": ["live_key"], "value": "C 0", "text": "C 0"},
+  {"id": "shown track.live_key \"G10\" {}", "owner": "track", "path": ["live_key"], "value": "G10", "text": "G10"},
+  {"id": "shown track.live_play \"--\" {}", "owner": "track", "path": ["live_play"], "value": "--", "text": "--"},
+  {"id": "shown track.live_play \"HOLD\" {}", "owner": "track", "path": ["live_play"], "value": "HOLD", "text": "HOLD"},
+  {
+    "id": "shown track.live_play \"RE-LATCH\" {}",
+    "owner": "track",
+    "path": ["live_play"],
+    "value": "RE-LATCH",
+    "text": "RE-LATCH"
+  },
+  {"id": "shown track.live_velocity 1 {}", "owner": "track", "path": ["live_velocity"], "value": 1, "text": "1"},
+  {"id": "shown track.live_velocity 100 {}", "owner": "track", "path": ["live_velocity"], "value": 100, "text": "100"},
+  {"id": "shown track.live_velocity 127 {}", "owner": "track", "path": ["live_velocity"], "value": 127, "text": "127"},
+  {"id": "shown track.live_view \"KEY\" {}", "owner": "track", "path": ["live_view"], "value": "KEY", "text": "KEY"},
+  {
+    "id": "shown track.live_view \"NOTES IN PATTERN\" {}",
+    "owner": "track",
+    "path": ["live_view"],
+    "value": "NOTES IN PATTERN",
+    "text": "NOTES IN PATTERN"
+  },
+  {
+    "id": "shown track.live_view \"CHROMAT + SCALE\" {}",
+    "owner": "track",
+    "path": ["live_view"],
+    "value": "CHROMAT + SCALE",
+    "text": "CHROMAT + SCALE"
+  },
+  {"id": "shown track.live_jump 1 {}", "owner": "track", "path": ["live_jump"], "value": 1, "text": "1"},
+  {"id": "shown track.live_jump 3 {}", "owner": "track", "path": ["live_jump"], "value": 3, "text": "3"},
+  {"id": "shown track.live_pressure 0 {}", "owner": "track", "path": ["live_pressure"], "value": 0, "text": "0"},
+  {"id": "shown track.live_pressure 127 {}", "owner": "track", "path": ["live_pressure"], "value": 127, "text": "127"},
+  {"id": "shown track.live_timbre 0 {}", "owner": "track", "path": ["live_timbre"], "value": 0, "text": "0"},
+  {"id": "shown track.live_timbre 127 {}", "owner": "track", "path": ["live_timbre"], "value": 127, "text": "127"},
+  {"id": "shown output.channel 1 {}", "owner": "output", "path": ["channel"], "value": 1, "text": "01"},
+  {"id": "shown output.channel 16 {}", "owner": "output", "path": ["channel"], "value": 16, "text": "16"},
+  {"id": "shown pattern.program_change 1 {}", "owner": "pattern", "path": ["program_change"], "value": 1, "text": "1"},
+  {
+    "id": "shown pattern.program_change 128 {}",
+    "owner": "pattern",
+    "path": ["program_change"],
+    "value": 128,
+    "text": "128"
+  },
+  {
+    "id": "shown pattern.program_change null {}",
+    "owner": "pattern",
+    "path": ["program_change"],
+    "value": null,
+    "text": ""
+  },
+  {"id": "shown pattern.bank_msb 0 {}", "owner": "pattern", "path": ["bank_msb"], "value": 0, "text": "0"},
+  {"id": "shown pattern.bank_msb null {}", "owner": "pattern", "path": ["bank_msb"], "value": null, "text": ""},
+  {"id": "shown pattern.bank_lsb 127 {}", "owner": "pattern", "path": ["bank_lsb"], "value": 127, "text": "127"},
+  {"id": "shown pattern.bank_lsb null {}", "owner": "pattern", "path": ["bank_lsb"], "value": null, "text": ""},
+  {
+    "id": "shown pattern.trigger_mode \"RESTART\" {}",
+    "owner": "pattern",
+    "path": ["trigger_mode"],
+    "value": "RESTART",
+    "text": "RESTART"
+  },
+  {
+    "id": "shown pattern.trigger_mode \"FREE\" {}",
+    "owner": "pattern",
+    "path": ["trigger_mode"],
+    "value": "FREE",
+    "text": "FREE"
+  },
+  {"id": "shown pattern.run_mode \"--\" {}", "owner": "pattern", "path": ["run_mode"], "value": "--", "text": ""},
+  {
+    "id": "shown pattern.run_mode \"REVERSE\" {}",
+    "owner": "pattern",
+    "path": ["run_mode"],
+    "value": "REVERSE",
+    "text": "REVERSE"
+  },
+  {
+    "id": "shown pattern.run_mode \"PING PONG\" {}",
+    "owner": "pattern",
+    "path": ["run_mode"],
+    "value": "PING PONG",
+    "text": "PING PONG"
+  },
+  {
+    "id": "shown pattern.run_mode \"RANDOM BAR\" {}",
+    "owner": "pattern",
+    "path": ["run_mode"],
+    "value": "RANDOM BAR",
+    "text": "RANDOM BAR"
+  },
+  {
+    "id": "shown effect_chain.quantize \"1/16\" {}",
+    "owner": "effect_chain",
+    "path": ["quantize"],
+    "value": "1/16",
+    "text": "1/16"
+  },
+  {
+    "id": "shown effect_chain.quantize \"1/24\" {}",
+    "owner": "effect_chain",
+    "path": ["quantize"],
+    "value": "1/24",
+    "text": "1/24"
+  },
+  {
+    "id": "shown effect_chain.quantize_strength 0 {}",
+    "owner": "effect_chain",
+    "path": ["quantize_strength"],
+    "value": 0,
+    "text": "0%"
+  },
+  {
+    "id": "shown effect_chain.quantize_strength 37 {}",
+    "owner": "effect_chain",
+    "path": ["quantize_strength"],
+    "value": 37,
+    "text": "37%"
+  },
+  {
+    "id": "shown effect_chain.quantize_strength 100 {}",
+    "owner": "effect_chain",
+    "path": ["quantize_strength"],
+    "value": 100,
+    "text": "100%"
+  },
+  {
+    "id": "shown project.scale_mode \"STICK DOWN\" {}",
+    "owner": "project",
+    "path": ["scale_mode"],
+    "value": "STICK DOWN",
+    "text": "STICK DOWN"
+  },
+  {
+    "id": "shown project.scale_mode \"STICK UP\" {}",
+    "owner": "project",
+    "path": ["scale_mode"],
+    "value": "STICK UP",
+    "text": "STICK UP"
+  },
+  {
+    "id": "shown project.scale_mode \"FILTER\" {}",
+    "owner": "project",
+    "path": ["scale_mode"],
+    "value": "FILTER",
+    "text": "FILTER"
+  },
+  {"id": "shown project.key \"C\" {}", "owner": "project", "path": ["key"], "value": "C", "text": "C"},
+  {"id": "shown project.key \"F#\" {}", "owner": "project", "path": ["key"], "value": "F#", "text": "F#"},
+  {
+    "id": "shown project.time_signature \"4/4\" {}",
+    "owner": "project",
+    "path": ["time_signature"],
+    "value": "4/4",
+    "text": "4/4"
+  },
+  {
+    "id": "shown project.time_signature \"7/8\" {}",
+    "owner": "project",
+    "path": ["time_signature"],
+    "value": "7/8",
+    "text": "7/8"
+  },
+  {
+    "id": "shown project.quantize \"1/16\" {}",
+    "owner": "project",
+    "path": ["quantize"],
+    "value": "1/16",
+    "text": "1/16"
+  },
+  {"id": "shown project.bpm 120.0 {}", "owner": "project", "path": ["bpm"], "value": 120.0, "text": "120.0 BPM"},
+  {"id": "shown project.bpm 87.3 {}", "owner": "project", "path": ["bpm"], "value": 87.3, "text": "87.3 BPM"},
+  {"id": "shown track.elasticity 100.0 {}", "owner": "track", "path": ["elasticity"], "value": 100.0, "text": "100.00%"},
+  {"id": "shown track.elasticity 50.25 {}", "owner": "track", "path": ["elasticity"], "value": 50.25, "text": "50.25%"},
+  {"id": "shown lfo.waveform \"SINE\" {}", "owner": "lfo", "path": ["waveform"], "value": "SINE", "text": "SINE"},
+  {"id": "shown lfo.waveform \"RAND\" {}", "owner": "lfo", "path": ["waveform"], "value": "RAND", "text": "RAND"},
+  {"id": "shown lfo.waveform \"FLAT\" {}", "owner": "lfo", "path": ["waveform"], "value": "FLAT", "text": "FLAT"},
+  {"id": "shown lfo.rate \"1/4\" {}", "owner": "lfo", "path": ["rate"], "value": "1/4", "text": "1/4"},
+  {"id": "shown lfo.free_rate 1 {}", "owner": "lfo", "path": ["free_rate"], "value": 1, "text": "1%"},
+  {"id": "shown lfo.free_rate 37 {}", "owner": "lfo", "path": ["free_rate"], "value": 37, "text": "37%"},
+  {"id": "shown lfo.free_rate 100 {}", "owner": "lfo", "path": ["free_rate"], "value": 100, "text": "100%"},
+  {"id": "shown lfo.phase 0 {}", "owner": "lfo", "path": ["phase"], "value": 0, "text": "0\u00b0"},
+  {"id": "shown lfo.phase -90 {}", "owner": "lfo", "path": ["phase"], "value": -90, "text": "-90\u00b0"},
+  {"id": "shown lfo.phase 180 {}", "owner": "lfo", "path": ["phase"], "value": 180, "text": "180\u00b0"},
+  {"id": "shown lfo.phase -180 {}", "owner": "lfo", "path": ["phase"], "value": -180, "text": "-180\u00b0"},
+  {"id": "shown lfo.level 73 {}", "owner": "lfo", "path": ["level"], "value": 73, "text": "73%"},
+  {"id": "shown lfo.level 100 {}", "owner": "lfo", "path": ["level"], "value": 100, "text": "100%"},
+  {"id": "shown pattern.color 1 {}", "owner": "pattern", "path": ["color"], "value": 1, "text": "1"},
+  {"id": "shown pattern.color 8 {}", "owner": "pattern", "path": ["color"], "value": 8, "text": "8"},
+  {"id": "shown pattern.color 16 {}", "owner": "pattern", "path": ["color"], "value": 16, "text": "16"},
+  {
+    "id": "shown pattern.follow_action_1 \"--\" {}",
+    "owner": "pattern",
+    "path": ["follow_action_1"],
+    "value": "--",
+    "text": "--"
+  },
+  {
+    "id": "shown pattern.follow_action_1 \"NEXT\" {}",
+    "owner": "pattern",
+    "path": ["follow_action_1"],
+    "value": "NEXT",
+    "text": "NEXT"
+  },
+  {
+    "id": "shown pattern.follow_action_1 \"ANY\" {}",
+    "owner": "pattern",
+    "path": ["follow_action_1"],
+    "value": "ANY",
+    "text": "ANY"
+  },
+  {
+    "id": "shown pattern.follow_action_1 \"RSTR\" {}",
+    "owner": "pattern",
+    "path": ["follow_action_1"],
+    "value": "RSTR",
+    "text": "RSTR"
+  },
+  {
+    "id": "shown pattern.follow_action_1 \"LAST\" {}",
+    "owner": "pattern",
+    "path": ["follow_action_1"],
+    "value": "LAST",
+    "text": "LAST"
+  },
+  {
+    "id": "shown drum_lanes.lanes.note 48 {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "note"],
+    "value": 48,
+    "text": "48"
+  },
+  {
+    "id": "shown drum_lanes.lanes.note 55 {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "note"],
+    "value": 55,
+    "text": "55"
+  },
+  {"id": "shown drum_lanes.lanes.note 0 {}", "owner": "drum_lanes", "path": ["lanes", "note"], "value": 0, "text": "0"},
+  {
+    "id": "shown drum_lanes.lanes.output_channel \"TRACK CH\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "output_channel"],
+    "value": "TRACK CH",
+    "text": "TRACK CH"
+  },
+  {
+    "id": "shown drum_lanes.lanes.output_channel \"CH16\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "output_channel"],
+    "value": "CH16",
+    "text": "CH16"
+  },
+  {
+    "id": "shown drum_lanes.lanes.cv_gate_output \"GATE 1\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "cv_gate_output"],
+    "value": "GATE 1",
+    "text": "GATE 1"
+  },
+  {
+    "id": "shown drum_lanes.lanes.cv_gate_output \"CV/G 4\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "cv_gate_output"],
+    "value": "CV/G 4",
+    "text": "CV/G 4"
+  },
+  {
+    "id": "shown drum_lanes.lanes.cv_gate_output \"CV 2\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "cv_gate_output"],
+    "value": "CV 2",
+    "text": "CV 2"
+  },
+  {"id": "shown matrix_row.depth 200.0 {}", "owner": "matrix_row", "path": ["depth"], "value": 200.0, "text": "200%"},
+  {"id": "shown matrix_row.depth 25.0 {}", "owner": "matrix_row", "path": ["depth"], "value": 25.0, "text": "25%"},
+  {
+    "id": "shown matrix_row.offset 100.0 {}",
+    "owner": "matrix_row",
+    "path": ["offset"],
+    "value": 100.0,
+    "text": "100.0%"
+  },
+  {"id": "shown chord_modifier 0 {}", "owner": "chord_modifier", "path": [], "value": 0, "text": "OCTAVE -2"},
+  {"id": "shown chord_modifier 259 {}", "owner": "chord_modifier", "path": [], "value": 259, "text": "SPREAD UP ++"},
+  {
+    "id": "shown chord_modifier 773 {}",
+    "owner": "chord_modifier",
+    "path": [],
+    "value": 773,
+    "text": "KENNY BARRON (11)"
+  },
+  {"id": "shown chord_modifier 1031 {}", "owner": "chord_modifier", "path": [], "value": 1031, "text": "AUTO INV ON"},
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "ORDER",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 3 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3,
+    "text": "UP/DOWN",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 8 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 8,
+    "text": "VELOCITY UP",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 14 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 14,
+    "text": "CONVERGE DIVERGE",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 26 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 26,
+    "text": "DOUBLE 1:2",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 29 {\"effect\": \"ARP\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 29,
+    "text": "SILENCE 1:3",
+    "context": {"effect": "ARP", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "1/1",
+    "context": {"effect": "ARP", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"ARP\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "1/3",
+    "context": {"effect": "ARP", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 7 {\"effect\": \"ARP\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 7,
+    "text": "1/16",
+    "context": {"effect": "ARP", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"ARP\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "1/64",
+    "context": {"effect": "ARP", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-5",
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"ARP\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "-1",
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"ARP\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "OFF",
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 6 {\"effect\": \"ARP\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 6,
+    "text": "+1",
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"ARP\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "+5",
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-2",
+    "context": {"effect": "ARP", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"ARP\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "OFF",
+    "context": {"effect": "ARP", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"ARP\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "+2",
+    "context": {"effect": "ARP", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "ARP", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARP\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "ARP", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ARP\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ARP", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"ARP\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "200%",
+    "context": {"effect": "ARP", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARP", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARP\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "ARP", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ARP\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ARP", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARP", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARP\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "NOTE",
+    "context": {"effect": "ARP", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 6 {\"effect\": \"ARP\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 6,
+    "text": "1BAR",
+    "context": {"effect": "ARP", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 13 {\"effect\": \"ARP\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 13,
+    "text": "1/16",
+    "context": {"effect": "ARP", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARP", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARP\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "x1",
+    "context": {"effect": "ARP", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 16 {\"effect\": \"ARP\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 16,
+    "text": "x16",
+    "context": {"effect": "ARP", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"CHANCE\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "CHANCE", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"CHANCE\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15%",
+    "context": {"effect": "CHANCE", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"CHANCE\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "CHANCE", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"CHANCE\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "CHANCE", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"CHANCE\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "BAR",
+    "context": {"effect": "CHANCE", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"CHANCE\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "1/32",
+    "context": {"effect": "CHANCE", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"CHANCE\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "CHANCE", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"CHANCE\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "1/16",
+    "context": {"effect": "CHANCE", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ECHO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "1/64",
+    "context": {"effect": "ECHO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 12 {\"effect\": \"ECHO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 12,
+    "text": "3/16",
+    "context": {"effect": "ECHO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 26 {\"effect\": \"ECHO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 26,
+    "text": "4/7",
+    "context": {"effect": "ECHO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 43 {\"effect\": \"ECHO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 43,
+    "text": "1/1",
+    "context": {"effect": "ECHO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ECHO", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 63 {\"effect\": \"ECHO\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 63,
+    "text": "63",
+    "context": {"effect": "ECHO", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ECHO\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ECHO", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "+1",
+    "context": {"effect": "ECHO", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 60 {\"effect\": \"ECHO\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 60,
+    "text": "+60",
+    "context": {"effect": "ECHO", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ECHO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ECHO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "-1",
+    "context": {"effect": "ECHO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 60 {\"effect\": \"ECHO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 60,
+    "text": "-60",
+    "context": {"effect": "ECHO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ECHO\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "RE-LATCH",
+    "context": {"effect": "ECHO", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ECHO", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 12 {\"effect\": \"ECHO\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 12,
+    "text": "12",
+    "context": {"effect": "ECHO", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "ENV", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ENV\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15",
+    "context": {"effect": "ENV", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1024 {\"effect\": \"ENV\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1024,
+    "text": "1024",
+    "context": {"effect": "ENV", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 3072 {\"effect\": \"ENV\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3072,
+    "text": "3072",
+    "context": {"effect": "ENV", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "ENV", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ENV\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15",
+    "context": {"effect": "ENV", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 1024 {\"effect\": \"ENV\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1024,
+    "text": "1024",
+    "context": {"effect": "ENV", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 3072 {\"effect\": \"ENV\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3072,
+    "text": "3072",
+    "context": {"effect": "ENV", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "ENV", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ENV\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15",
+    "context": {"effect": "ENV", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 1024 {\"effect\": \"ENV\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1024,
+    "text": "1024",
+    "context": {"effect": "ENV", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 3072 {\"effect\": \"ENV\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3072,
+    "text": "3072",
+    "context": {"effect": "ENV", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "ENV", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ENV\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15%",
+    "context": {"effect": "ENV", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ENV\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ENV", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 92 {\"effect\": \"ENV\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 92,
+    "text": "-8%",
+    "context": {"effect": "ENV", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ENV\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "0%",
+    "context": {"effect": "ENV", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 108 {\"effect\": \"ENV\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 108,
+    "text": "8%",
+    "context": {"effect": "ENV", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"ENV\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "100%",
+    "context": {"effect": "ENV", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ENV", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ENV\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ENV", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 2944 {\"effect\": \"ENV\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2944,
+    "text": "2944",
+    "context": {"effect": "ENV", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "INPUT",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "C0",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "C#0",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "Eb0",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 123 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 123,
+    "text": "D10",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 127 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 127,
+    "text": "F#10",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 128 {\"effect\": \"EUCLID\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 128,
+    "text": "G10",
+    "context": {"effect": "EUCLID", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"EUCLID\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "1/1",
+    "context": {"effect": "EUCLID", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"EUCLID\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "1/64",
+    "context": {"effect": "EUCLID", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"EUCLID\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "EUCLID", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 32 {\"effect\": \"EUCLID\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 32,
+    "text": "32",
+    "context": {"effect": "EUCLID", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"EUCLID\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "EUCLID", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 32 {\"effect\": \"EUCLID\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 32,
+    "text": "32",
+    "context": {"effect": "EUCLID", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"EUCLID\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "EUCLID", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"EUCLID\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "EUCLID", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 31 {\"effect\": \"EUCLID\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 31,
+    "text": "31",
+    "context": {"effect": "EUCLID", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"EUCLID\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "EUCLID", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"EUCLID\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "EUCLID", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"EUCLID\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "200%",
+    "context": {"effect": "EUCLID", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"FILTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "C0",
+    "context": {"effect": "FILTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 64 {\"effect\": \"FILTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 64,
+    "text": "E5",
+    "context": {"effect": "FILTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 127 {\"effect\": \"FILTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 127,
+    "text": "G10",
+    "context": {"effect": "FILTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 3 {\"effect\": \"FILTER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3,
+    "text": "Eb0",
+    "context": {"effect": "FILTER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 106 {\"effect\": \"FILTER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 106,
+    "text": "Bb8",
+    "context": {"effect": "FILTER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"FILTER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "CC0",
+    "context": {"effect": "FILTER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 119 {\"effect\": \"FILTER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 119,
+    "text": "CC119",
+    "context": {"effect": "FILTER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 64 {\"effect\": \"FILTER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 64,
+    "text": "CC64",
+    "context": {"effect": "FILTER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"FILTER\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "FILTER", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 127 {\"effect\": \"FILTER\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 127,
+    "text": "127",
+    "context": {"effect": "FILTER", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 101 {\"effect\": \"FILTER\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 101,
+    "text": "101",
+    "context": {"effect": "FILTER", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"HARMO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-36",
+    "context": {"effect": "HARMO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 16 {\"effect\": \"HARMO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 16,
+    "text": "-20",
+    "context": {"effect": "HARMO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 36 {\"effect\": \"HARMO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 36,
+    "text": "--",
+    "context": {"effect": "HARMO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 39 {\"effect\": \"HARMO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 39,
+    "text": "+3",
+    "context": {"effect": "HARMO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 72 {\"effect\": \"HARMO\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 72,
+    "text": "+36",
+    "context": {"effect": "HARMO", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 24 {\"effect\": \"HARMO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 24,
+    "text": "-12",
+    "context": {"effect": "HARMO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 45 {\"effect\": \"HARMO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 45,
+    "text": "+9",
+    "context": {"effect": "HARMO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"LFO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "SINE",
+    "context": {"effect": "LFO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"LFO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "RAMP",
+    "context": {"effect": "LFO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"LFO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "RAND",
+    "context": {"effect": "LFO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"LFO\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "16BAR",
+    "context": {"effect": "LFO", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 7 {\"effect\": \"LFO\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 7,
+    "text": "1BAR",
+    "context": {"effect": "LFO", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 18 {\"effect\": \"LFO\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 18,
+    "text": "1/128",
+    "context": {"effect": "LFO", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"LFO\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-180\u00b0",
+    "context": {"effect": "LFO", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 165 {\"effect\": \"LFO\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 165,
+    "text": "-15\u00b0",
+    "context": {"effect": "LFO", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 180 {\"effect\": \"LFO\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 180,
+    "text": "0\u00b0",
+    "context": {"effect": "LFO", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 359 {\"effect\": \"LFO\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 359,
+    "text": "179\u00b0",
+    "context": {"effect": "LFO", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 360 {\"effect\": \"LFO\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 360,
+    "text": "180\u00b0",
+    "context": {"effect": "LFO", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"LFO\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "0%",
+    "context": {"effect": "LFO", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 108 {\"effect\": \"LFO\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 108,
+    "text": "8%",
+    "context": {"effect": "LFO", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"LFO\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "100%",
+    "context": {"effect": "LFO", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 92 {\"effect\": \"LFO\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 92,
+    "text": "-8%",
+    "context": {"effect": "LFO", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"LFO\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "100%",
+    "context": {"effect": "LFO", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"LFO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "LOOP",
+    "context": {"effect": "LFO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"LFO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "ONCE",
+    "context": {"effect": "LFO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 3 {\"effect\": \"LFO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3,
+    "text": "2x",
+    "context": {"effect": "LFO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 17 {\"effect\": \"LFO\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 17,
+    "text": "16x",
+    "context": {"effect": "LFO", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"MONO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "FIRST",
+    "context": {"effect": "MONO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"MONO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "RANDOM",
+    "context": {"effect": "MONO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"MONO\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "HIGH",
+    "context": {"effect": "MONO", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "A MIDI",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "D MIDI TRS",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "USB DEVICE",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 7 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 7,
+    "text": "CV 1/GATE",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"OUTPUT\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "CV 4/GATE",
+    "context": {"effect": "OUTPUT", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"OUTPUT\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "01",
+    "context": {"effect": "OUTPUT", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 9 {\"effect\": \"OUTPUT\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 9,
+    "text": "10",
+    "context": {"effect": "OUTPUT", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"OUTPUT\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "16",
+    "context": {"effect": "OUTPUT", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"OUTPUT\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "6",
+    "context": {"effect": "OUTPUT", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 6 {\"effect\": \"OUTPUT\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 6,
+    "text": "7",
+    "context": {"effect": "OUTPUT", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"RANDOM\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-36",
+    "context": {"effect": "RANDOM", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 36 {\"effect\": \"RANDOM\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 36,
+    "text": "--",
+    "context": {"effect": "RANDOM", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 48 {\"effect\": \"RANDOM\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 48,
+    "text": "+12",
+    "context": {"effect": "RANDOM", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 72 {\"effect\": \"RANDOM\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 72,
+    "text": "+36",
+    "context": {"effect": "RANDOM", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"RANDOM\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "-35",
+    "context": {"effect": "RANDOM", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 69 {\"effect\": \"RANDOM\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 69,
+    "text": "+33",
+    "context": {"effect": "RANDOM", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"RANDOM\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-5",
+    "context": {"effect": "RANDOM", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"RANDOM\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "--",
+    "context": {"effect": "RANDOM", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 6 {\"effect\": \"RANDOM\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 6,
+    "text": "+1",
+    "context": {"effect": "RANDOM", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"RANDOM\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "+5",
+    "context": {"effect": "RANDOM", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"RANDOM\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-100",
+    "context": {"effect": "RANDOM", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"RANDOM\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "--",
+    "context": {"effect": "RANDOM", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 108 {\"effect\": \"RANDOM\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 108,
+    "text": "+8",
+    "context": {"effect": "RANDOM", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"RANDOM\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "+100",
+    "context": {"effect": "RANDOM", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"RANDOM\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "--",
+    "context": {"effect": "RANDOM", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 150 {\"effect\": \"RANDOM\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 150,
+    "text": "+150%",
+    "context": {"effect": "RANDOM", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 400 {\"effect\": \"RANDOM\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 400,
+    "text": "+400%",
+    "context": {"effect": "RANDOM", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"RANDOM\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "RANDOM", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"RANDOM\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "RANDOM", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "REGISTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"REGISTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15",
+    "context": {"effect": "REGISTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 21845 {\"effect\": \"REGISTER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 21845,
+    "text": "21845",
+    "context": {"effect": "REGISTER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "1/1",
+    "context": {"effect": "REGISTER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"REGISTER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "1/48",
+    "context": {"effect": "REGISTER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 11 {\"effect\": \"REGISTER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 11,
+    "text": "1/64",
+    "context": {"effect": "REGISTER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"REGISTER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "2",
+    "context": {"effect": "REGISTER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 16 {\"effect\": \"REGISTER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 16,
+    "text": "16",
+    "context": {"effect": "REGISTER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "REGISTER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"REGISTER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "REGISTER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "C0",
+    "context": {"effect": "REGISTER", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 72 {\"effect\": \"REGISTER\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 72,
+    "text": "C6",
+    "context": {"effect": "REGISTER", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 127 {\"effect\": \"REGISTER\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 127,
+    "text": "G10",
+    "context": {"effect": "REGISTER", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0",
+    "context": {"effect": "REGISTER", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 60 {\"effect\": \"REGISTER\", \"parameter\": 5}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 60,
+    "text": "60",
+    "context": {"effect": "REGISTER", "parameter": 5}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"REGISTER\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "REGISTER", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 800 {\"effect\": \"REGISTER\", \"parameter\": 6}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 800,
+    "text": "800%",
+    "context": {"effect": "REGISTER", "parameter": 6}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SCALER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "C",
+    "context": {"effect": "SCALER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"SCALER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "C#",
+    "context": {"effect": "SCALER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 3 {\"effect\": \"SCALER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 3,
+    "text": "Eb",
+    "context": {"effect": "SCALER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 11 {\"effect\": \"SCALER\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 11,
+    "text": "B",
+    "context": {"effect": "SCALER", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"SCALER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "FILTER",
+    "context": {"effect": "SCALER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SCALER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-36",
+    "context": {"effect": "SCALER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 33 {\"effect\": \"SCALER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 33,
+    "text": "-3",
+    "context": {"effect": "SCALER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 36 {\"effect\": \"SCALER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 36,
+    "text": "OFF",
+    "context": {"effect": "SCALER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 39 {\"effect\": \"SCALER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 39,
+    "text": "+3",
+    "context": {"effect": "SCALER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 72 {\"effect\": \"SCALER\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 72,
+    "text": "+36",
+    "context": {"effect": "SCALER", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SHAPER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "KEYS",
+    "context": {"effect": "SHAPER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"SHAPER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "PBEND",
+    "context": {"effect": "SHAPER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"SHAPER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "CC0",
+    "context": {"effect": "SHAPER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 62 {\"effect\": \"SHAPER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 62,
+    "text": "CC58",
+    "context": {"effect": "SHAPER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 123 {\"effect\": \"SHAPER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 123,
+    "text": "CC119",
+    "context": {"effect": "SHAPER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SHAPER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-100%",
+    "context": {"effect": "SHAPER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 92 {\"effect\": \"SHAPER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 92,
+    "text": "-8%",
+    "context": {"effect": "SHAPER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SHAPER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "0%",
+    "context": {"effect": "SHAPER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 108 {\"effect\": \"SHAPER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 108,
+    "text": "8%",
+    "context": {"effect": "SHAPER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"SHAPER\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "100%",
+    "context": {"effect": "SHAPER", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SPRING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "PBEND",
+    "context": {"effect": "SPRING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"SPRING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "AFTR",
+    "context": {"effect": "SPRING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 2 {\"effect\": \"SPRING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 2,
+    "text": "CC0",
+    "context": {"effect": "SPRING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 121 {\"effect\": \"SPRING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 121,
+    "text": "CC119",
+    "context": {"effect": "SPRING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0.10",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 24 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 24,
+    "text": "0.19",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 87 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 87,
+    "text": "1",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "1.41",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 150 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 150,
+    "text": "5.32",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 199 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 199,
+    "text": "19.48",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 200 {\"effect\": \"SPRING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 200,
+    "text": "20",
+    "context": {"effect": "SPRING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0.01",
+    "context": {"effect": "SPRING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 87 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 87,
+    "text": "OFF",
+    "context": {"effect": "SPRING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 88 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 88,
+    "text": "1.06",
+    "context": {"effect": "SPRING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 99 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 99,
+    "text": "1.90",
+    "context": {"effect": "SPRING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "2",
+    "context": {"effect": "SPRING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SPRING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-100%",
+    "context": {"effect": "SPRING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 25 {\"effect\": \"SPRING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 25,
+    "text": "-50%",
+    "context": {"effect": "SPRING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 50 {\"effect\": \"SPRING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 50,
+    "text": "OFF",
+    "context": {"effect": "SPRING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 54 {\"effect\": \"SPRING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 54,
+    "text": "8%",
+    "context": {"effect": "SPRING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SPRING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "SPRING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SPRING\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "AUTO",
+    "context": {"effect": "SPRING", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"SPRING\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "0%",
+    "context": {"effect": "SPRING", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 101 {\"effect\": \"SPRING\", \"parameter\": 4}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 101,
+    "text": "100%",
+    "context": {"effect": "SPRING", "parameter": 4}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SWING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "SWING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 50 {\"effect\": \"SWING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 50,
+    "text": "50%",
+    "context": {"effect": "SWING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SWING\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "SWING", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SWING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "1/3",
+    "context": {"effect": "SWING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"SWING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "1/16",
+    "context": {"effect": "SWING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 8 {\"effect\": \"SWING\", \"parameter\": 1}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 8,
+    "text": "1/64",
+    "context": {"effect": "SWING", "parameter": 1}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SWING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "SWING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SWING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "SWING", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SWING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "SWING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"SWING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "SWING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"SWING\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "SWING", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 38 {\"effect\": \"SPRING\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 38,
+    "text": "0.07",
+    "context": {"effect": "SPRING", "parameter": 2},
+    "typed": 36
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 15 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 15,
+    "text": "15"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 16 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 16,
+    "text": "16 1BAR"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 17 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 17,
+    "text": "17 1:1"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 24 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 24,
+    "text": "24 1:8"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 32 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 32,
+    "text": "32 2 BARS"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 33 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 33,
+    "text": "33 2:1"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 48 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 48,
+    "text": "48 3 BARS"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 100 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 100,
+    "text": "100 6:4"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 512 {}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 512,
+    "text": "512 32 BARS"
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 28 {\"time_signature\": \"7/8\"}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 28,
+    "text": "28 2 BARS",
+    "context": {"time_signature": "7/8"}
+  },
+  {
+    "id": "shown pattern.length_in_sixteenth_notes 24 {\"time_signature\": \"3/4\"}",
+    "owner": "pattern",
+    "path": ["length_in_sixteenth_notes"],
+    "value": 24,
+    "text": "24 2 BARS",
+    "context": {"time_signature": "3/4"}
+  },
+  {
+    "id": "shown pattern.follow_length_in_sixteenth_notes 0 {}",
+    "owner": "pattern",
+    "path": ["follow_length_in_sixteenth_notes"],
+    "value": 0,
+    "text": "END OF PTRN"
+  },
+  {
+    "id": "shown pattern.follow_length_in_sixteenth_notes 16 {}",
+    "owner": "pattern",
+    "path": ["follow_length_in_sixteenth_notes"],
+    "value": 16,
+    "text": "16 1 BAR"
+  },
+  {
+    "id": "shown pattern.follow_length_in_sixteenth_notes 496 {}",
+    "owner": "pattern",
+    "path": ["follow_length_in_sixteenth_notes"],
+    "value": 496,
+    "text": "496 31 BARS"
+  },
+  {"id": "shown note.length_in_ticks 48 {}", "owner": "note", "path": ["length_in_ticks"], "value": 48, "text": "1"},
+  {
+    "id": "shown note.length_in_ticks 72 {}",
+    "owner": "note",
+    "path": ["length_in_ticks"],
+    "value": 72,
+    "text": "1+",
+    "typed": 49
+  },
+  {"id": "shown note.length_in_ticks 769 {}", "owner": "note", "path": ["length_in_ticks"], "value": 769, "text": "16+"},
+  {"id": "shown note.velocity 100 {}", "owner": "note", "path": ["velocity"], "value": 100, "text": "100"},
+  {"id": "shown note.velocity 1 {}", "owner": "note", "path": ["velocity"], "value": 1, "text": "1"},
+  {"id": "shown note.velocity 64 {}", "owner": "note", "path": ["velocity"], "value": 64, "text": "64"},
+  {"id": "shown note.chance 100 {}", "owner": "note", "path": ["chance"], "value": 100, "text": "100%"},
+  {"id": "shown note.chance 37 {}", "owner": "note", "path": ["chance"], "value": 37, "text": "37%"},
+  {"id": "shown note.chance 99 {}", "owner": "note", "path": ["chance"], "value": 99, "text": "99%"},
+  {"id": "shown note.pitch \"C 5\" {}", "owner": "note", "path": ["pitch"], "value": "C 5", "text": "C 5"},
+  {
+    "id": "shown output.port {\"port\": \"A\"} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "A"},
+    "text": "A MIDI"
+  },
+  {
+    "id": "shown output.port {\"port\": \"B\"} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "B"},
+    "text": "B MIDI"
+  },
+  {
+    "id": "shown output.port {\"port\": \"C\"} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "C"},
+    "text": "C MIDI"
+  },
+  {
+    "id": "shown output.port {\"port\": \"D\"} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "D"},
+    "text": "D MIDI TRS"
+  },
+  {
+    "id": "shown output.port {\"port\": \"USB DEVICE\", \"cable\": 1} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "USB DEVICE", "cable": 1},
+    "text": "USB DEVICE"
+  },
+  {
+    "id": "shown output.port {\"port\": \"USB DEVICE\", \"cable\": 3} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "USB DEVICE", "cable": 3},
+    "text": "USB DEV 3"
+  },
+  {
+    "id": "shown output.port {\"port\": \"USB HOST\", \"cable\": 16} {}",
+    "owner": "output",
+    "path": ["port"],
+    "value": {"port": "USB HOST", "cable": 16},
+    "text": "USB HOST 16"
+  },
+  {"id": "shown input.poly \"ALL\" {}", "owner": "input", "path": ["poly"], "value": "ALL", "text": "ALL ACTIVE"},
+  {"id": "shown input.poly \"NONE\" {}", "owner": "input", "path": ["poly"], "value": "NONE", "text": "--"},
+  {"id": "shown input.poly \"CV/GATE\" {}", "owner": "input", "path": ["poly"], "value": "CV/GATE", "text": "CV/GATE"},
+  {
+    "id": "shown input.poly {\"port\": \"A\"} {}",
+    "owner": "input",
+    "path": ["poly"],
+    "value": {"port": "A"},
+    "text": "A MIDI"
+  },
+  {
+    "id": "shown input.poly {\"port\": \"B\"} {}",
+    "owner": "input",
+    "path": ["poly"],
+    "value": {"port": "B"},
+    "text": "B MIDI TRS"
+  },
+  {
+    "id": "shown input.poly {\"port\": \"USB DEVICE\", \"cable\": 1} {}",
+    "owner": "input",
+    "path": ["poly"],
+    "value": {"port": "USB DEVICE", "cable": 1},
+    "text": "USB DEVICE"
+  },
+  {
+    "id": "shown input.poly {\"port\": \"USB HOST\", \"cable\": 16} {}",
+    "owner": "input",
+    "path": ["poly"],
+    "value": {"port": "USB HOST", "cable": 16},
+    "text": "USB HOST 16"
+  },
+  {
+    "id": "shown input.mpe {\"port\": \"A\"} {}",
+    "owner": "input",
+    "path": ["mpe"],
+    "value": {"port": "A"},
+    "text": "A MIDI"
+  },
+  {
+    "id": "shown input.mpe {\"port\": \"USB DEVICE\", \"cable\": 2} {}",
+    "owner": "input",
+    "path": ["mpe"],
+    "value": {"port": "USB DEVICE", "cable": 2},
+    "text": "USB DEV 2"
+  },
+  {
+    "id": "shown input.mpe {\"port\": \"USB HOST\", \"cable\": 1} {}",
+    "owner": "input",
+    "path": ["mpe"],
+    "value": {"port": "USB HOST", "cable": 1},
+    "text": "USB HOST"
+  },
+  {"id": "shown input.mpe \"NONE\" {}", "owner": "input", "path": ["mpe"], "value": "NONE", "text": "--"},
+  {"id": "shown input.channel 1 {}", "owner": "input", "path": ["channel"], "value": 1, "text": "01"},
+  {"id": "shown input.channel 16 {}", "owner": "input", "path": ["channel"], "value": 16, "text": "16"},
+  {"id": "shown input.channel \"ALL\" {}", "owner": "input", "path": ["channel"], "value": "ALL", "text": "ALL 1..16"},
+  {
+    "id": "shown source {\"type\": \"PITCHBEND\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "PITCHBEND"},
+    "text": "PITCHBEND"
+  },
+  {
+    "id": "shown source {\"type\": \"AFTERTOUCH\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "AFTERTOUCH"},
+    "text": "AFTERTOUCH"
+  },
+  {
+    "id": "shown source {\"type\": \"KEYTRACKING\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "KEYTRACKING"},
+    "text": "KEYTRACKING"
+  },
+  {
+    "id": "shown source {\"type\": \"VELOCITY\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "VELOCITY"},
+    "text": "VELOCITY"
+  },
+  {
+    "id": "shown source {\"type\": \"FILL\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "FILL"},
+    "text": "FILL"
+  },
+  {
+    "id": "shown source {\"type\": \"CC\", \"number\": 0} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "CC", "number": 0},
+    "text": "CC0 BANK MSB"
+  },
+  {
+    "id": "shown source {\"type\": \"CC\", \"number\": 119} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "CC", "number": 119},
+    "text": "CC119"
+  },
+  {
+    "id": "shown source {\"type\": \"CV IN\", \"number\": 2} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "CV IN", "number": 2},
+    "text": "CV IN 2"
+  },
+  {
+    "id": "shown source {\"type\": \"CV IN\", \"number\": 1} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "CV IN", "number": 1},
+    "text": "CV IN 1"
+  },
+  {
+    "id": "shown source {\"type\": \"LFO\", \"lfo\": \"B\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "LFO", "lfo": "B"},
+    "text": "LFO B"
+  },
+  {
+    "id": "shown source {\"type\": \"LFO\", \"lfo\": \"A\"} {}",
+    "owner": "source",
+    "path": [],
+    "value": {"type": "LFO", "lfo": "A"},
+    "text": "LFO A"
+  },
+  {
+    "id": "shown id {\"type\": \"PITCHBEND\"} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "PITCHBEND"},
+    "text": "PITCHBEND"
+  },
+  {
+    "id": "shown id {\"type\": \"AFTERTOUCH\"} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "AFTERTOUCH"},
+    "text": "AFTERTOUCH"
+  },
+  {"id": "shown id {\"type\": \"PC\"} {}", "owner": "id", "path": [], "value": {"type": "PC"}, "text": "PC"},
+  {
+    "id": "shown id {\"type\": \"VELOCITY\"} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "VELOCITY"},
+    "text": "VELOCITY"
+  },
+  {
+    "id": "shown id {\"type\": \"CV OUT\", \"number\": 4} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "CV OUT", "number": 4},
+    "text": "CV4"
+  },
+  {
+    "id": "shown id {\"type\": \"CC\", \"number\": 119} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "CC", "number": 119},
+    "text": "CC119"
+  },
+  {
+    "id": "shown id {\"type\": \"CC\", \"number\": 0} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "CC", "number": 0},
+    "text": "CC0 BANK MSB"
+  },
+  {
+    "id": "shown id {\"type\": \"CC\", \"number\": 7} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "CC", "number": 7},
+    "text": "CC7 VOLUME"
+  },
+  {
+    "id": "shown id {\"type\": \"VOID\", \"number\": 1} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "VOID", "number": 1},
+    "text": "VOID > 1"
+  },
+  {
+    "id": "shown id {\"type\": \"CV IN\", \"number\": 1} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "CV IN", "number": 1},
+    "text": "CV IN 1"
+  },
+  {
+    "id": "shown id {\"type\": \"NRPN\", \"msb\": 2, \"bits\": 7, \"lsb\": 3} {}",
+    "owner": "id",
+    "path": [],
+    "value": {"type": "NRPN", "msb": 2, "bits": 7, "lsb": 3},
+    "text": "0x02 0x03 (259)"
+  },
+  {
+    "id": "shown drum_lanes.lanes.input \"LINKED\" {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "input"],
+    "value": "LINKED",
+    "text": "LINKED"
+  },
+  {
+    "id": "shown drum_lanes.lanes.input 5 {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "input"],
+    "value": 5,
+    "text": "5 ANY CH"
+  },
+  {
+    "id": "shown drum_lanes.lanes.input 127 {}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "input"],
+    "value": 127,
+    "text": "127 ANY CH"
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"number\": 7, \"type\": \"CC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "CC", "number": 7}}
+  },
+  {
+    "id": "shown lane.default 64 {\"destination\": {\"number\": 7, \"type\": \"CC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 64,
+    "text": "64",
+    "context": {"destination": {"type": "CC", "number": 7}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"number\": 7, \"type\": \"CC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "CC", "number": 7}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"type\": \"AFTERTOUCH\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "AFTERTOUCH"}}
+  },
+  {
+    "id": "shown lane.default 64 {\"destination\": {\"type\": \"AFTERTOUCH\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 64,
+    "text": "64",
+    "context": {"destination": {"type": "AFTERTOUCH"}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"type\": \"AFTERTOUCH\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "AFTERTOUCH"}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"key\": \"C 5\", \"type\": \"POLY AFTERTOUCH\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "POLY AFTERTOUCH", "key": "C 5"}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"key\": \"C 5\", \"type\": \"POLY AFTERTOUCH\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "POLY AFTERTOUCH", "key": "C 5"}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"first_number\": 1, \"second_number\": 2, \"type\": \"CC PAIR\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "CC PAIR", "first_number": 1, "second_number": 2}}
+  },
+  {
+    "id": "shown lane.default 8192 {\"destination\": {\"first_number\": 1, \"second_number\": 2, \"type\": \"CC PAIR\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 8192,
+    "text": "8192",
+    "context": {"destination": {"type": "CC PAIR", "first_number": 1, "second_number": 2}}
+  },
+  {
+    "id": "shown lane.default 16383 {\"destination\": {\"first_number\": 1, \"second_number\": 2, \"type\": \"CC PAIR\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16383,
+    "text": "16383",
+    "context": {"destination": {"type": "CC PAIR", "first_number": 1, "second_number": 2}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"bits\": 14, \"lsb\": 3, \"msb\": 2, \"type\": \"NRPN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "NRPN", "msb": 2, "bits": 14, "lsb": 3}}
+  },
+  {
+    "id": "shown lane.default 8192 {\"destination\": {\"bits\": 14, \"lsb\": 3, \"msb\": 2, \"type\": \"NRPN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 8192,
+    "text": "8192",
+    "context": {"destination": {"type": "NRPN", "msb": 2, "bits": 14, "lsb": 3}}
+  },
+  {
+    "id": "shown lane.default 16383 {\"destination\": {\"bits\": 14, \"lsb\": 3, \"msb\": 2, \"type\": \"NRPN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16383,
+    "text": "16383",
+    "context": {"destination": {"type": "NRPN", "msb": 2, "bits": 14, "lsb": 3}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"type\": \"PC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "1",
+    "context": {"destination": {"type": "PC"}}
+  },
+  {
+    "id": "shown lane.default 64 {\"destination\": {\"type\": \"PC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 64,
+    "text": "65",
+    "context": {"destination": {"type": "PC"}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"type\": \"PC\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "128",
+    "context": {"destination": {"type": "PC"}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"type\": \"VELOCITY\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "VELOCITY"}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"type\": \"VELOCITY\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "VELOCITY"}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"number\": 1, \"type\": \"VOID\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "VOID", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 127 {\"destination\": {\"number\": 1, \"type\": \"VOID\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "VOID", "number": 1}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 16383 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 16383,
+    "text": "100%",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "-100%",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 65535 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 65535,
+    "text": "5 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "-5 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 65535 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 65535,
+    "text": "5 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "-5 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 127 {\"destination\": {\"number\": 7, \"type\": \"CC\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 127,
+    "text": "127",
+    "context": {"destination": {"type": "CC", "number": 7}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"number\": 7, \"type\": \"CC\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "0",
+    "context": {"destination": {"type": "CC", "number": 7}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 127 {\"destination\": {\"type\": \"PC\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 127,
+    "text": "128",
+    "context": {"destination": {"type": "PC"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"type\": \"PC\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "1",
+    "context": {"destination": {"type": "PC"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 16383 {\"destination\": {\"bits\": 14, \"lsb\": 3, \"msb\": 2, \"type\": \"NRPN\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 16383,
+    "text": "16383",
+    "context": {"destination": {"type": "NRPN", "msb": 2, "bits": 14, "lsb": 3}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 10 {\"destination\": {\"effect_id\": 1, \"parameter_index\": 1, \"project\": \"A\", \"track\": 0, \"type\": \"FX\"}, \"track\": {\"effects\": {\"slots\": {\"1\": {\"effect_id\": 1, \"parameters\": [{\"index\": 0, \"name\": \"STYLE\"}, {\"index\": 1, \"name\": \"RATE\"}], \"type\": \"ARP\"}}}, \"number\": 0}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 10,
+    "text": "1/64",
+    "context": {
+      "destination": {"type": "FX", "effect_id": 1, "track": 0, "project": "A", "parameter_index": 1},
+      "track": {
+        "number": 0,
+        "effects": {
+          "slots": {
+            "1": {"effect_id": 1, "type": "ARP", "parameters": [{"index": 0, "name": "STYLE"}, {"index": 1, "name": "RATE"}]}
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "shown pattern_automation.points.value 0 {\"destination\": {\"effect_id\": 1, \"parameter_index\": 1, \"project\": \"A\", \"track\": 0, \"type\": \"FX\"}, \"track\": {\"effects\": {\"slots\": {\"1\": {\"effect_id\": 1, \"parameters\": [{\"index\": 0, \"name\": \"STYLE\"}, {\"index\": 1, \"name\": \"RATE\"}], \"type\": \"ARP\"}}}, \"number\": 0}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 0,
+    "text": "1/1",
+    "context": {
+      "destination": {"type": "FX", "effect_id": 1, "track": 0, "project": "A", "parameter_index": 1},
+      "track": {
+        "number": 0,
+        "effects": {
+          "slots": {
+            "1": {"effect_id": 1, "type": "ARP", "parameters": [{"index": 0, "name": "STYLE"}, {"index": 1, "name": "RATE"}]}
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARP\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "ARP", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARP\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "ARP", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ARP\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ARP", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ECHO\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "ECHO", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ECHO\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15%",
+    "context": {"effect": "ECHO", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ECHO\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ECHO", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"LFO\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "LFO", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"LFO\", \"parameter\": 2}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "LFO", "parameter": 2}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-64",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 63 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 63,
+    "text": "-1",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 64 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 64,
+    "text": "--",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 65 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 65,
+    "text": "OFF",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 66 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 66,
+    "text": "TIE",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 67 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 67,
+    "text": "RAND",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 68 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 68,
+    "text": "JUMP",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 69 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 69,
+    "text": "+1",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 132 {\"effect\": \"ARPOLY\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 132,
+    "text": "+64",
+    "context": {"effect": "ARPOLY", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 44 {\"effect\": \"ARPOLY\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 44,
+    "text": "-20",
+    "context": {"effect": "ARPOLY", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 110 {\"effect\": \"ARPOLY\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 110,
+    "text": "+42",
+    "context": {"effect": "ARPOLY", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARPOLY\", \"parameter\": 11}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARPOLY", "parameter": 11}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARPOLY\", \"parameter\": 11}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ARPOLY", "parameter": 11}
+  },
+  {
+    "id": "shown parameter.value 8 {\"effect\": \"ARPOLY\", \"parameter\": 11}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 8,
+    "text": "8",
+    "context": {"effect": "ARPOLY", "parameter": 11}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARPOLY\", \"parameter\": 13}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARPOLY", "parameter": 13}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARPOLY\", \"parameter\": 13}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ARPOLY", "parameter": 13}
+  },
+  {
+    "id": "shown parameter.value 8 {\"effect\": \"ARPOLY\", \"parameter\": 13}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 8,
+    "text": "8",
+    "context": {"effect": "ARPOLY", "parameter": 13}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARPOLY\", \"parameter\": 15}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "OFF",
+    "context": {"effect": "ARPOLY", "parameter": 15}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ARPOLY\", \"parameter\": 15}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "+1",
+    "context": {"effect": "ARPOLY", "parameter": 15}
+  },
+  {
+    "id": "shown parameter.value 24 {\"effect\": \"ARPOLY\", \"parameter\": 15}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 24,
+    "text": "+24",
+    "context": {"effect": "ARPOLY", "parameter": 15}
+  },
+  {
+    "id": "shown parameter.value 512 {\"effect\": \"ARPOLY\", \"parameter\": 15}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 512,
+    "text": "+512",
+    "context": {"effect": "ARPOLY", "parameter": 15}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ARPOLY\", \"parameter\": 14}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "ARPOLY", "parameter": 14}
+  },
+  {
+    "id": "shown parameter.value 24 {\"effect\": \"ARPOLY\", \"parameter\": 14}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 24,
+    "text": "24%",
+    "context": {"effect": "ARPOLY", "parameter": 14}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ARPOLY\", \"parameter\": 14}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ARPOLY", "parameter": 14}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"CHANCE\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "0%",
+    "context": {"effect": "CHANCE", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"CHANCE\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "15%",
+    "context": {"effect": "CHANCE", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"CHANCE\", \"parameter\": 3}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "CHANCE", "parameter": 3}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "-100%",
+    "context": {"effect": "ENV", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 5 {\"effect\": \"ENV\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 5,
+    "text": "-50%",
+    "context": {"effect": "ENV", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 10 {\"effect\": \"ENV\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 10,
+    "text": "0%",
+    "context": {"effect": "ENV", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ENV\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "50%",
+    "context": {"effect": "ENV", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 20 {\"effect\": \"ENV\", \"parameter\": 7}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 20,
+    "text": "100%",
+    "context": {"effect": "ENV", "parameter": 7}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"ENV\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "ALL",
+    "context": {"effect": "ENV", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ENV\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "C 0",
+    "context": {"effect": "ENV", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 4 {\"effect\": \"ENV\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 4,
+    "text": "Eb0",
+    "context": {"effect": "ENV", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 128 {\"effect\": \"ENV\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 128,
+    "text": "G10",
+    "context": {"effect": "ENV", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 0 {\"effect\": \"SCALER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 0,
+    "text": "FOLLOW pSCALE",
+    "context": {"effect": "SCALER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"SCALER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "MAJ MAJOR",
+    "context": {"effect": "SCALER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 9 {\"effect\": \"SCALER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 9,
+    "text": "MAJ LYDIAN AUGMENTED",
+    "context": {"effect": "SCALER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 28 {\"effect\": \"SCALER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 28,
+    "text": "DOMI ARABIC (7)",
+    "context": {"effect": "SCALER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 66 {\"effect\": \"SCALER\", \"parameter\": 0}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 66,
+    "text": "INT OCTAVE",
+    "context": {"effect": "SCALER", "parameter": 0}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1",
+    "context": {"effect": "ECHO", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 64 {\"effect\": \"ECHO\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 64,
+    "text": "64",
+    "context": {"effect": "ECHO", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 127 {\"effect\": \"ECHO\", \"parameter\": 9}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 127,
+    "text": "127",
+    "context": {"effect": "ECHO", "parameter": 9}
+  },
+  {
+    "id": "shown parameter.value 1 {\"effect\": \"ECHO\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 1,
+    "text": "1%",
+    "context": {"effect": "ECHO", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 50 {\"effect\": \"ECHO\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 50,
+    "text": "50%",
+    "context": {"effect": "ECHO", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 100 {\"effect\": \"ECHO\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 100,
+    "text": "100%",
+    "context": {"effect": "ECHO", "parameter": 10}
+  },
+  {
+    "id": "shown parameter.value 12 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 12,
+    "text": "1/64",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 15 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 15,
+    "text": "1/48",
+    "context": {"effect": "ARPOLY", "parameter": 8},
+    "typed": 15
+  },
+  {
+    "id": "shown parameter.value 21 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 21,
+    "text": "1/32",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 30 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 30,
+    "text": "1/24",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 42 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 42,
+    "text": "1/16",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 48 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 48,
+    "text": "1/16",
+    "context": {"effect": "ARPOLY", "parameter": 8},
+    "typed": 42
+  },
+  {
+    "id": "shown parameter.value 60 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 60,
+    "text": "1/12",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 84 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 84,
+    "text": "1/8",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 120 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 120,
+    "text": "1/6",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 168 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 168,
+    "text": "1/4",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 240 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 240,
+    "text": "1/3",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 336 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 336,
+    "text": "1/2",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 576 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 576,
+    "text": "1/1",
+    "context": {"effect": "ARPOLY", "parameter": 8}
+  },
+  {
+    "id": "shown parameter.value 768 {\"effect\": \"ARPOLY\", \"parameter\": 8}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 768,
+    "text": "1/1",
+    "context": {"effect": "ARPOLY", "parameter": 8},
+    "typed": 576
+  },
+  {
+    "id": "shown parameter.value 14 {\"effect\": \"ARPOLY\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 14,
+    "text": "1/64",
+    "context": {"effect": "ARPOLY", "parameter": 10},
+    "typed": 12
+  },
+  {
+    "id": "shown parameter.value 335 {\"effect\": \"ARPOLY\", \"parameter\": 10}",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 335,
+    "text": "1/3",
+    "context": {"effect": "ARPOLY", "parameter": 10},
+    "typed": 240
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "-5 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 1000 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 1000,
+    "text": "-4.84 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}},
+    "typed": 987
+  },
+  {
+    "id": "shown lane.default 16384 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16384,
+    "text": "-2.50 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}},
+    "typed": 16322
+  },
+  {
+    "id": "shown lane.default 32767 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 32767,
+    "text": "0 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 32768 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 32768,
+    "text": "0.000 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}},
+    "typed": 32764
+  },
+  {
+    "id": "shown lane.default 33000 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 33000,
+    "text": "0.036 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 40000 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 40000,
+    "text": "1.104 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}},
+    "typed": 39999
+  },
+  {
+    "id": "shown lane.default 60000 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 60000,
+    "text": "4.156 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 65534 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 65534,
+    "text": "5.000 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}},
+    "typed": 65531
+  },
+  {
+    "id": "shown lane.default 65535 {\"destination\": {\"number\": 1, \"type\": \"CV IN\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 65535,
+    "text": "5 Volt",
+    "context": {"destination": {"type": "CV IN", "number": 1}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "-5 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown lane.default 1000 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 1000,
+    "text": "-4.84 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 987
+  },
+  {
+    "id": "shown lane.default 16384 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16384,
+    "text": "-2.50 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 16322
+  },
+  {
+    "id": "shown lane.default 32767 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 32767,
+    "text": "0 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown lane.default 32768 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 32768,
+    "text": "0.000 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 32764
+  },
+  {
+    "id": "shown lane.default 33000 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 33000,
+    "text": "0.036 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown lane.default 40000 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 40000,
+    "text": "1.104 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 39999
+  },
+  {
+    "id": "shown lane.default 60000 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 60000,
+    "text": "4.156 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown lane.default 65534 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 65534,
+    "text": "5.000 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 65531
+  },
+  {
+    "id": "shown lane.default 65535 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 65535,
+    "text": "5 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}}
+  },
+  {
+    "id": "shown lane.default 0 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 0,
+    "text": "-100 %",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown lane.default 100 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 100,
+    "text": "-98.8 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 96
+  },
+  {
+    "id": "shown lane.default 4096 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 4096,
+    "text": "-50.0 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 4093
+  },
+  {
+    "id": "shown lane.default 8192 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 8192,
+    "text": "0 %",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown lane.default 8193 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 8193,
+    "text": "0.0 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 8188
+  },
+  {
+    "id": "shown lane.default 12000 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 12000,
+    "text": "46.5 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 11997
+  },
+  {
+    "id": "shown lane.default 12288 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 12288,
+    "text": "50.0 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 12284
+  },
+  {
+    "id": "shown lane.default 16382 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16382,
+    "text": "100.0 %",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 16379
+  },
+  {
+    "id": "shown lane.default 16383 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "lane",
+    "path": ["default"],
+    "value": 16383,
+    "text": "100 %",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 11702 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 11702,
+    "text": "42.9%",
+    "context": {"destination": {"type": "PITCHBEND"}}
+  },
+  {
+    "id": "shown pattern_automation.points.value 4681 {\"destination\": {\"type\": \"PITCHBEND\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 4681,
+    "text": "-42.9%",
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "typed": 4674
+  },
+  {
+    "id": "shown pattern_automation.points.value 46810 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 46810,
+    "text": "2.143 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 46808
+  },
+  {
+    "id": "shown pattern_automation.points.value 18724 {\"destination\": {\"number\": 2, \"type\": \"CV OUT\"}}",
+    "owner": "pattern_automation",
+    "path": ["points", "value"],
+    "value": 18724,
+    "text": "-2.143 Volt",
+    "context": {"destination": {"type": "CV OUT", "number": 2}},
+    "typed": 18720
+  },
+  {"id": "shown hit.transpose -12 {}", "owner": "hit", "path": ["transpose"], "value": -12, "text": "-12"},
+  {"id": "shown hit.transpose 0 {}", "owner": "hit", "path": ["transpose"], "value": 0, "text": "0"},
+  {"id": "shown hit.transpose 5 {}", "owner": "hit", "path": ["transpose"], "value": 5, "text": "+5"},
+  {"id": "shown hit.transpose -48 {}", "owner": "hit", "path": ["transpose"], "value": -48, "text": "-48"},
+  {"id": "shown hit.transpose 60 {}", "owner": "hit", "path": ["transpose"], "value": 60, "text": "+60"},
+  {"id": "shown hit.velocity 1 {}", "owner": "hit", "path": ["velocity"], "value": 1, "text": "1"},
+  {"id": "shown hit.velocity 127 {}", "owner": "hit", "path": ["velocity"], "value": 127, "text": "127"},
+  {"id": "shown hit.velocity 64 {}", "owner": "hit", "path": ["velocity"], "value": 64, "text": "64"},
+  {
+    "id": "shown hit.length_in_ticks 72 {}",
+    "owner": "hit",
+    "path": ["length_in_ticks"],
+    "value": 72,
+    "text": "1+",
+    "typed": 49
+  },
+  {"id": "shown hit.length_in_ticks 48 {}", "owner": "hit", "path": ["length_in_ticks"], "value": 48, "text": "1"},
+  {"id": "shown hit.length_in_ticks 3 {}", "owner": "hit", "path": ["length_in_ticks"], "value": 3, "text": "1/16"},
+  {"id": "shown hit.length_in_ticks 768 {}", "owner": "hit", "path": ["length_in_ticks"], "value": 768, "text": "16"},
+  {"id": "shown hit.length_in_ticks 24 {}", "owner": "hit", "path": ["length_in_ticks"], "value": 24, "text": "1/2"},
+  {"id": "shown hit.chance 37 {}", "owner": "hit", "path": ["chance"], "value": 37, "text": "37%"},
+  {"id": "shown hit.chance 0 {}", "owner": "hit", "path": ["chance"], "value": 0, "text": "0%"},
+  {"id": "shown hit.chance 99 {}", "owner": "hit", "path": ["chance"], "value": 99, "text": "99%"},
+  {"id": "shown source null {}", "owner": "source", "path": [], "value": null, "text": "----"},
+  {"id": "shown id null {}", "owner": "id", "path": [], "value": null, "text": "----"},
+  {
+    "id": "shown song_entry.duration_in_sixteenth_notes 1 {}",
+    "owner": "song_entry",
+    "path": ["duration_in_sixteenth_notes"],
+    "value": 1,
+    "text": "1"
+  },
+  {
+    "id": "shown song_entry.duration_in_sixteenth_notes 16 {}",
+    "owner": "song_entry",
+    "path": ["duration_in_sixteenth_notes"],
+    "value": 16,
+    "text": "16"
+  },
+  {
+    "id": "shown song_entry.duration_in_sixteenth_notes 17 {}",
+    "owner": "song_entry",
+    "path": ["duration_in_sixteenth_notes"],
+    "value": 17,
+    "text": "17"
+  },
+  {"id": "shown matrix_row.depth 100.0 {}", "owner": "matrix_row", "path": ["depth"], "value": 100.0, "text": "100%"},
+  {
+    "id": "shown matrix_row.polarity \"+-\" {}",
+    "owner": "matrix_row",
+    "path": ["polarity"],
+    "value": "+-",
+    "text": "+-"
+  },
+  {"id": "shown matrix_row.offset 50.0 {}", "owner": "matrix_row", "path": ["offset"], "value": 50.0, "text": "50.0%"},
+  {"id": "shown track.track_type \"MPE\" {}", "owner": "track", "path": ["track_type"], "value": "MPE", "text": "MPE"},
+  {
+    "id": "shown track.track_type \"AFTR\" {}",
+    "owner": "track",
+    "path": ["track_type"],
+    "value": "AFTR",
+    "text": "AFTR"
+  },
+  {
+    "id": "shown track.track_type \"DRUM\" {}",
+    "owner": "track",
+    "path": ["track_type"],
+    "value": "DRUM",
+    "text": "DRUM"
+  }
+]

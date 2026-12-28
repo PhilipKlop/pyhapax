@@ -1,0 +1,10 @@
+[
+  {"id": "release-2.20", "project": "release-2.20"},
+  {"id": "release-3.10", "project": "release-3.10"},
+  {"id": "release-3.10-in-3.22", "project": "release-3.10-in-3.22"},
+  {"id": "case-3.22-mpe-recorded", "project": "case-3.22-mpe-recorded"},
+  {"id": "one-note", "project": "one-note"},
+  {"id": "notes-1.10", "project": "notes-1.10"},
+  {"id": "drums-1.10", "project": "drums-1.10"},
+  {"id": "drums-1.10-in-3.22", "project": "drums-1.10-in-3.22"}
+]

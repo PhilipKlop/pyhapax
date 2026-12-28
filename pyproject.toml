@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyhapax"
+version = "0.1.0"
+authors = [{name = "Philip Klop"}]
+description = "Python library and JSON converter for Squarp Instruments Hapax projects"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["hapax", "squarp", "sequencer", "midi"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Sound/Audio :: MIDI",
+]
+
+[project.urls]
+Repository = "https://github.com/PhilipKlop/pyhapax"
+Documentation = "https://github.com/PhilipKlop/pyhapax/blob/main/API-REFERENCE.md"
+"JSON reference" = "https://github.com/PhilipKlop/pyhapax/blob/main/PROJECT-JSON.md"
+Issues = "https://github.com/PhilipKlop/pyhapax/issues"
+
+[project.scripts]
+hapax2json = "hapax2json:main"
+
+[tool.setuptools]
+include-package-data = false
+py-modules = ["hapax2json"]
+
+packages = [
+    "pyhapax",
+    "pyhapax.domain",
+    "pyhapax.storage",
+    "pyhapax.definitions",
+    "pyhapax.compatibility",
+    "pyhapax.codec",
+    "pyhapax.codec.hapaxformat",
+    "pyhapax.codec.jsonformat",
+]
+
+[tool.setuptools.package-dir]
+"pyhapax" = "api"
+"pyhapax.domain" = "domain"
+"pyhapax.storage" = "storage"
+"pyhapax.definitions" = "definitions"
+"pyhapax.codec" = "codec"
+"pyhapax.compatibility" = "compatibility"
+
+[tool.setuptools.package-data]
+"pyhapax.definitions" = ["*.json", "releases/*.json"]
+"pyhapax" = ["py.typed", "*.pyi"]

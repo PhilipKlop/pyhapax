@@ -1,0 +1,128 @@
+[
+  {
+    "id": "absent value lane.row_values {\"number\": 7, \"type\": \"CC\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {"destination": {"type": "CC", "number": 7}},
+    "value": [0, 18, 36, 54, 72, 90, 108, 127]
+  },
+  {
+    "id": "absent value lane.row_values {\"type\": \"PITCHBEND\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {"destination": {"type": "PITCHBEND"}},
+    "value": [0, 2340, 4680, 7021, 9361, 11702, 14042, 16383]
+  },
+  {
+    "id": "absent value lane.row_values {\"bits\": 14, \"lsb\": 2, \"msb\": 1, \"type\": \"NRPN\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {"destination": {"type": "NRPN", "msb": 1, "lsb": 2, "bits": 14}},
+    "value": [0, 2340, 4680, 7021, 9361, 11702, 14042, 16383]
+  },
+  {
+    "id": "absent value lane.row_values {\"number\": 1, \"type\": \"CV OUT\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {"destination": {"type": "CV OUT", "number": 1}},
+    "value": [0, 9362, 18724, 28086, 37448, 46810, 56172, 65535]
+  },
+  {
+    "id": "absent value lane.row_values {\"effect_id\": 2, \"parameter_index\": 4, \"project\": \"A\", \"track\": 0, \"type\": \"FX\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {
+      "destination": {"type": "FX", "effect_id": 2, "track": 0, "project": "A", "parameter_index": 4},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "value": [0, 51, 102, 154, 205, 257, 308, 360]
+  },
+  {
+    "id": "absent value lane.row_values {\"effect_id\": 2, \"parameter_index\": 255, \"project\": \"A\", \"track\": 0, \"type\": \"FX\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {
+      "destination": {"type": "FX", "effect_id": 2, "track": 0, "project": "A", "parameter_index": 255},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    },
+    "value": [0, 1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+    "id": "absent value refused track.live_view no_absent_value",
+    "owner": "track",
+    "path": ["live_view"],
+    "refusal": "no_absent_value",
+    "values": {"field": "track.live_view"}
+  },
+  {
+    "id": "absent value refused lane.row_values absent_value_unresolved",
+    "owner": "lane",
+    "path": ["row_values"],
+    "refusal": "absent_value_unresolved",
+    "values": {"field": "lane.row_values"},
+    "context": {
+      "destination": {"type": "FX", "effect_id": 3, "track": 0, "project": "A", "parameter_index": 4},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

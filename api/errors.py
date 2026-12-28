@@ -1,0 +1,2 @@
+class HapaxError(ValueError):
+    pass

@@ -1,0 +1,5 @@
+include API-REFERENCE.md PROJECT-JSON.md
+recursive-include examples *.dat *.json
+recursive-include tests *.py
+exclude tests/test_conformance.py
+prune tests/conformance

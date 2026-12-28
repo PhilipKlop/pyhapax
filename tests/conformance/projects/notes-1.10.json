@@ -1,0 +1,24 @@
+{
+  "format": "hapaxOS project",
+  "format_version": 1,
+  "files": {
+    "notes.dat": {
+      "versions": {"notes_file": "1", "note_list": "1"},
+      "content": {
+        "tracks": [
+          {
+            "track": 0,
+            "patterns": [
+              {
+                "pattern": 0,
+                "notes": [
+                  {"position_in_ticks": 96, "muted": false, "infinite": false, "pitch": "C5", "velocity": 80, "note_off_velocity": 0, "chance": 100, "math": "OFF", "roll": "OFF", "length_in_ticks": 96}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

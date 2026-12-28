@@ -1,0 +1,3334 @@
+{
+  "objects": {
+    "project_file": {"tag": "0x0F", "versions": {"1": [{"object": "project", "inline": true}]}},
+    "project": {
+      "tag": "0x0D",
+      "versions": {
+        "4": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}}
+        ],
+        "5": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}}
+        ],
+        "6": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"}
+        ],
+        "7": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16}
+        ],
+        "8": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {"tag": "setting"},
+          {"key": "pattern_mode", "encoding": "u8", "names": "PATTERN_MODES"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16}
+        ],
+        "9": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {"tag": "setting"},
+          {"key": "pattern_mode", "encoding": "u8", "names": "PATTERN_MODES"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16},
+          {"key": "pattern_muted", "encoding": "bytes", "length": 16}
+        ],
+        ":": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {"tag": "setting"},
+          {"key": "pattern_mode", "encoding": "u8", "names": "PATTERN_MODES"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16},
+          {"key": "pattern_muted", "encoding": "bytes", "length": 16}
+        ],
+        ";": [
+          {"key": "bpm", "encoding": "u16", "divisor": 10},
+          {"tag": "setting"},
+          {"key": "scale_mode", "encoding": "u8", "names": "SCALE_MODES"},
+          {"tag": "setting"},
+          {"key": "key", "encoding": "u8", "names": "PITCH_CLASS_NAMES"},
+          {"tag": "setting"},
+          {"key": "scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "time_signature", "encoding": "time_signature"},
+          {"tag": "setting"},
+          {"key": "quantize", "encoding": "u8", "names": {"release": "QUANTIZE"}},
+          {"tag": "setting"},
+          {"key": "pattern_sync", "encoding": "u8", "names": "PATTERN_SYNC"},
+          {"tag": "setting"},
+          {"key": "pattern_mode", "encoding": "u8", "names": "PATTERN_MODES"},
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {"key": "track_order", "encoding": "bytes", "length": 16},
+          {"tag": "sections"},
+          {"key": "sections", "list": {"struct": "section_item"}, "count": {"prefix": "u32"}},
+          {"tag": "song"},
+          {"key": "song", "list": {"object": "song_entry"}, "count": {"prefix": "u32"}},
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16},
+          {"key": "pattern_muted", "encoding": "bytes", "length": 16},
+          {"key": "outputs", "list": {"struct": "mpe_output"}, "count": {"prefix": "u8"}}
+        ],
+        "<": [
+          {
+            "key": "bpm",
+            "encoding": "u16",
+            "divisor": 10,
+            "panel_range": {"from": 0.1, "to": 280.0, "step": 0.1},
+            "storable_range": {"from": 0.1, "to": 520.0},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 2.0, "to": 280.0}}],
+            "format": {"type": "number", "decimals": 1, "unit": " BPM"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "scale_mode",
+            "encoding": "u8",
+            "names": "SCALE_MODES",
+            "panel_range": {"codes": {"from": 0, "to": 3}},
+            "storable_range": {"codes": {"from": 0, "to": 3}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 3}}}],
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "key",
+            "encoding": "u8",
+            "names": "PITCH_CLASS_NAMES",
+            "panel_range": {"codes": {"from": 0, "to": 11}},
+            "storable_range": {"codes": {"from": 0, "to": 11}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 11}}}],
+            "format": {"type": "name"},
+            "active_when": {"field": "scale_mode", "not": "OFF"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "scale",
+            "encoding": "u8",
+            "names": {"release": "scales"},
+            "panel_range": {"codes": {"from": 1, "to": 66}},
+            "storable_range": {"codes": {"from": 0, "to": 66}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 1, "to": 66}}}],
+            "format": {"type": "name"},
+            "active_when": {"field": "scale_mode", "not": "OFF"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "time_signature",
+            "encoding": "time_signature",
+            "panel_range": {
+              "parts": [{"name": "numerator", "from": 2, "to": 16, "step": 1}, {"name": "denominator", "values": [2, 4, 8, 16]}],
+              "joined_by": "/"
+            },
+            "storable_range": {
+              "parts": [
+                {"name": "numerator", "from": 0, "to": 255},
+                {"name": "denominator", "values": [1, 2, 4, 8, 16, 32, 64, 128, 256]}
+              ],
+              "joined_by": "/"
+            },
+            "earlier_definitions": [
+              {
+                "through_release": "3.10",
+                "panel_range": {
+                  "parts": [{"name": "numerator", "from": 2, "to": 16}, {"name": "denominator", "values": [2, 4, 8, 16]}],
+                  "joined_by": "/"
+                }
+              }
+            ],
+            "format": {"type": "text"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "quantize",
+            "encoding": "u8",
+            "names": {"release": "QUANTIZE"},
+            "panel_range": {"codes": {"from": 0, "to": 4}},
+            "storable_range": {"codes": {"from": 0, "to": 4}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 4}}}],
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "pattern_sync",
+            "encoding": "u8",
+            "names": "PATTERN_SYNC",
+            "panel_range": {"codes": {"from": 0, "to": 26}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 26}}}],
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "pattern_mode",
+            "encoding": "u8",
+            "names": "PATTERN_MODES",
+            "panel_range": {"codes": {"from": 0, "to": 2}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 2}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "tracks",
+            "list": {"fields": [{"const": "position", "name": "track_number"}, {"object": "track", "inline": true}]},
+            "count": 16
+          },
+          {
+            "key": "track_order",
+            "encoding": "bytes",
+            "length": 16,
+            "panel_range": {"from": 0, "to": 15, "each_once": true, "step": 1}
+          },
+          {"tag": "sections"},
+          {
+            "key": "sections",
+            "list": {"struct": "section_item"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 255}
+          },
+          {"tag": "song"},
+          {
+            "key": "song",
+            "list": {"object": "song_entry"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 128}
+          },
+          {"key": "lfo_a", "object": "lfo"},
+          {"key": "lfo_b", "object": "lfo"},
+          {"key": "track_lists", "list": {"object": "track_list"}, "count": 16},
+          {"key": "pattern_muted", "encoding": "bytes", "length": 16, "panel_range": {"from": 0, "to": 1, "step": 1}},
+          {
+            "key": "outputs",
+            "list": {"struct": "mpe_output"},
+            "count": {"prefix": "u8"},
+            "panel_range": {"max_elements": 16}
+          }
+        ]
+      }
+    },
+    "setting": {"tag": "0x0E", "versions": {"1": []}},
+    "track": {
+      "tag": "0x0C",
+      "versions": {
+        "8": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "encoding": "text"},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 8},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}}
+        ],
+        "9": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "encoding": "text"},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 8},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"}
+        ],
+        ":": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 8},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"}
+        ],
+        ";": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"}
+        ],
+        "<": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "=": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        ">": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0, "unused": true},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "?": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"tag": "setting"},
+          {"key": "output_unused", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_channel", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "output_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "input_channel", "encoding": "u8", "names": "INPUT_CHANNELS", "display_offset": 1},
+          {"tag": "setting"},
+          {"key": "input_code", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "live_view", "encoding": "u8", "names": "LIVE_VIEWS"},
+          {"tag": "setting"},
+          {"key": "live_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0, "unused": true},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "struct": "drum_lanes_with_output_channel"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "@": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"key": "output", "object": "output"},
+          {"key": "input", "object": "input"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "live_view", "encoding": "u8", "names": "LIVE_VIEWS"},
+          {"tag": "setting"},
+          {"key": "live_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0, "unused": true},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "object": "drum_lanes"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "A": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"key": "output", "object": "output"},
+          {"key": "input", "object": "input"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "live_view", "encoding": "u8", "names": "LIVE_VIEWS"},
+          {"tag": "setting"},
+          {"key": "live_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_pressure", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_timbre", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0, "unused": true},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "object": "drum_lanes"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "B": [
+          {"tag": "setting"},
+          {"key": "track_type", "encoding": "u32", "names": "TRACK_TYPES"},
+          {"key": "output", "object": "output"},
+          {"key": "input", "object": "input"},
+          {"tag": "setting"},
+          {"key": "live_key", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"tag": "setting"},
+          {"key": "live_scale", "encoding": "u8", "names": {"release": "scales"}},
+          {"tag": "setting"},
+          {"key": "live_play", "encoding": "u8", "names": "LIVE_PLAY"},
+          {"tag": "setting"},
+          {"key": "live_jump", "encoding": "u8", "names": "LIVE_JUMPS"},
+          {"tag": "setting"},
+          {"key": "live_view", "encoding": "u8", "names": "LIVE_VIEWS"},
+          {"tag": "setting"},
+          {"key": "live_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_pressure", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "live_timbre", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_utime_in_ticks", "encoding": "i16"},
+          {"tag": "setting"},
+          {"key": "new_note_length_in_ticks", "encoding": "u16"},
+          {"tag": "setting"},
+          {"key": "new_note_velocity", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_chance", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "new_note_math", "encoding": "u8", "names": "MATH"},
+          {"tag": "setting"},
+          {"key": "new_note_roll", "encoding": "u8", "names": "ROLL"},
+          {"tag": "setting"},
+          {"key": "elasticity", "encoding": "u16", "divisor": 100},
+          {"tag": "setting"},
+          {"key": "live_page", "encoding": "u8", "names": "LIVE_PAGES"},
+          {"key": "number", "encoding": "u8"},
+          {"key": "current_pattern", "encoding": "u8"},
+          {"key": "name", "optional": {"encoding": "text"}},
+          {"tag": "setting"},
+          {"key": "step_resolution", "encoding": "u8", "names": "STEP_RESOLUTIONS"},
+          {"key": "step_page", "encoding": "u16"},
+          {"key": "muted", "encoding": "u8"},
+          {"key": "instrument_definition", "optional": {"encoding": "text"}},
+          {"key": "follow_project_scale", "encoding": "u8"},
+          {"key": "mono_edit", "encoding": "u8"},
+          {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0, "unused": true},
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "object": "drum_lanes"},
+          {"tag": "held_notes"},
+          {"key": "held_notes", "list": {"object": "held_note"}, "count": {"prefix": "u32"}},
+          {"tag": "setting"},
+          {"key": "program_change_pre_send", "encoding": "u8"},
+          {"key": "chord_modifiers", "list": {"object": "chord_modifier"}, "count": 8, "shape": "stack"}
+        ],
+        "C": [
+          {"tag": "setting"},
+          {
+            "key": "track_type",
+            "encoding": "u32",
+            "names": "TRACK_TYPES",
+            "joined": {"key": "poly_aftertouch", "names": "TRACK_TYPE_CODES"},
+            "panel_range": {"values": ["POLY", "MPE", "AFTR", "DRUM"]},
+            "storable_range": {"codes": {"from": 0, "to": 2}},
+            "format": {"type": "name"}
+          },
+          {"key": "output", "object": "output"},
+          {"key": "input", "object": "input"},
+          {"tag": "setting"},
+          {
+            "key": "live_key",
+            "encoding": "u8",
+            "names": "PANEL_NOTE_NAMES",
+            "panel_range": {"codes": {"from": 0, "to": 127}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "format": {"type": "name"},
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_scale",
+            "encoding": "u8",
+            "names": {"release": "scales"},
+            "panel_range": {"codes": {"from": 0, "to": 66}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "format": {"type": "name"},
+            "active_when": {
+              "all": [
+                {"field": "track_type", "not": "DRUM"},
+                {"any": [{"field": "project.scale_mode", "is": "OFF"}, {"field": "follow_project_scale", "is": 0}]}
+              ]
+            }
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_play",
+            "encoding": "u8",
+            "names": "LIVE_PLAY",
+            "panel_range": {"codes": {"from": 0, "to": 2}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "format": {"type": "name"},
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_jump",
+            "encoding": "u8",
+            "names": "LIVE_JUMPS",
+            "panel_range": {"codes": {"from": 0, "to": 10}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "format": {"type": "name"},
+            "active_when": {"all": [{"field": "track_type", "not": "DRUM"}, {"field": "live_page", "is": "LIVE SCALE"}]}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_view",
+            "encoding": "u8",
+            "names": "LIVE_VIEWS",
+            "panel_range": {"codes": {"from": 0, "to": 2}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "format": {"type": "name"},
+            "active_when": {"all": [{"field": "track_type", "not": "DRUM"}, {"field": "live_page", "is": "LIVE SCALE"}]}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_velocity",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "number"},
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_pressure",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "number"},
+            "active_when": {"field": "track_type", "one_of": ["MPE", "AFTR"]}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_timbre",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "number"},
+            "active_when": {"field": "track_type", "is": "MPE"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_utime_in_ticks",
+            "encoding": "i16",
+            "panel_range": {"from": -24, "to": 23, "step": 1},
+            "storable_range": {"from": -32768, "to": 32767},
+            "format": {"type": "sixteenth_note_percent"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_length_in_ticks",
+            "encoding": "u16",
+            "panel_range": {"from": 1, "to": "length_in_ticks", "step": 1},
+            "storable_range": {"from": 0, "to": 65535},
+            "format": {"type": "sixteenth_notes"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_velocity",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "number"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_chance",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "number", "unit": "%"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_math",
+            "encoding": "u8",
+            "names": "MATH",
+            "panel_range": {"codes": {"from": 0, "to": 68}},
+            "storable_range": {"codes": {"from": 0, "to": 68}},
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "new_note_roll",
+            "encoding": "u8",
+            "names": "ROLL",
+            "panel_range": {"codes": {"from": 0, "to": 10}},
+            "storable_range": {"codes": {"from": 0, "to": 10}},
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "elasticity",
+            "encoding": "u16",
+            "divisor": 100,
+            "panel_range": {"from": 50.0, "to": 200.0, "step": 0.01},
+            "storable_range": {"from": 0.0, "to": 655.35},
+            "format": {"type": "number", "decimals": 2, "unit": "%"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "live_page",
+            "encoding": "u8",
+            "names": "LIVE_PAGES",
+            "panel_range": {"codes": {"from": 0, "to": 1}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {
+            "key": "number",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 15, "position": true, "no_panel_control": true, "step": 1}
+          },
+          {
+            "key": "current_pattern",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 15, "step": 1},
+            "storable_range": {"from": 0, "to": 16}
+          },
+          {
+            "key": "name",
+            "optional": {"encoding": "text"},
+            "panel_range": {"uses_name_requirements": true, "allows_null": true},
+            "storable_range": {"min_length": 0, "max_length": 64},
+            "format": {"type": "text"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "step_resolution",
+            "encoding": "u8",
+            "names": "STEP_RESOLUTIONS",
+            "panel_range": {"codes": {"from": 0, "to": 13}},
+            "storable_range": {"codes": {"from": 0, "to": 13}},
+            "format": {"type": "name"}
+          },
+          {
+            "key": "step_page",
+            "encoding": "u16",
+            "panel_range": {"from": 0, "below": "pages"},
+            "storable_range": {"from": 0, "to": 65535}
+          },
+          {
+            "key": "muted",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255}
+          },
+          {
+            "key": "instrument_definition",
+            "optional": {"encoding": "text"},
+            "panel_range": {"max_length": 31, "allows_null": true},
+            "storable_range": {"min_length": 0, "max_length": 64},
+            "format": {"type": "text"}
+          },
+          {
+            "key": "follow_project_scale",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "switch"},
+            "active_when": {"field": "project.scale_mode", "not": "OFF"}
+          },
+          {
+            "key": "mono_edit",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "switch"},
+            "active_when": {"field": "track_type", "is": "POLY"}
+          },
+          {
+            "key": "unused_byte",
+            "encoding": "u8",
+            "omit_if_equal_to": 0,
+            "unused": true,
+            "storable_range": {"from": 0, "to": 255}
+          },
+          {"key": "patterns", "list": {"object": "pattern"}, "count": 16},
+          {"key": "effects", "object": "effect_chain"},
+          {"key": "drum_lanes", "object": "drum_lanes"},
+          {"tag": "held_notes"},
+          {
+            "key": "held_notes",
+            "list": {"object": "held_note"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 8},
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "program_change_pre_send",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "format": {"type": "switch"}
+          },
+          {
+            "key": "chord_modifiers",
+            "list": {"object": "chord_modifier"},
+            "count": 8,
+            "shape": "stack",
+            "active_when": {"field": "track_type", "not": "DRUM"}
+          },
+          {"tag": "setting"},
+          {"key": "poly_aftertouch", "encoding": "u32", "storable_range": {"from": 0, "to": 4294967295}}
+        ]
+      }
+    },
+    "output": {
+      "tag": "0x2C",
+      "versions": {
+        "4": [
+          {"tag": "setting"},
+          {
+            "key": "channel",
+            "encoding": "u8",
+            "display_offset": 1,
+            "panel_range": {"from": 1, "to": 16, "step": 1},
+            "storable_range": {"from": 1, "to": 256},
+            "initial_value": {"on_mpe": 1},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 16}}],
+            "format": {"type": "number", "digits": 2},
+            "active_when": {"all": [{"field": "track.track_type", "not": "MPE"}, {"field": "type", "is": "MIDI"}]}
+          },
+          {
+            "key": "type",
+            "encoding": "u32",
+            "names": "OUTPUT_TYPES",
+            "panel_range": {"codes": {"from": 0, "to": 3}},
+            "format": {"type": "name"}
+          },
+          {
+            "switch": "type",
+            "cases": {
+              "0": [
+                {
+                  "encoding": "port",
+                  "din_ports": "DIN_PORTS",
+                  "usb_ports": "USB_PORTS",
+                  "panel_range": {
+                    "port": {"values": ["A", "B", "C", "D", "USB DEVICE", "USB HOST"]},
+                    "cable": {"from": 1, "to": 16, "step": 1}
+                  },
+                  "storable_range": {"cable": {"from": 1, "to": 16}},
+                  "format": {"type": "port", "lines": {"A": "MIDI", "B": "MIDI", "C": "MIDI", "D": "MIDI TRS"}}
+                }
+              ]
+            },
+            "default": [
+              {
+                "key": "number",
+                "encoding": "u8",
+                "display_offset": 1,
+                "panel_range": {"from": 1, "to": 4, "step": 1},
+                "format": {"type": "number"}
+              }
+            ]
+          },
+          {
+            "key": "zone",
+            "encoding": "u8",
+            "names": "MPE_ZONES",
+            "panel_range": {"codes": {"from": 0, "to": 1}},
+            "storable_range": {"codes": {"from": 0, "to": 1}},
+            "initial_value": {"MIDI": "LOWER", "CV": "LOWER"},
+            "format": {"type": "name"},
+            "active_when": {"all": [{"field": "track.track_type", "is": "MPE"}, {"field": "type", "is": "MIDI"}]}
+          },
+          {
+            "key": "member_channels",
+            "encoding": "u8",
+            "panel_range": {"from": 1, "to": 15, "values": [0], "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "initial_value": {"MIDI": 15, "CV": 0},
+            "format": {"type": "number"},
+            "active_when": {"all": [{"field": "track.track_type", "is": "MPE"}, {"field": "type", "is": "MIDI"}]}
+          }
+        ]
+      }
+    },
+    "input": {
+      "tag": "0x2B",
+      "versions": {
+        "3": [
+          {"tag": "setting"},
+          {
+            "key": "channel",
+            "encoding": "u8",
+            "names": "INPUT_CHANNELS",
+            "display_offset": 1,
+            "panel_range": {"from": 1, "to": 16, "values": ["ALL"], "step": 1},
+            "storable_range": {"from": 1, "to": 16, "values": ["ALL"]},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 16, "values": ["ALL"]}}],
+            "format": {"type": "number", "digits": 2, "texts": {"ALL": "ALL 1..16"}},
+            "active_when": {
+              "all": [
+                {"field": "track.track_type", "not": "MPE"},
+                {"field": "poly", "not": "NONE"},
+                {"field": "poly", "not": "ALL"},
+                {"field": "poly", "not": "CV/GATE"}
+              ]
+            }
+          },
+          {
+            "key": "mpe",
+            "encoding": "input",
+            "names": "INPUT_TYPES",
+            "port_type": 2,
+            "din_ports": "DIN_PORTS",
+            "usb_ports": "USB_PORTS",
+            "panel_range": {
+              "values": ["NONE"],
+              "port": {"values": ["A", "B", "USB DEVICE", "USB HOST"]},
+              "cable": {"from": 1, "to": 16, "step": 1}
+            },
+            "storable_range": {"values": ["NONE", "ALL", "CV/GATE"], "cable": {"from": 1, "to": 16}},
+            "format": {"type": "port", "lines": {"A": "MIDI", "B": "MIDI TRS"}, "texts": {"NONE": "--"}},
+            "active_when": {"field": "track.track_type", "is": "MPE"}
+          },
+          {
+            "key": "poly",
+            "encoding": "input",
+            "names": "INPUT_TYPES",
+            "port_type": 2,
+            "din_ports": "DIN_PORTS",
+            "usb_ports": "USB_PORTS",
+            "panel_range": {
+              "values": ["NONE", "ALL", "CV/GATE"],
+              "port": {"values": ["A", "B", "USB DEVICE", "USB HOST"]},
+              "cable": {"from": 1, "to": 16, "step": 1}
+            },
+            "storable_range": {"values": ["NONE", "ALL", "CV/GATE"], "cable": {"from": 1, "to": 16}},
+            "format": {"type": "port", "lines": {"A": "MIDI", "B": "MIDI TRS"}, "texts": {"NONE": "--", "ALL": "ALL ACTIVE"}},
+            "active_when": {"field": "track.track_type", "not": "MPE"}
+          }
+        ]
+      }
+    },
+    "pattern": {
+      "tag": "0x0B",
+      "versions": {
+        "1": [
+          {"key": "number", "encoding": "u8"},
+          {"key": "run_mode", "encoding": "u8", "names": "RUN_MODES"},
+          {"key": "trigger_mode", "encoding": "u8", "names": "PATTERN_TRIGGER_MODES"},
+          {"key": "root_note", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"key": "length_in_sixteenth_notes", "encoding": "u16"},
+          {"key": "length_set_by_hand", "encoding": "u8"},
+          {"key": "loop_start_in_ticks", "encoding": "u16"},
+          {"key": "loop_end_in_ticks", "encoding": "u16", "names": "NO_LOOP_END"},
+          {"key": "program_change", "encoding": "i8", "names": "NO_PROGRAM_CHANGE", "display_offset": 1},
+          {"key": "bank_lsb", "encoding": "u8", "names": "NO_BANK_LSB"},
+          {"key": "bank_msb", "encoding": "i8", "names": "NO_BANK_MSB"}
+        ],
+        "2": [
+          {"key": "number", "encoding": "u8"},
+          {"key": "run_mode", "encoding": "u8", "names": "RUN_MODES"},
+          {"key": "trigger_mode", "encoding": "u8", "names": "PATTERN_TRIGGER_MODES"},
+          {"key": "root_note", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"key": "length_in_sixteenth_notes", "encoding": "u16"},
+          {"key": "length_set_by_hand", "encoding": "u8"},
+          {"key": "loop_start_in_ticks", "encoding": "u16"},
+          {"key": "loop_end_in_ticks", "encoding": "u16", "names": "NO_LOOP_END"},
+          {"key": "program_change", "encoding": "i8", "names": "NO_PROGRAM_CHANGE", "display_offset": 1},
+          {"key": "bank_lsb", "encoding": "u8", "names": "NO_BANK_LSB"},
+          {"key": "bank_msb", "encoding": "i8", "names": "NO_BANK_MSB"}
+        ],
+        "3": [
+          {"key": "number", "encoding": "u8"},
+          {"key": "run_mode", "encoding": "u8", "names": "RUN_MODES"},
+          {"key": "trigger_mode", "encoding": "u8", "names": "PATTERN_TRIGGER_MODES"},
+          {"key": "root_note", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"key": "length_in_sixteenth_notes", "encoding": "u16"},
+          {"key": "length_set_by_hand", "encoding": "u8"},
+          {"key": "loop_start_in_ticks", "encoding": "u16"},
+          {"key": "loop_end_in_ticks", "encoding": "u16", "names": "NO_LOOP_END"},
+          {"key": "program_change", "encoding": "i8", "names": "NO_PROGRAM_CHANGE", "display_offset": 1},
+          {"key": "bank_lsb", "encoding": "u8", "names": "NO_BANK_LSB"},
+          {"key": "bank_msb", "encoding": "i8", "names": "NO_BANK_MSB"},
+          {"key": "color", "encoding": "u8", "display_offset": 1}
+        ],
+        "4": [
+          {"key": "number", "encoding": "u8"},
+          {"key": "run_mode", "encoding": "u8", "names": "RUN_MODES"},
+          {"key": "trigger_mode", "encoding": "u8", "names": "PATTERN_TRIGGER_MODES"},
+          {"key": "root_note", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"key": "length_in_sixteenth_notes", "encoding": "u16"},
+          {"key": "length_set_by_hand", "encoding": "u8"},
+          {"key": "loop_start_in_ticks", "encoding": "u16"},
+          {"key": "loop_end_in_ticks", "encoding": "u16", "names": "NO_LOOP_END"},
+          {"key": "program_change", "encoding": "i8", "names": "NO_PROGRAM_CHANGE", "display_offset": 1},
+          {"key": "bank_lsb", "encoding": "u8", "names": "NO_BANK_LSB"},
+          {"key": "bank_msb", "encoding": "i8", "names": "NO_BANK_MSB"},
+          {"key": "color", "encoding": "u8", "display_offset": 1},
+          {"key": "follow_action_1", "encoding": "u8", "names": "FOLLOW_ACTIONS"},
+          {"key": "follow_action_2", "encoding": "u8", "names": "FOLLOW_ACTIONS"},
+          {"key": "follow_action_1_probability_in_percent", "encoding": "u8"},
+          {"key": "follow_length_in_sixteenth_notes", "encoding": "u16"}
+        ],
+        "5": [
+          {
+            "key": "number",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 15, "position": true, "no_panel_control": true, "step": 1}
+          },
+          {
+            "key": "run_mode",
+            "encoding": "u8",
+            "names": "RUN_MODES",
+            "panel_range": {"codes": {"from": 0, "to": 5}},
+            "storable_range": {"codes": {"from": 0, "to": 7}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 5}}}],
+            "format": {"type": "name", "texts": {"--": ""}}
+          },
+          {
+            "key": "trigger_mode",
+            "encoding": "u8",
+            "names": "PATTERN_TRIGGER_MODES",
+            "panel_range": {"codes": {"from": 0, "to": 1}},
+            "storable_range": {"codes": {"from": 0, "to": 1}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 1}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "root_note",
+            "encoding": "u8",
+            "names": "PANEL_NOTE_NAMES",
+            "panel_range": {"codes": {"from": 0, "to": 127}},
+            "storable_range": {"codes": {"from": 0, "to": 127}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 127}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "length_in_sixteenth_notes",
+            "encoding": "u16",
+            "panel_range": {"from": 1, "to": 512, "step": 1},
+            "storable_range": {"from": 0, "to": 1023},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 512}}],
+            "format": {"type": "bars", "one": "1BAR"}
+          },
+          {
+            "key": "length_set_by_hand",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 1},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}]
+          },
+          {
+            "key": "loop_start_in_ticks",
+            "encoding": "u16",
+            "panel_range": {"from": 0, "below": "length_in_ticks"},
+            "earlier_definitions": [
+              {"through_release": "3.10", "panel_range": {"from": 0, "below": "length_in_ticks"}},
+              {
+                "through_release": "3.20",
+                "panel_range": {"from": 0, "below": "length_in_ticks"},
+                "storable_range": {"from": 0, "to": 31743}
+              },
+              {
+                "through_release": "3.21",
+                "panel_range": {"from": 0, "below": "length_in_ticks"},
+                "storable_range": {"from": 0, "to": 48127}
+              }
+            ],
+            "storable_range": {"from": 0, "below": "length_in_ticks"}
+          },
+          {
+            "key": "loop_end_in_ticks",
+            "encoding": "u16",
+            "names": "NO_LOOP_END",
+            "panel_range": {"from": 1, "to": "length_in_ticks", "allows_null": true, "step": 1},
+            "storable_range": {"from": 0, "to": 65535, "allows_null": true},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": "length_in_ticks", "allows_null": true}}]
+          },
+          {
+            "key": "program_change",
+            "encoding": "i8",
+            "names": "NO_PROGRAM_CHANGE",
+            "display_offset": 1,
+            "panel_range": {"from": 1, "to": 128, "allows_null": true, "step": 1},
+            "storable_range": {"from": -128, "to": 128, "allows_null": true},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 128, "allows_null": true}}],
+            "format": {"type": "number", "texts": {"null": ""}}
+          },
+          {
+            "key": "bank_lsb",
+            "encoding": "u8",
+            "names": "NO_BANK_LSB",
+            "panel_range": {"from": 0, "to": 127, "allows_null": true, "step": 1},
+            "storable_range": {"from": 0, "to": 255, "allows_null": true},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127, "allows_null": true}}],
+            "format": {"type": "number", "texts": {"null": ""}}
+          },
+          {
+            "key": "bank_msb",
+            "encoding": "i8",
+            "names": "NO_BANK_MSB",
+            "panel_range": {"from": 0, "to": 127, "allows_null": true, "step": 1},
+            "storable_range": {"from": -128, "to": 127, "allows_null": true},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127, "allows_null": true}}],
+            "format": {"type": "number", "texts": {"null": ""}}
+          },
+          {
+            "key": "program_change_send_mode",
+            "encoding": "u8",
+            "names": "PROGRAM_CHANGE_SEND_MODES",
+            "panel_range": {"codes": {"from": 0, "to": 1}},
+            "storable_range": {"codes": {"from": 0, "to": 1}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 1}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "color",
+            "encoding": "u8",
+            "display_offset": 1,
+            "panel_range": {"from": 1, "to": 16, "step": 1},
+            "storable_range": {"from": 1, "to": 16},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 16}}],
+            "format": {"type": "number"}
+          },
+          {
+            "key": "follow_action_1",
+            "encoding": "u8",
+            "names": "FOLLOW_ACTIONS",
+            "panel_range": {"codes": {"from": 0, "to": 8}},
+            "storable_range": {"codes": {"from": 0, "to": 15}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 8}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "follow_action_2",
+            "encoding": "u8",
+            "names": "FOLLOW_ACTIONS",
+            "panel_range": {"codes": {"from": 0, "to": 8}},
+            "storable_range": {"codes": {"from": 0, "to": 15}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 8}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "follow_action_1_probability_in_percent",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 127},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+            "format": {"type": "number", "unit": "%"},
+            "active_when": {"field": "follow_action_1", "not": {"field": "follow_action_2"}}
+          },
+          {
+            "key": "follow_length_in_sixteenth_notes",
+            "encoding": "u16",
+            "panel_range": {"from": 0, "to": 512, "step": 1},
+            "storable_range": {"from": 0, "to": 1023},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 512}}],
+            "format": {"type": "bars", "one": "1 BAR", "texts": {"0": "END OF PTRN"}}
+          }
+        ]
+      }
+    },
+    "effect_chain": {
+      "tag": "0x12",
+      "versions": {
+        "2": [
+          {
+            "switch": {"in": "track", "field": "number"},
+            "cases": {"15": [{"object": "transposer", "inline": true}]},
+            "default": [{"object": "transpose_follow", "inline": true}]
+          },
+          {
+            "key": "slots",
+            "list": {"object": "effect_slot"},
+            "count": 8,
+            "shape": "keyed",
+            "panel_range": {"positions": {"from": 1, "to": 7, "step": 1}}
+          },
+          {"key": "assign", "list": {"optional": {"object": "id"}}, "count": 8, "shape": "keyed"},
+          {"tag": "setting"},
+          {
+            "key": "quantize",
+            "encoding": "u8",
+            "names": "QUANTIZE",
+            "panel_range": {"codes": {"from": 0, "to": 4}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 4}}}],
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "quantize_strength",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+            "format": {"type": "number", "unit": "%"},
+            "active_when": {"field": "quantize", "not": "OFF"}
+          }
+        ]
+      }
+    },
+    "transposer": {
+      "tag": "0x13",
+      "versions": {
+        "1": [
+          {"tag": "setting"},
+          {"key": "tr16_transpose", "encoding": "u8", "names": "TR16_TRANSPOSE"},
+          {"key": "transposer_unused", "encoding": "u8"}
+        ],
+        "2": [
+          {"tag": "setting"},
+          {
+            "key": "tr16_transpose",
+            "encoding": "u8",
+            "names": "TR16_TRANSPOSE",
+            "panel_range": {"codes": {"from": 0, "to": 2}},
+            "storable_range": {"codes": {"from": 0, "to": 2}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 2}}}],
+            "format": {"type": "name"}
+          }
+        ]
+      }
+    },
+    "transpose_follow": {
+      "tag": "0x14",
+      "versions": {
+        "1": [
+          {"tag": "setting"},
+          {
+            "key": "follow_tr16_transpose",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}],
+            "format": {"type": "switch"},
+            "active_when": {"field": "project.tracks[15].effects.tr16_transpose", "not": "OFF"}
+          }
+        ]
+      }
+    },
+    "effect_slot": {
+      "tag": "0x10",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "optional": {
+              "fields": [
+                {"key": "effect_id", "encoding": "u8"},
+                {
+                  "key": "type",
+                  "encoding": "u32",
+                  "names": {"release": "effect_names"},
+                  "unnamed_code_rejection": {"refusal": "effect_type_unknown"}
+                },
+                {"key": "muted", "encoding": "u8"},
+                {"key": "parameter_count", "encoding": "u8", "at_least": {"value": 1, "refusal": "parameter_count_low"}},
+                {"key": "parameters", "list": {"object": "parameter"}, "count": {"field": "parameter_count"}},
+                {
+                  "switch": "type",
+                  "cases": {
+                    "0": [{"key": "rows", "list": {"object": "matrix_row"}, "count": 4}],
+                    "6": [{"key": "destination", "optional": {"object": "id"}}],
+                    "10": [{"key": "destination", "optional": {"object": "id"}}]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "2": [
+          {
+            "optional": {
+              "fields": [
+                {"key": "effect_id", "encoding": "u8"},
+                {
+                  "key": "type",
+                  "encoding": "u32",
+                  "names": {"release": "effect_names"},
+                  "unnamed_code_rejection": {"refusal": "effect_type_unknown"}
+                },
+                {"key": "muted", "encoding": "u8"},
+                {"key": "parameter_count", "encoding": "u8", "at_least": {"value": 1, "refusal": "parameter_count_low"}},
+                {"key": "parameters", "list": {"object": "parameter"}, "count": {"field": "parameter_count"}},
+                {
+                  "switch": "type",
+                  "cases": {
+                    "0": [{"key": "rows", "list": {"object": "matrix_row"}, "count": 4}],
+                    "6": [{"key": "destination", "optional": {"object": "id"}}],
+                    "10": [{"key": "destination", "optional": {"object": "id"}}]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "3": [
+          {
+            "optional": {
+              "fields": [
+                {"key": "effect_id", "encoding": "u8"},
+                {
+                  "key": "type",
+                  "encoding": "u32",
+                  "names": {"release": "effect_names"},
+                  "unnamed_code_rejection": {"refusal": "effect_type_unknown"}
+                },
+                {"key": "muted", "encoding": "u8"},
+                {"key": "parameter_count", "encoding": "u8", "at_least": {"value": 1, "refusal": "parameter_count_low"}},
+                {"key": "parameters", "list": {"object": "parameter"}, "count": {"field": "parameter_count"}},
+                {
+                  "switch": "type",
+                  "cases": {
+                    "0": [{"key": "rows", "list": {"object": "matrix_row"}, "count": 4}],
+                    "6": [{"key": "destination", "optional": {"object": "id"}}],
+                    "10": [{"key": "destination", "optional": {"object": "id"}}]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "4": [
+          {
+            "optional": {
+              "fields": [
+                {"key": "effect_id", "encoding": "u8"},
+                {
+                  "key": "type",
+                  "encoding": "u32",
+                  "names": {"release": "effect_names"},
+                  "unnamed_code_rejection": {"refusal": "effect_type_unknown"}
+                },
+                {"key": "muted", "encoding": "u8"},
+                {"key": "parameter_count", "encoding": "u8", "at_least": {"value": 1, "refusal": "parameter_count_low"}},
+                {"key": "parameters", "list": {"object": "parameter"}, "count": {"field": "parameter_count"}},
+                {
+                  "switch": "type",
+                  "cases": {
+                    "0": [{"key": "rows", "list": {"object": "matrix_row"}, "count": 4}],
+                    "6": [{"key": "destination", "optional": {"object": "id"}}],
+                    "10": [{"key": "destination", "optional": {"object": "id"}}]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "5": [
+          {
+            "optional": {
+              "fields": [
+                {
+                  "key": "effect_id",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 7, "no_panel_control": true, "step": 1},
+                  "storable_range": {"from": 0, "to": 255},
+                  "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 7, "no_panel_control": true}}]
+                },
+                {
+                  "key": "type",
+                  "encoding": "u32",
+                  "names": {"release": "effect_names"},
+                  "unnamed_code_rejection": {"refusal": "effect_type_unknown"},
+                  "panel_range": {
+                    "values": ["MATRIX", "ARP", "CHANCE", "EUCLID", "FILTER", "HARMO", "LFO", "RANDOM", "SCALER", "SWING", "ENV", "OUTPUT", "ECHO", "REGISTER", "SHAPER", "MONO", "ARPOLY", "SPRING"]
+                  },
+                  "format": {"type": "name"}
+                },
+                {
+                  "key": "muted",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 1, "step": 1},
+                  "storable_range": {"from": 0, "to": 1}
+                },
+                {"effect_version": "type"},
+                {
+                  "key": "parameters",
+                  "list": {"object": "parameter"},
+                  "count": {"parameter_count_for_effect_field": "type", "add": 1}
+                },
+                {
+                  "switch": "type",
+                  "cases": {
+                    "0": [{"key": "rows", "list": {"object": "matrix_row"}, "count": 4}],
+                    "6": [{"key": "destination", "optional": {"object": "id"}}],
+                    "10": [{"key": "destination", "optional": {"object": "id"}}]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "parameter": {
+      "tag": "0x18",
+      "versions": {
+        "1": [
+          {"tag": "parameter_index"},
+          {"key": "index_unused", "encoding": "u8"},
+          {"key": "index", "encoding": "u8"},
+          {"key": "unused", "list": {"encoding": "u16"}, "count": 3},
+          {"key": "value", "encoding": "u16"},
+          {"key": "current", "encoding": "u16"},
+          {"key": "pattern_locks", "list": {"optional": {"encoding": "u16"}}, "count": 9, "shape": "keyed"},
+          {"key": "name", "encoding": "text"}
+        ],
+        "2": [
+          {"tag": "parameter_index"},
+          {"key": "index_unused", "encoding": "u8"},
+          {"key": "index", "encoding": "u8"},
+          {"key": "value", "encoding": "u16"},
+          {"key": "current", "encoding": "u16"},
+          {"key": "pattern_locks", "list": {"optional": {"encoding": "u16"}}, "count": 9, "shape": "keyed"},
+          {"key": "name", "encoding": "text"}
+        ],
+        "3": [
+          {"key": "index", "encoding": "u8"},
+          {"key": "value", "encoding": "u16"},
+          {"key": "current", "encoding": "u16"},
+          {"key": "pattern_locks", "list": {"optional": {"encoding": "u16"}}, "count": 9, "shape": "keyed"},
+          {"key": "name", "encoding": "text"}
+        ],
+        "4": [
+          {
+            "key": "index",
+            "encoding": "u8",
+            "panel_range": {"effect_parameter_defaults": 1, "no_panel_control": true},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"effect_parameter_defaults": 1, "no_panel_control": true}}]
+          },
+          {
+            "key": "value",
+            "encoding": "u16",
+            "panel_range": {"by_effect": true},
+            "storable_range": {"by_effect": "storable_range"},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"by_effect": true}}]
+          },
+          {"key": "current", "encoding": "u16", "panel_range": {"same_as": "value"}},
+          {
+            "key": "pattern_locks",
+            "list": {"optional": {"encoding": "u16"}},
+            "count": 16,
+            "shape": "keyed",
+            "panel_range": {"same_as": "value"}
+          },
+          {"key": "name", "encoding": "text", "panel_range": {"effect_parameter_defaults": 0, "no_panel_control": true}}
+        ]
+      }
+    },
+    "parameter_index": {"tag": "0x19", "versions": {"1": []}},
+    "matrix_row": {
+      "tag": "0x11",
+      "versions": {
+        "1": [
+          {"key": "source", "optional": {"object": "source"}},
+          {"key": "destination", "optional": {"object": "id"}},
+          {"key": "depth", "encoding": "f32", "multiplier": 100},
+          {"key": "polarity", "encoding": "u8", "names": "POLARITIES"}
+        ],
+        "2": [
+          {"key": "source", "optional": {"object": "source"}},
+          {"key": "destination", "optional": {"object": "id"}},
+          {"key": "depth", "encoding": "f32", "multiplier": 100},
+          {"key": "polarity", "encoding": "u8", "names": "POLARITIES"},
+          {"key": "consume", "encoding": "u8"},
+          {"key": "offset_percent", "encoding": "u8"}
+        ],
+        "3": [
+          {"key": "source", "optional": {"object": "source"}},
+          {"key": "destination", "optional": {"object": "id"}},
+          {
+            "key": "depth",
+            "encoding": "f32",
+            "multiplier": 100,
+            "panel_range": {"from": -200.0, "to": 200.0, "step": 1},
+            "format": {"type": "number", "unit": "%"},
+            "active_when": {"all": [{"field": "source", "not": null}, {"field": "destination", "not": null}]}
+          },
+          {
+            "key": "polarity",
+            "encoding": "u8",
+            "names": "POLARITIES",
+            "panel_range": {"codes": {"from": 0, "to": 1}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 1}}}],
+            "format": {"type": "name"},
+            "active_when": {"all": [{"field": "source", "not": null}, {"field": "destination", "not": null}]}
+          },
+          {
+            "key": "consume",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}],
+            "format": {"type": "switch"},
+            "active_when": {
+              "all": [{"field": "source", "not": null}, {"field": "source.type", "one_of": ["CC", "AFTERTOUCH", "PITCHBEND"]}]
+            }
+          },
+          {
+            "key": "offset",
+            "encoding": "u16",
+            "divisor": 10,
+            "panel_range": {"from": 0.0, "to": 100.0, "step": 0.1},
+            "storable_range": {"from": 0.0, "to": 6553.5},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0.0, "to": 100.0}}],
+            "format": {"type": "number", "decimals": 1, "unit": "%"},
+            "active_when": {"all": [{"field": "source", "not": null}, {"field": "destination", "not": null}]}
+          }
+        ]
+      }
+    },
+    "source": {
+      "tag": "0x15",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "encoding": "id",
+            "names": "SOURCE_TYPES",
+            "panel_range": {
+              "type": {"values": ["CC", "CV IN", "LFO", "AFTERTOUCH", "PITCHBEND", "KEYTRACKING", "VELOCITY", "FILL"]},
+              "by_type": {
+                "CC": {"number": {"from": 0, "to": 127, "step": 1}},
+                "CV IN": {"number": {"values": [1, 2]}},
+                "LFO": {"lfo": {"values": ["A", "B"]}}
+              }
+            },
+            "format": {"type": "destination", "texts": {"null": "----"}}
+          }
+        ]
+      }
+    },
+    "id": {
+      "tag": "0x16",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "encoding": "id",
+            "names": "DESTINATION_TYPES",
+            "panel_range": {
+              "type": {
+                "values": ["CC", "CV IN", "CV OUT", "FX", "AFTERTOUCH", "PITCHBEND", "VOID", "PC", "NRPN", "VELOCITY", "CC PAIR"]
+              },
+              "by_type": {
+                "CC": {"number": {"from": 0, "to": 127, "step": 1}},
+                "CV IN": {"number": {"values": [1, 2]}},
+                "CV OUT": {"number": {"from": 1, "to": 4, "step": 1}},
+                "FX": {
+                  "effect_id": {"from": 0, "to": 7, "step": 1},
+                  "track": {"from": 0, "to": 15, "step": 1},
+                  "project": {"values": ["A", "B"]},
+                  "parameter_index": {"from": 0, "to": 255, "step": 1}
+                },
+                "VOID": {"number": {"from": 1, "to": 254, "step": 1}},
+                "NRPN": {
+                  "msb": {"from": 0, "to": 127, "step": 1},
+                  "lsb": {"from": 0, "to": 127, "step": 1},
+                  "bits": {"values": [7, 14]}
+                },
+                "CC PAIR": {"first_number": {"from": 0, "to": 127, "step": 1}, "second_number": {"from": 0, "to": 127, "step": 1}}
+              }
+            },
+            "format": {"type": "destination", "texts": {"null": "----"}}
+          }
+        ]
+      }
+    },
+    "drum_lanes": {
+      "tag": "0x2D",
+      "versions": {
+        "1": [
+          {"key": "lanes", "list": {"fields": [{"key": "name", "encoding": "text"}]}, "count": 8},
+          {
+            "key": "lanes",
+            "each": [
+              {"key": "note", "encoding": "u8"},
+              {"key": "output_channel", "encoding": "u16", "names": "LANE_OUTPUT_CHANNELS"},
+              {
+                "key": "cv_gate_output",
+                "encoding": "u16",
+                "names": "LANE_CV_OUTPUTS",
+                "unnamed_code_rejection": {"from": 256, "on": "encode", "refusal": "lane_cv_fault"}
+              },
+              {"key": "input", "encoding": "lane_input", "linked": "LINKED", "first": 256, "notes": 128}
+            ]
+          }
+        ],
+        "2": [
+          {"key": "lanes", "list": {"fields": [{"key": "name", "encoding": "text"}]}, "count": 16},
+          {
+            "key": "lanes",
+            "each": [
+              {"key": "note", "encoding": "u8"},
+              {"key": "output_channel", "encoding": "u16", "names": "LANE_OUTPUT_CHANNELS"},
+              {
+                "key": "cv_gate_output",
+                "encoding": "u16",
+                "names": "LANE_CV_OUTPUTS",
+                "unnamed_code_rejection": {"from": 256, "on": "encode", "refusal": "lane_cv_fault"}
+              },
+              {"key": "input", "encoding": "lane_input", "linked": "LINKED", "first": 256, "notes": 128}
+            ]
+          }
+        ],
+        "3": [
+          {
+            "key": "lanes",
+            "list": {
+              "fields": [
+                {
+                  "key": "name",
+                  "encoding": "text",
+                  "panel_range": {"max_length": 15},
+                  "storable_range": {"min_length": 0, "max_length": 64},
+                  "earlier_definitions": [{"through_release": "3.10", "panel_range": {"max_length": 15}}],
+                  "format": {"type": "text"}
+                }
+              ]
+            },
+            "count": 16,
+            "active_when": {"field": "track.track_type", "is": "DRUM"}
+          },
+          {
+            "key": "lanes",
+            "each": [
+              {
+                "key": "note",
+                "encoding": "u8",
+                "panel_range": {"from": 0, "to": 127, "step": 1},
+                "storable_range": {"from": 0, "to": 255},
+                "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}],
+                "format": {"type": "number"}
+              },
+              {
+                "key": "output_channel",
+                "encoding": "u16",
+                "names": "LANE_OUTPUT_CHANNELS",
+                "panel_range": {"requires_named_code": true},
+                "storable_range": {"codes": {"from": 0, "to": 65535}},
+                "earlier_definitions": [{"through_release": "3.10", "panel_range": {"requires_named_code": true}}],
+                "format": {"type": "name"}
+              },
+              {
+                "key": "cv_gate_output",
+                "encoding": "u16",
+                "names": "LANE_CV_OUTPUTS",
+                "unnamed_code_rejection": {"from": 256, "on": "encode", "refusal": "lane_cv_fault"},
+                "panel_range": {"requires_named_code": true},
+                "format": {"type": "name"}
+              },
+              {
+                "key": "input",
+                "encoding": "lane_input",
+                "linked": "LINKED",
+                "first": 256,
+                "notes": 128,
+                "panel_range": {"from": 0, "to": 127, "values": ["LINKED"], "step": 1},
+                "format": {"type": "number", "unit": " ANY CH", "texts": {"LINKED": "LINKED"}}
+              }
+            ],
+            "active_when": {"field": "track.track_type", "is": "DRUM"}
+          },
+          {
+            "key": "live_first_lane",
+            "encoding": "u8",
+            "panel_range": {"values": [0, 8]},
+            "storable_range": {"codes": {"from": 0, "to": 8}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"values": [0, 8]}}],
+            "active_when": {"field": "track.track_type", "is": "DRUM"}
+          }
+        ]
+      }
+    },
+    "held_notes": {"tag": "0x1F", "versions": {"1": []}},
+    "held_note": {
+      "tag": "0x20",
+      "versions": {
+        "1": [
+          {"key": "unused", "encoding": "bytes", "length": 2},
+          {"key": "channel", "encoding": "u8", "display_offset": 1},
+          {"key": "pitch", "encoding": "u8", "names": "PANEL_NOTE_NAMES"},
+          {"key": "velocity", "encoding": "u8"}
+        ],
+        "2": [
+          {
+            "key": "channel",
+            "encoding": "u8",
+            "display_offset": 1,
+            "panel_range": {"from": 1, "to": 16, "no_panel_control": true, "step": 1},
+            "storable_range": {"from": 1, "to": 256},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 16, "no_panel_control": true}}]
+          },
+          {
+            "key": "pitch",
+            "encoding": "u8",
+            "names": "PANEL_NOTE_NAMES",
+            "panel_range": {"codes": {"from": 0, "to": 127}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 127}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "velocity",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}],
+            "format": {"type": "number"}
+          }
+        ]
+      }
+    },
+    "chord_modifier": {
+      "tag": "0x2A",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "optional": {"encoding": "u16"},
+            "panel_range": {
+              "values": [0, 1, 2, 3, 5, 6, 7, 256, 257, 258, 259, 261, 262, 263, 512, 513, 514, 515, 516, 517, 518, 768, 769, 770, 771, 772, 773, 1024, 1025, 1026, 1027, 1031]
+            },
+            "format": {"type": "names", "names": "CHORD_MODIFIERS"}
+          }
+        ]
+      }
+    },
+    "sections": {"tag": "0x1C", "versions": {"1": []}},
+    "section": {
+      "tag": "0x1B",
+      "versions": {
+        "1": [{"key": "name", "encoding": "text"}, {"key": "patterns", "encoding": "bytes", "length": 16}],
+        "2": [{"key": "name", "encoding": "text"}, {"key": "patterns", "encoding": "bytes", "length": 16}],
+        "3": [
+          {
+            "key": "name",
+            "encoding": "text",
+            "panel_range": {"uses_name_requirements": true},
+            "storable_range": {"min_length": 0, "max_length": 64},
+            "initial_value": {"prefix": "SECTION ", "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "of": "sections_before"},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"uses_name_requirements": true}}],
+            "format": {"type": "text"}
+          },
+          {
+            "key": "patterns",
+            "encoding": "bytes",
+            "length": 16,
+            "flag_list": {"key": "muted", "bit": 7, "panel_range": {"from": 0, "to": 1, "step": 1}, "initial_value": 0},
+            "panel_range": {"from": 0, "to": 15, "step": 1},
+            "initial_value": {"from_track": "current_pattern"}
+          }
+        ]
+      }
+    },
+    "song": {"tag": "0x1E", "versions": {"1": []}},
+    "song_entry": {
+      "tag": "0x1D",
+      "versions": {
+        "1": [
+          {"key": "section", "encoding": "u8"},
+          {
+            "key": "duration_in_sixteenth_notes",
+            "encoding": "u16",
+            "panel_range": {"from": 1, "to": 24576, "step": 1},
+            "initial_value": 16,
+            "format": {"type": "number"}
+          }
+        ]
+      }
+    },
+    "lfo": {
+      "tag": "0x24",
+      "versions": {
+        "1": [
+          {"tag": "setting"},
+          {"key": "waveform", "encoding": "u8", "names": "LFO_WAVEFORMS"},
+          {"tag": "setting"},
+          {"key": "sync", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "free_rate", "encoding": "u8"},
+          {"tag": "setting"},
+          {"key": "rate", "encoding": "u8", "names": "LFO_RATES"},
+          {"tag": "setting"},
+          {"key": "phase", "encoding": "i16"}
+        ],
+        "2": [
+          {"tag": "setting"},
+          {
+            "key": "waveform",
+            "encoding": "u8",
+            "names": "LFO_WAVEFORMS",
+            "panel_range": {"codes": {"from": 0, "to": 5}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 5}}}],
+            "format": {"type": "name"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "sync",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}],
+            "format": {"type": "switch"},
+            "active_when": {"field": "waveform", "not": "FLAT"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "free_rate",
+            "encoding": "u8",
+            "panel_range": {"from": 1, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 100}}],
+            "format": {"type": "number", "unit": "%"},
+            "active_when": {"all": [{"field": "waveform", "not": "FLAT"}, {"field": "sync", "is": 0}]}
+          },
+          {"tag": "setting"},
+          {
+            "key": "rate",
+            "encoding": "u8",
+            "names": "LFO_RATES",
+            "panel_range": {"codes": {"from": 0, "to": 18}},
+            "storable_range": {"codes": {"from": 0, "to": 18}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 18}}}],
+            "format": {"type": "name"},
+            "active_when": {"all": [{"field": "waveform", "not": "FLAT"}, {"field": "sync", "not": 0}]}
+          },
+          {"tag": "setting"},
+          {
+            "key": "phase",
+            "encoding": "i16",
+            "panel_range": {"from": -180, "to": 180, "step": 1},
+            "storable_range": {"from": -32768, "to": 32767},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": -180, "to": 180}}],
+            "format": {"type": "number", "unit": "\u00b0"},
+            "active_when": {"field": "waveform", "not": "FLAT"}
+          },
+          {"tag": "setting"},
+          {
+            "key": "level",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+            "format": {"type": "number", "unit": "%"},
+            "active_when": {"field": "waveform", "is": "FLAT"}
+          }
+        ]
+      }
+    },
+    "track_list": {
+      "tag": "0x25",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "list": {
+              "fields": [
+                {"key": "destination", "object": "id"},
+                {
+                  "key": "value",
+                  "encoding": "u16",
+                  "panel_range": {
+                    "by_destination": {
+                      "CC": {"from": 0, "to": 127, "step": 1},
+                      "CV IN": {"from": 0, "to": 65535, "step": 1},
+                      "CV OUT": {"from": 0, "to": 65535, "step": 655},
+                      "FX": {"by_effect": "panel_range"},
+                      "POLY AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                      "AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                      "PITCHBEND": {"from": 0, "to": 16383, "step": 8},
+                      "VOID": {"from": 0, "to": 127, "step": 1},
+                      "PC": {"from": 0, "to": 127, "step": 1},
+                      "NRPN": {"by_bits": {"7": {"from": 0, "to": 127, "step": 1}, "14": {"from": 0, "to": 16383, "step": 64}}},
+                      "VELOCITY": {"from": 0, "to": 127, "step": 1},
+                      "CC PAIR": {"from": 0, "to": 16383, "step": 64}
+                    }
+                  },
+                  "storable_range": {"from": 0, "to": 65535}
+                }
+              ]
+            },
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 8}
+          }
+        ]
+      }
+    },
+    "notes_file": {
+      "tag": "0x05",
+      "versions": {
+        "1": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {"key": "track", "encoding": "u8"},
+                {
+                  "key": "patterns",
+                  "list": {"fields": [{"key": "pattern", "encoding": "u8"}, {"object": "note_list", "inline": true}]},
+                  "count": {"prefix": "u8"}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"}
+          }
+        ],
+        "2": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {
+                  "key": "track",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                },
+                {
+                  "key": "patterns",
+                  "list": {
+                    "fields": [
+                      {
+                        "key": "pattern",
+                        "encoding": "u8",
+                        "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                      },
+                      {"object": "note_list", "inline": true}
+                    ]
+                  },
+                  "count": {"prefix": "u8"},
+                  "panel_range": {"max_elements": 16}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"},
+            "panel_range": {"max_elements": 16}
+          }
+        ]
+      }
+    },
+    "note_list": {
+      "tag": "0x00",
+      "versions": {
+        "1": [
+          {
+            "key": "notes",
+            "list": {"struct": "note"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 187244}
+          }
+        ]
+      }
+    },
+    "drums_file": {
+      "tag": "0x06",
+      "versions": {
+        "1": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {"key": "track", "encoding": "u8"},
+                {
+                  "key": "patterns",
+                  "list": {"fields": [{"key": "pattern", "encoding": "u8"}, {"object": "hit_list", "inline": true}]},
+                  "count": {"prefix": "u8"}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"}
+          }
+        ],
+        "2": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {
+                  "key": "track",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                },
+                {
+                  "key": "patterns",
+                  "list": {
+                    "fields": [
+                      {
+                        "key": "pattern",
+                        "encoding": "u8",
+                        "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                      },
+                      {"object": "hit_list", "inline": true}
+                    ]
+                  },
+                  "count": {"prefix": "u8"},
+                  "panel_range": {"max_elements": 16}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"},
+            "panel_range": {"max_elements": 16}
+          }
+        ]
+      }
+    },
+    "hit_list": {
+      "tag": "0x02",
+      "versions": {
+        "1": [
+          {
+            "key": "lanes",
+            "list": {"fields": [{"key": "lane", "encoding": "u8"}, {"object": "lane_hits", "inline": true}]},
+            "count": {"prefix": "u8"}
+          }
+        ],
+        "2": [
+          {
+            "key": "hits",
+            "list": {"struct": "hit"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 187244}
+          }
+        ]
+      }
+    },
+    "lane_hits": {
+      "tag": "0x01",
+      "versions": {
+        "1": [{"key": "hits", "list": {"struct": "hit_without_transpose"}, "count": {"prefix": "u32"}}],
+        "2": [{"key": "hits", "list": {"struct": "hit"}, "count": {"prefix": "u32"}}]
+      }
+    },
+    "mpe_file": {
+      "tag": "0x26",
+      "versions": {
+        "1": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {"key": "track", "encoding": "u8"},
+                {
+                  "key": "patterns",
+                  "list": {"fields": [{"key": "pattern", "encoding": "u8"}, {"object": "mpe_list", "inline": true}]},
+                  "count": {"prefix": "u8"}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"}
+          }
+        ],
+        "2": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {
+                  "key": "track",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                },
+                {
+                  "key": "patterns",
+                  "list": {
+                    "fields": [
+                      {
+                        "key": "pattern",
+                        "encoding": "u8",
+                        "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                      },
+                      {"object": "mpe_list", "inline": true}
+                    ]
+                  },
+                  "count": {"prefix": "u8"},
+                  "panel_range": {"max_elements": 16}
+                }
+              ]
+            },
+            "count": {"prefix": "u8"},
+            "panel_range": {"max_elements": 16}
+          }
+        ]
+      }
+    },
+    "mpe_list": {
+      "tag": "0x27",
+      "versions": {
+        "1": [
+          {
+            "key": "notes",
+            "list": {"struct": "mpe_note"},
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 5040}
+          }
+        ]
+      }
+    },
+    "mpe_note": {
+      "tag": "0x29",
+      "versions": {
+        "1": [
+          {
+            "encoding": "u8",
+            "bits_of": "switches",
+            "bits": [
+              {"key": "muted", "bit": 0, "panel_range": {"from": 0, "to": 1, "step": 1}},
+              {"key": "infinite", "bit": 1, "panel_range": {"from": 0, "to": 1, "step": 1}},
+              {"key": "other_bits", "omit_if_equal_to": 0, "unused": true}
+            ]
+          },
+          {
+            "key": "pitch",
+            "encoding": "u8",
+            "names": "PANEL_NOTE_NAMES",
+            "panel_range": {"codes": {"from": 0, "to": 127}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 127}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "velocity",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}],
+            "format": {"type": "number"}
+          },
+          {
+            "key": "note_off_velocity",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 127, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}]
+          },
+          {
+            "key": "leftover_byte",
+            "encoding": "u8",
+            "omit_if_equal_to": 0,
+            "unused": true,
+            "earlier_definitions": [{"through_release": "3.10"}],
+            "storable_range": {"from": 0, "to": 255}
+          },
+          {
+            "key": "chance",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 100, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+            "format": {"type": "number", "unit": "%"}
+          },
+          {
+            "key": "math",
+            "encoding": "u8",
+            "names": "MATH",
+            "panel_range": {"codes": {"from": 0, "to": 68}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 68}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "roll",
+            "encoding": "u8",
+            "names": "ROLL",
+            "panel_range": {"codes": {"from": 0, "to": 10}},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 10}}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "length_in_ticks",
+            "encoding": "u16",
+            "panel_range": {"from": 1, "to": 24576, "step": 1},
+            "storable_range": {"from": 0, "to": 65535},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 3, "to": 768}}],
+            "format": {"type": "sixteenth_notes"}
+          },
+          {
+            "key": "curves",
+            "fields": [
+              {
+                "key": "pitchbend",
+                "object": "curve",
+                "initial_value": {"interpolate": 0, "points": [{"position_in_ticks": 0, "value": 8192}]}
+              },
+              {
+                "key": "pressure",
+                "object": "curve",
+                "initial_value": {"interpolate": 0, "points": [{"position_in_ticks": 0, "value": 110}]}
+              },
+              {
+                "key": "timbre",
+                "object": "curve",
+                "initial_value": {"interpolate": 0, "points": [{"position_in_ticks": 0, "value": 64}]}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "curve": {
+      "tag": "0x28",
+      "versions": {
+        "1": [
+          {
+            "key": "points",
+            "list": {"fields": [{"key": "position_in_ticks", "encoding": "u16"}, {"key": "value", "encoding": "u16"}]},
+            "count": {"prefix": "u32"}
+          }
+        ],
+        "2": [
+          {
+            "key": "interpolate",
+            "encoding": "u8",
+            "panel_range": {"values": [0], "no_panel_control": true},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"values": [0], "no_panel_control": true}}]
+          },
+          {
+            "key": "points",
+            "list": {
+              "fields": [
+                {
+                  "key": "position_in_ticks",
+                  "encoding": "u16",
+                  "panel_range": {"from": 0, "to": "note_length_in_ticks", "step": 1},
+                  "storable_range": {"from": 0, "to": 65535},
+                  "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": "note_length_in_ticks"}}]
+                },
+                {
+                  "key": "value",
+                  "encoding": "u16",
+                  "panel_range": {
+                    "by_curve": {
+                      "pitchbend": {"from": 0, "to": 16383, "step": 8},
+                      "pressure": {"from": 0, "to": 127, "step": 1},
+                      "timbre": {"from": 0, "to": 127, "step": 1}
+                    }
+                  },
+                  "storable_range": {"from": 0, "to": 65535},
+                  "earlier_definitions": [
+                    {
+                      "through_release": "3.10",
+                      "panel_range": {
+                        "by_curve": {
+                          "pitchbend": {"from": 0, "to": 16383},
+                          "pressure": {"from": 0, "to": 127},
+                          "timbre": {"from": 0, "to": 127}
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 367000}
+          }
+        ]
+      }
+    },
+    "automation_file": {
+      "tag": "0x07",
+      "versions": {
+        "1": [
+          {
+            "key": "tracks",
+            "list": {
+              "fields": [
+                {
+                  "key": "track",
+                  "encoding": "u8",
+                  "panel_range": {"from": 0, "to": 15, "no_panel_control": true, "step": 1}
+                },
+                {"object": "track_automation", "inline": true}
+              ]
+            },
+            "count": {"prefix": "u8"},
+            "panel_range": {"max_elements": 16}
+          }
+        ]
+      }
+    },
+    "track_automation": {
+      "tag": "0x17",
+      "versions": {
+        "1": [
+          {"key": "lane_destinations", "list": {"object": "id"}, "count": {"prefix": "u8"}},
+          {
+            "key": "defaults",
+            "list": {"fields": [{"key": "destination", "object": "id"}, {"key": "value", "encoding": "u16"}]},
+            "count": {"prefix": "u8"}
+          },
+          {"key": "patterns", "list": {"object": "pattern_lanes"}, "count": 9}
+        ],
+        "2": [
+          {"key": "lane_destinations", "list": {"object": "id"}, "count": {"prefix": "u8"}},
+          {
+            "key": "defaults",
+            "list": {"fields": [{"key": "destination", "object": "id"}, {"key": "value", "encoding": "u16"}]},
+            "count": {"prefix": "u8"}
+          },
+          {"key": "patterns", "list": {"object": "pattern_lanes"}, "count": 17}
+        ],
+        "3": [{"key": "lanes", "list": {"object": "lane"}, "count": {"prefix": "u8"}, "panel_range": {"max_elements": 64}}]
+      }
+    },
+    "lane": {
+      "tag": "0x2E",
+      "versions": {
+        "1": [
+          {"key": "destination", "object": "id"},
+          {"key": "default", "optional": {"encoding": "u16"}},
+          {"key": "patterns", "list": {"object": "pattern_automation"}, "count": 17}
+        ],
+        "2": [
+          {"key": "destination", "object": "id"},
+          {
+            "key": "default",
+            "optional": {"encoding": "u16"},
+            "panel_range": {
+              "by_destination": {
+                "CC": {"from": 0, "to": 127, "step": 1},
+                "AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                "VOID": {"from": 0, "to": 127, "step": 1},
+                "PITCHBEND": {"from": 0, "to": 16383, "step": 8},
+                "NRPN": {"by_bits": {"7": {"from": 0, "to": 127, "step": 1}, "14": {"from": 0, "to": 16383, "step": 8}}},
+                "CV IN": {"from": 0, "to": 65535, "divisions": 1000},
+                "CV OUT": {"from": 0, "to": 65535, "divisions": 1000},
+                "PC": {"from": 0, "to": 127, "step": 1},
+                "VELOCITY": {"from": 0, "to": 127, "step": 1},
+                "FX": {"by_effect": "panel_range"},
+                "POLY AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                "CC PAIR": {"from": 0, "to": 16383, "step": 8}
+              },
+              "allows_null": true
+            },
+            "initial_value": null,
+            "format": {
+              "type": "by_destination",
+              "formats": {
+                "CC": {"type": "number"},
+                "AFTERTOUCH": {"type": "number"},
+                "POLY AFTERTOUCH": {"type": "number"},
+                "VELOCITY": {"type": "number"},
+                "VOID": {"type": "number"},
+                "NRPN": {"type": "number"},
+                "CC PAIR": {"type": "number"},
+                "PC": {"type": "number", "centre": -1},
+                "FX": {"type": "number"},
+                "PITCHBEND": {
+                  "type": "number",
+                  "centre": 8192,
+                  "scale_factor": 100,
+                  "scale_divisor": 8191,
+                  "decimals": 1,
+                  "width": 5,
+                  "unit": " %",
+                  "texts": {"0": "-100 %", "8192": "0 %", "16383": "100 %"}
+                },
+                "CV IN": {
+                  "type": "number",
+                  "centre": 32767,
+                  "scale_factor": 10,
+                  "scale_divisor": 65534,
+                  "decimals": 3,
+                  "width": 5,
+                  "unit": " Volt",
+                  "texts": {"0": "-5 Volt", "32767": "0 Volt", "65535": "5 Volt"}
+                },
+                "CV OUT": {
+                  "type": "number",
+                  "centre": 32767,
+                  "scale_factor": 10,
+                  "scale_divisor": 65534,
+                  "decimals": 3,
+                  "width": 5,
+                  "unit": " Volt",
+                  "texts": {"0": "-5 Volt", "32767": "0 Volt", "65535": "5 Volt"}
+                }
+              }
+            }
+          },
+          {"key": "patterns", "list": {"object": "pattern_automation"}, "count": 17},
+          {
+            "key": "row_values",
+            "optional": {"list": {"encoding": "u16"}, "count": 8},
+            "panel_range": {
+              "by_destination": {
+                "CC": {"from": 0, "to": 127, "step": 1},
+                "AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                "VOID": {"from": 0, "to": 127, "step": 1},
+                "PITCHBEND": {"from": 0, "to": 16383, "step": 8},
+                "NRPN": {"by_bits": {"7": {"from": 0, "to": 127, "step": 1}, "14": {"from": 0, "to": 16383, "step": 8}}},
+                "CV IN": {"from": 0, "to": 65535, "divisions": 1000},
+                "CV OUT": {"from": 0, "to": 65535, "divisions": 1000},
+                "PC": {"from": 0, "to": 127, "step": 1},
+                "VELOCITY": {"from": 0, "to": 127, "step": 1},
+                "FX": {"by_effect": "panel_range"},
+                "POLY AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                "CC PAIR": {"from": 0, "to": 16383, "step": 8}
+              }
+            },
+            "initial_value": null,
+            "absent_value": {"spread": 8}
+          }
+        ]
+      }
+    },
+    "pattern_automation": {
+      "tag": "0x03",
+      "versions": {
+        "4": [
+          {
+            "key": "muted",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "initial_value": 0,
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}]
+          },
+          {
+            "key": "interpolate",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "initial_value": 1,
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}],
+            "format": {"type": "switch"}
+          },
+          {
+            "key": "locked",
+            "encoding": "u8",
+            "panel_range": {"from": 0, "to": 1, "step": 1},
+            "storable_range": {"from": 0, "to": 255},
+            "initial_value": 0,
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 1}}]
+          },
+          {
+            "key": "max_rate",
+            "encoding": "u8",
+            "names": "MAX_RATES",
+            "panel_range": {"requires_named_code": true},
+            "storable_range": {"codes": {"from": 0, "to": 255}},
+            "initial_value": "48PPQN",
+            "earlier_definitions": [{"through_release": "3.10", "panel_range": {"requires_named_code": true}}],
+            "format": {"type": "name"}
+          },
+          {
+            "key": "points",
+            "list": {
+              "fields": [
+                {
+                  "key": "position_in_ticks",
+                  "encoding": "u16",
+                  "panel_range": {
+                    "from": 0,
+                    "to": 65535,
+                    "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"},
+                    "step": 1
+                  },
+                  "earlier_definitions": [
+                    {
+                      "through_release": "3.10",
+                      "panel_range": {
+                        "from": 0,
+                        "to": 65535,
+                        "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"}
+                      }
+                    }
+                  ],
+                  "storable_range": {"from": 0, "to": 65535}
+                },
+                {
+                  "key": "value",
+                  "encoding": "u16",
+                  "panel_range": {
+                    "by_destination": {
+                      "CC": {"from": 0, "to": 127, "step": 1},
+                      "AFTERTOUCH": {"from": 0, "to": 127, "step": 1},
+                      "VOID": {"from": 0, "to": 127, "step": 1},
+                      "PITCHBEND": {"from": 0, "to": 16383, "step": 1},
+                      "NRPN": {"by_bits": {"7": {"from": 0, "to": 127, "step": 1}, "14": {"from": 0, "to": 16383, "step": 1}}},
+                      "CV IN": {"from": 0, "to": 65535, "step": 1},
+                      "CV OUT": {"from": 0, "to": 65535, "step": 1},
+                      "PC": {"from": 0, "to": 127, "step": 1},
+                      "VELOCITY": {"from": 0, "to": 127, "step": 1}
+                    }
+                  },
+                  "storable_range": {"from": 0, "to": 65535},
+                  "earlier_definitions": [
+                    {
+                      "through_release": "3.10",
+                      "panel_range": {
+                        "by_destination": {
+                          "CC": {"from": 0, "to": 127},
+                          "AFTERTOUCH": {"from": 0, "to": 127},
+                          "VOID": {"from": 0, "to": 127},
+                          "PITCHBEND": {"from": 0, "to": 16383},
+                          "NRPN": {"by_bits": {"7": {"from": 0, "to": 127}, "14": {"from": 0, "to": 16383}}},
+                          "CV IN": {"from": 0, "to": 65535},
+                          "CV OUT": {"from": 0, "to": 65535},
+                          "PC": {"from": 0, "to": 127},
+                          "VELOCITY": {"from": 0, "to": 127}
+                        }
+                      }
+                    }
+                  ],
+                  "format": {
+                    "type": "by_destination",
+                    "formats": {
+                      "CC": {"type": "number"},
+                      "AFTERTOUCH": {"type": "number"},
+                      "POLY AFTERTOUCH": {"type": "number"},
+                      "VELOCITY": {"type": "number"},
+                      "VOID": {"type": "number"},
+                      "NRPN": {"type": "number"},
+                      "CC PAIR": {"type": "number"},
+                      "PC": {"type": "number", "centre": -1},
+                      "FX": {"type": "effect"},
+                      "PITCHBEND": {
+                        "type": "number",
+                        "centre": 8192,
+                        "scale_factor": 100,
+                        "scale_divisor": 8191,
+                        "decimals": 1,
+                        "width": 5,
+                        "unit": "%",
+                        "texts": {"0": "-100%", "16383": "100%"}
+                      },
+                      "CV IN": {
+                        "type": "number",
+                        "centre": 32767,
+                        "scale_factor": 10,
+                        "scale_divisor": 65534,
+                        "decimals": 3,
+                        "width": 6,
+                        "unit": " Volt",
+                        "texts": {"0": "-5 Volt", "65535": "5 Volt"}
+                      },
+                      "CV OUT": {
+                        "type": "number",
+                        "centre": 32767,
+                        "scale_factor": 10,
+                        "scale_divisor": 65534,
+                        "decimals": 3,
+                        "width": 6,
+                        "unit": " Volt",
+                        "texts": {"0": "-5 Volt", "65535": "5 Volt"}
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "count": {"prefix": "u32"},
+            "panel_range": {"max_elements": 419429},
+            "initial_value": []
+          }
+        ]
+      }
+    },
+    "pattern_lanes": {
+      "tag": "0x04",
+      "value": true,
+      "versions": {
+        "1": [
+          {
+            "list": {"fields": [{"key": "destination", "object": "id"}, {"object": "pattern_automation", "inline": true}]},
+            "count": {"prefix": "u8"}
+          }
+        ]
+      }
+    }
+  },
+  "id_parts": {
+    "CC": [{"key": "number", "byte": 5}],
+    "CV IN": [{"key": "number", "byte": 4, "names": "CV_INPUTS"}],
+    "CV OUT": [{"key": "number", "byte": 4, "from": 1, "to": 4}],
+    "FX": [
+      {"key": "effect_id", "byte": 4, "shift": 5, "width": 3},
+      {"key": "track", "byte": 4, "shift": 1, "width": 4},
+      {"key": "project", "byte": 4, "width": 1, "names": "PROJECT_SLOTS"},
+      {"key": "parameter_index", "byte": 5}
+    ],
+    "LFO": [{"key": "lfo", "byte": 4, "names": "LFO_NAMES"}],
+    "POLY AFTERTOUCH": [{"key": "key", "byte": 4, "names": "PANEL_NOTE_NAMES"}],
+    "VOID": [{"key": "number", "byte": 4, "display_offset": 1}],
+    "NRPN": [
+      {"key": "msb", "byte": 4, "shift": 1, "width": 7},
+      {"key": "lsb", "byte": 5},
+      {"key": "bits", "byte": 4, "width": 1, "names": "NRPN_BIT_DEPTHS"}
+    ],
+    "CC PAIR": [{"key": "first_number", "byte": 4}, {"key": "second_number", "byte": 5}]
+  },
+  "structs": {
+    "drum_lanes_with_channel": [
+      {"key": "lanes", "list": {"fields": [{"key": "name", "encoding": "text"}]}, "count": 8},
+      {
+        "key": "lanes",
+        "each": [
+          {"key": "note", "encoding": "u8"},
+          {"key": "channel", "encoding": "u8"},
+          {
+            "key": "cv_gate_output",
+            "encoding": "u16",
+            "names": "LANE_CV_OUTPUTS",
+            "unnamed_code_rejection": {"from": 256, "on": "encode", "refusal": "lane_cv_fault"}
+          },
+          {"key": "input", "encoding": "lane_input", "linked": "LINKED", "first": 256, "notes": 128}
+        ]
+      }
+    ],
+    "drum_lanes_with_output_channel": [
+      {"key": "lanes", "list": {"fields": [{"key": "name", "encoding": "text"}]}, "count": 8},
+      {
+        "key": "lanes",
+        "each": [
+          {"key": "note", "encoding": "u8"},
+          {"key": "output_channel", "encoding": "u16", "names": "LANE_OUTPUT_CHANNELS"},
+          {
+            "key": "cv_gate_output",
+            "encoding": "u16",
+            "names": "LANE_CV_OUTPUTS",
+            "unnamed_code_rejection": {"from": 256, "on": "encode", "refusal": "lane_cv_fault"}
+          },
+          {"key": "input", "encoding": "lane_input", "linked": "LINKED", "first": 256, "notes": 128}
+        ]
+      }
+    ],
+    "section_item": [
+      {
+        "key": "number",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 255, "no_panel_control": true, "step": 1},
+        "initial_value": {"after_highest": true, "first": 0, "modulo": 256}
+      },
+      {"object": "section", "inline": true}
+    ],
+    "mpe_output": [
+      {
+        "encoding": "port",
+        "din_ports": "DIN_PORTS",
+        "usb_ports": "USB_PORTS",
+        "panel_range": {"port": {"values": ["A", "B", "C", "D", "USB DEVICE", "USB HOST"]}, "cable": {"from": 1, "to": 16, "step": 1}},
+        "storable_range": {"cable": {"from": 1, "to": 16}}
+      },
+      {
+        "key": "zone",
+        "encoding": "u8",
+        "names": "MPE_ZONES",
+        "panel_range": {"codes": {"from": 0, "to": 1}},
+        "storable_range": {"codes": {"from": 0, "to": 1}},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 1}}}]
+      },
+      {
+        "key": "member_channels",
+        "encoding": "u8",
+        "panel_range": {"from": 1, "to": 15, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 15}}]
+      }
+    ],
+    "note": [
+      {"const": 8, "name": "note_marker"},
+      {
+        "key": "position_in_ticks",
+        "encoding": "u16",
+        "panel_range": {
+          "from": 0,
+          "to": 65535,
+          "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"},
+          "step": 1
+        },
+        "storable_range": {"from": 0, "to": 65535},
+        "earlier_definitions": [
+          {
+            "through_release": "3.10",
+            "panel_range": {"from": 0, "to": 65535, "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"}}
+          }
+        ]
+      },
+      {
+        "encoding": "u8",
+        "bits_of": "switches",
+        "bits": [
+          {"key": "muted", "bit": 0, "panel_range": {"from": 0, "to": 1, "step": 1}, "initial_value": 0},
+          {"key": "infinite", "bit": 1, "panel_range": {"from": 0, "to": 1, "step": 1}, "initial_value": 0},
+          {"key": "other_bits", "omit_if_equal_to": 0, "unused": true}
+        ]
+      },
+      {
+        "key": "pitch",
+        "encoding": "u8",
+        "names": "PANEL_NOTE_NAMES",
+        "panel_range": {"codes": {"from": 0, "to": 127}},
+        "storable_range": {"codes": {"from": 0, "to": 255}},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 127}}}],
+        "format": {"type": "name"}
+      },
+      {
+        "key": "velocity",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 127, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": {"from_track": "new_note_velocity"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}],
+        "format": {"type": "number"}
+      },
+      {
+        "key": "note_off_velocity",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 127, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": 0,
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}]
+      },
+      {
+        "key": "leftover_byte",
+        "encoding": "u8",
+        "omit_if_equal_to": 0,
+        "unused": true,
+        "earlier_definitions": [{"through_release": "3.10"}],
+        "storable_range": {"from": 0, "to": 255}
+      },
+      {
+        "key": "chance",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 100, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": {"from_track": "new_note_chance"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+        "format": {"type": "number", "unit": "%"}
+      },
+      {
+        "key": "math",
+        "encoding": "u8",
+        "names": "MATH",
+        "panel_range": {"codes": {"from": 0, "to": 68}},
+        "storable_range": {"codes": {"from": 0, "to": 255}},
+        "initial_value": {"from_track": "new_note_math"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 68}}}],
+        "format": {"type": "name"}
+      },
+      {
+        "key": "roll",
+        "encoding": "u8",
+        "names": "ROLL",
+        "panel_range": {"codes": {"from": 0, "to": 10}},
+        "storable_range": {"codes": {"from": 0, "to": 255}},
+        "initial_value": {"from_track": "new_note_roll"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 10}}}],
+        "format": {"type": "name"}
+      },
+      {
+        "key": "length_in_ticks",
+        "encoding": "u16",
+        "panel_range": {"from": 1, "to": 24576, "step": 1},
+        "storable_range": {"from": 0, "to": 65535},
+        "initial_value": {"from_track": "new_note_length_in_ticks"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 1, "to": 65535}}],
+        "format": {"type": "sixteenth_notes"}
+      }
+    ],
+    "mpe_note": [
+      {"const": 8, "name": "note_marker"},
+      {
+        "key": "position_in_ticks",
+        "encoding": "u16",
+        "panel_range": {
+          "from": 0,
+          "to": 65535,
+          "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"},
+          "step": 1
+        },
+        "storable_range": {"from": 0, "to": 65535},
+        "earlier_definitions": [
+          {
+            "through_release": "3.10",
+            "panel_range": {"from": 0, "to": 65535, "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"}}
+          }
+        ]
+      },
+      {"object": "mpe_note", "inline": true}
+    ],
+    "hit": [
+      {
+        "key": "position_in_ticks",
+        "encoding": "u16",
+        "panel_range": {
+          "from": 0,
+          "to": 65535,
+          "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"},
+          "step": 1
+        },
+        "storable_range": {"from": 0, "to": 65535},
+        "earlier_definitions": [
+          {
+            "through_release": "3.10",
+            "panel_range": {"from": 0, "to": 65535, "utime": {"moves": "position_in_ticks", "wraps_at": "length_in_sixteenth_notes"}}
+          }
+        ]
+      },
+      {
+        "encoding": "u8",
+        "bits_of": "switches",
+        "bits": [
+          {"key": "muted", "bit": 0, "panel_range": {"from": 0, "to": 1, "step": 1}, "initial_value": 0},
+          {"key": "other_bits", "omit_if_equal_to": 0, "unused": true}
+        ]
+      },
+      {
+        "key": "transpose",
+        "encoding": "i8",
+        "panel_range": {"from": -127, "to": 127, "step": 1},
+        "storable_range": {"from": -128, "to": 127},
+        "initial_value": 0,
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": -127, "to": 127}}],
+        "format": {"type": "number", "plus": true}
+      },
+      {
+        "key": "velocity",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 127, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": {"from_track": "new_note_velocity"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127}}],
+        "format": {"type": "number"}
+      },
+      {
+        "key": "original_velocity",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 127, "no_panel_control": true, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": {"same_as": "velocity"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 127, "no_panel_control": true}}]
+      },
+      {
+        "key": "lane",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 15, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "earlier_definitions": [{"through_release": "2.11"}, {"through_release": "3.10", "panel_range": {"from": 0, "to": 15}}]
+      },
+      {
+        "key": "chance",
+        "encoding": "u8",
+        "panel_range": {"from": 0, "to": 100, "step": 1},
+        "storable_range": {"from": 0, "to": 255},
+        "initial_value": {"from_track": "new_note_chance"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 0, "to": 100}}],
+        "format": {"type": "number", "unit": "%"}
+      },
+      {
+        "key": "math",
+        "encoding": "u8",
+        "names": "MATH",
+        "panel_range": {"codes": {"from": 0, "to": 68}},
+        "storable_range": {"codes": {"from": 0, "to": 255}},
+        "initial_value": {"from_track": "new_note_math"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 68}}}],
+        "format": {"type": "name"}
+      },
+      {
+        "key": "roll",
+        "encoding": "u8",
+        "names": "ROLL",
+        "panel_range": {"codes": {"from": 0, "to": 10}},
+        "storable_range": {"codes": {"from": 0, "to": 255}},
+        "initial_value": {"from_track": "new_note_roll"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"codes": {"from": 0, "to": 10}}}],
+        "format": {"type": "name"}
+      },
+      {
+        "key": "length_in_ticks",
+        "encoding": "u16",
+        "panel_range": {"from": 1, "to": 24576, "step": 1},
+        "storable_range": {"from": 0, "to": 65535},
+        "initial_value": {"from_track": "new_note_length_in_ticks"},
+        "earlier_definitions": [{"through_release": "3.10", "panel_range": {"from": 3, "to": 768}}],
+        "format": {"type": "sixteenth_notes"}
+      }
+    ],
+    "hit_without_transpose": [
+      {"key": "position_in_ticks", "encoding": "u16"},
+      {
+        "encoding": "u8",
+        "bits_of": "switches",
+        "bits": [{"key": "muted", "bit": 0}, {"key": "other_bits", "omit_if_equal_to": 0}]
+      },
+      {"key": "unused_byte", "encoding": "u8", "omit_if_equal_to": 0},
+      {"key": "velocity", "encoding": "u8"},
+      {"key": "original_velocity", "encoding": "u8"},
+      {"key": "lane", "encoding": "u8"},
+      {"key": "chance", "encoding": "u8"},
+      {"key": "math", "encoding": "u8", "names": "MATH"},
+      {"key": "roll", "encoding": "u8", "names": "ROLL"},
+      {"key": "length_in_ticks", "encoding": "u16"}
+    ]
+  }
+}

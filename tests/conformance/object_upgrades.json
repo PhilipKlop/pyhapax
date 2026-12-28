@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pattern version 2",
+    "object": "pattern",
+    "bytes": "0b320300853c1000000000ffffffffff",
+    "expected": {"number": 3, "run_mode": "--", "trigger_mode": 133, "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null},
+    "updated": {"number": 3, "run_mode": "--", "trigger_mode": "RESTART", "root_note": "C 5", "length_in_sixteenth_notes": 16, "length_set_by_hand": 0, "loop_start_in_ticks": 0, "loop_end_in_ticks": null, "program_change": null, "bank_lsb": null, "bank_msb": null, "color": 1, "follow_action_1": "--", "follow_action_2": "--", "follow_action_1_probability_in_percent": 100, "follow_length_in_sixteenth_notes": 0, "program_change_send_mode": "CHANGED"}
+  },
+  {
+    "id": "matrix_row version 2",
+    "object": "matrix_row",
+    "bytes": "113200000000803f010032",
+    "expected": {"source": null, "destination": null, "depth": 100.0, "polarity": "+-", "consume": 0, "offset_percent": 50},
+    "updated": {"source": null, "destination": null, "depth": 100.0, "polarity": "+-", "consume": 0, "offset": 50}
+  }
+]

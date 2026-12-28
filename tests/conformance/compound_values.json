@@ -1,0 +1,52 @@
+[
+  {
+    "id": "parts project.time_signature \"7/8\"",
+    "owner": "project",
+    "path": ["time_signature"],
+    "value": "7/8",
+    "parts": {
+      "parts": [
+        {"name": "numerator", "value": 7, "range": {"from": 2, "to": 16, "step": 1}},
+        {"name": "denominator", "value": 8, "range": {"values": [2, 4, 8, 16]}}
+      ],
+      "joined_by": "/"
+    }
+  },
+  {
+    "id": "parts project.bpm 120.5",
+    "owner": "project",
+    "path": ["bpm"],
+    "value": 120.5,
+    "parts": {"number": 120.5, "prefix": "", "unit": " BPM", "decimals": 1, "scale": 1.0, "centre": 0}
+  },
+  {
+    "id": "parts lfo.phase -45",
+    "owner": "lfo",
+    "path": ["phase"],
+    "value": -45,
+    "parts": {"number": -45, "prefix": "", "unit": "\u00b0", "decimals": 0, "scale": 1.0, "centre": 0}
+  },
+  {
+    "id": "parts input.channel \"ALL\"",
+    "owner": "input",
+    "path": ["channel"],
+    "value": "ALL",
+    "parts": {"text": "ALL 1..16"}
+  },
+  {
+    "id": "parts parameter.value 7",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 7,
+    "parts": {"number": 2, "prefix": "", "unit": "", "decimals": 0, "scale": 1.0, "centre": 5},
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "parts parameter.value 150",
+    "owner": "parameter",
+    "path": ["value"],
+    "value": 150,
+    "parts": {"number": 50, "prefix": "", "unit": "%", "decimals": 0, "scale": 1.0, "centre": 100},
+    "context": {"effect": "ENV", "parameter": 5}
+  }
+]

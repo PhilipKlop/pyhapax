@@ -1,0 +1,26 @@
+[
+  {"id": "release-2.20 saved by", "project": "release-2.20", "releases": ["2.20", "2.21"]},
+  {"id": "release-3.10 saved by", "project": "release-3.10", "releases": ["3.10"]},
+  {"id": "release-3.10-in-3.22 saved by", "project": "release-3.10-in-3.22", "releases": ["3.20", "3.21", "3.22"]},
+  {"id": "case-3.22-mpe-recorded saved by", "project": "case-3.22-mpe-recorded", "releases": ["3.20", "3.21", "3.22"]},
+  {
+    "id": "one-note saved by",
+    "project": "one-note",
+    "releases": ["2.00", "2.01", "2.02", "2.03", "2.10", "2.11", "2.12", "2.13", "2.20", "2.21", "3.00", "3.10", "3.20", "3.21", "3.22"]
+  },
+  {
+    "id": "notes-1.10 saved by",
+    "project": "notes-1.10",
+    "releases": ["1.0", "1.01", "1.02", "1.03", "1.04", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15", "1.16"]
+  },
+  {
+    "id": "drums-1.10 saved by",
+    "project": "drums-1.10",
+    "releases": ["1.0", "1.01", "1.02", "1.03", "1.04", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15", "1.16"]
+  },
+  {
+    "id": "drums-1.10-in-3.22 saved by",
+    "project": "drums-1.10-in-3.22",
+    "releases": ["2.12", "2.13", "2.20", "2.21", "3.00", "3.10", "3.20", "3.21", "3.22"]
+  }
+]

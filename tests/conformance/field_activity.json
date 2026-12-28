@@ -1,0 +1,449 @@
+[
+  {
+    "id": "used lfo.level {\"holder\": {\"sync\": 1, \"waveform\": \"FLAT\"}}",
+    "owner": "lfo",
+    "path": ["level"],
+    "context": {"holder": {"waveform": "FLAT", "sync": 1}},
+    "used": true
+  },
+  {
+    "id": "used lfo.level {\"holder\": {\"sync\": 1, \"waveform\": \"SINE\"}}",
+    "owner": "lfo",
+    "path": ["level"],
+    "context": {"holder": {"waveform": "SINE", "sync": 1}},
+    "used": false
+  },
+  {
+    "id": "used lfo.phase {\"holder\": {\"sync\": 1, \"waveform\": \"FLAT\"}}",
+    "owner": "lfo",
+    "path": ["phase"],
+    "context": {"holder": {"waveform": "FLAT", "sync": 1}},
+    "used": false
+  },
+  {
+    "id": "used lfo.phase {\"holder\": {\"sync\": 1, \"waveform\": \"RAND\"}}",
+    "owner": "lfo",
+    "path": ["phase"],
+    "context": {"holder": {"waveform": "RAND", "sync": 1}},
+    "used": true
+  },
+  {
+    "id": "used lfo.rate {\"holder\": {\"sync\": 1, \"waveform\": \"SINE\"}}",
+    "owner": "lfo",
+    "path": ["rate"],
+    "context": {"holder": {"waveform": "SINE", "sync": 1}},
+    "used": true
+  },
+  {
+    "id": "used lfo.rate {\"holder\": {\"sync\": 0, \"waveform\": \"SINE\"}}",
+    "owner": "lfo",
+    "path": ["rate"],
+    "context": {"holder": {"waveform": "SINE", "sync": 0}},
+    "used": false
+  },
+  {
+    "id": "used lfo.free_rate {\"holder\": {\"sync\": 0, \"waveform\": \"SINE\"}}",
+    "owner": "lfo",
+    "path": ["free_rate"],
+    "context": {"holder": {"waveform": "SINE", "sync": 0}},
+    "used": true
+  },
+  {
+    "id": "used lfo.free_rate {\"holder\": {\"sync\": 0, \"waveform\": \"FLAT\"}}",
+    "owner": "lfo",
+    "path": ["free_rate"],
+    "context": {"holder": {"waveform": "FLAT", "sync": 0}},
+    "used": false
+  },
+  {"id": "used lfo.level {}", "owner": "lfo", "path": ["level"], "context": {}, "used": true},
+  {
+    "id": "used track.live_pressure {\"holder\": {\"track_type\": \"AFTR\"}}",
+    "owner": "track",
+    "path": ["live_pressure"],
+    "context": {"holder": {"track_type": "AFTR"}},
+    "used": true
+  },
+  {
+    "id": "used track.live_pressure {\"holder\": {\"track_type\": \"POLY\"}}",
+    "owner": "track",
+    "path": ["live_pressure"],
+    "context": {"holder": {"track_type": "POLY"}},
+    "used": false
+  },
+  {
+    "id": "used track.live_timbre {\"holder\": {\"track_type\": \"AFTR\"}}",
+    "owner": "track",
+    "path": ["live_timbre"],
+    "context": {"holder": {"track_type": "AFTR"}},
+    "used": false
+  },
+  {
+    "id": "used track.mono_edit {\"holder\": {\"track_type\": \"POLY\"}}",
+    "owner": "track",
+    "path": ["mono_edit"],
+    "context": {"holder": {"track_type": "POLY"}},
+    "used": true
+  },
+  {
+    "id": "used track.held_notes {\"holder\": {\"track_type\": \"MPE\"}}",
+    "owner": "track",
+    "path": ["held_notes"],
+    "context": {"holder": {"track_type": "MPE"}},
+    "used": true
+  },
+  {
+    "id": "used track.held_notes {\"holder\": {\"track_type\": \"DRUM\"}}",
+    "owner": "track",
+    "path": ["held_notes"],
+    "context": {"holder": {"track_type": "DRUM"}},
+    "used": false
+  },
+  {
+    "id": "used track.new_note_velocity {\"holder\": {\"track_type\": \"DRUM\"}}",
+    "owner": "track",
+    "path": ["new_note_velocity"],
+    "context": {"holder": {"track_type": "DRUM"}},
+    "used": true
+  },
+  {
+    "id": "used track.live_scale {\"holder\": {\"follow_project_scale\": 1, \"track_type\": \"POLY\"}, \"project\": {\"scale_mode\": \"STICK DOWN\"}}",
+    "owner": "track",
+    "path": ["live_scale"],
+    "context": {"holder": {"track_type": "POLY", "follow_project_scale": 1}, "project": {"scale_mode": "STICK DOWN"}},
+    "used": false
+  },
+  {
+    "id": "used track.live_scale {\"holder\": {\"follow_project_scale\": 1, \"track_type\": \"POLY\"}, \"project\": {\"scale_mode\": \"OFF\"}}",
+    "owner": "track",
+    "path": ["live_scale"],
+    "context": {"holder": {"track_type": "POLY", "follow_project_scale": 1}, "project": {"scale_mode": "OFF"}},
+    "used": true
+  },
+  {
+    "id": "used track.live_scale {\"holder\": {\"follow_project_scale\": 0, \"track_type\": \"POLY\"}, \"project\": {\"scale_mode\": \"STICK DOWN\"}}",
+    "owner": "track",
+    "path": ["live_scale"],
+    "context": {"holder": {"track_type": "POLY", "follow_project_scale": 0}, "project": {"scale_mode": "STICK DOWN"}},
+    "used": true
+  },
+  {
+    "id": "used track.live_scale {\"holder\": {\"follow_project_scale\": 0, \"track_type\": \"DRUM\"}, \"project\": {\"scale_mode\": \"OFF\"}}",
+    "owner": "track",
+    "path": ["live_scale"],
+    "context": {"holder": {"track_type": "DRUM", "follow_project_scale": 0}, "project": {"scale_mode": "OFF"}},
+    "used": false
+  },
+  {
+    "id": "used output.channel {\"holder\": {\"type\": \"MIDI\"}, \"track\": {\"track_type\": \"POLY\"}}",
+    "owner": "output",
+    "path": ["channel"],
+    "context": {"holder": {"type": "MIDI"}, "track": {"track_type": "POLY"}},
+    "used": true
+  },
+  {
+    "id": "used output.channel {\"holder\": {\"type\": \"MIDI\"}, \"track\": {\"track_type\": \"MPE\"}}",
+    "owner": "output",
+    "path": ["channel"],
+    "context": {"holder": {"type": "MIDI"}, "track": {"track_type": "MPE"}},
+    "used": false
+  },
+  {
+    "id": "used output.channel {\"holder\": {\"type\": \"CV\"}, \"track\": {\"track_type\": \"POLY\"}}",
+    "owner": "output",
+    "path": ["channel"],
+    "context": {"holder": {"type": "CV"}, "track": {"track_type": "POLY"}},
+    "used": false
+  },
+  {
+    "id": "used output.zone {\"holder\": {\"type\": \"MIDI\"}, \"track\": {\"track_type\": \"MPE\"}}",
+    "owner": "output",
+    "path": ["zone"],
+    "context": {"holder": {"type": "MIDI"}, "track": {"track_type": "MPE"}},
+    "used": true
+  },
+  {
+    "id": "used input.channel {\"holder\": {\"poly\": {\"port\": \"A\"}}, \"track\": {\"track_type\": \"AFTR\"}}",
+    "owner": "input",
+    "path": ["channel"],
+    "context": {"holder": {"poly": {"port": "A"}}, "track": {"track_type": "AFTR"}},
+    "used": true
+  },
+  {
+    "id": "used input.channel {\"holder\": {\"poly\": \"ALL\"}, \"track\": {\"track_type\": \"POLY\"}}",
+    "owner": "input",
+    "path": ["channel"],
+    "context": {"holder": {"poly": "ALL"}, "track": {"track_type": "POLY"}},
+    "used": false
+  },
+  {
+    "id": "used input.mpe {\"holder\": {\"poly\": \"ALL\"}, \"track\": {\"track_type\": \"MPE\"}}",
+    "owner": "input",
+    "path": ["mpe"],
+    "context": {"holder": {"poly": "ALL"}, "track": {"track_type": "MPE"}},
+    "used": true
+  },
+  {
+    "id": "used effect_chain.quantize {\"project\": {\"quantize\": \"1/16\"}}",
+    "owner": "effect_chain",
+    "path": ["quantize"],
+    "context": {"project": {"quantize": "1/16"}},
+    "used": true
+  },
+  {
+    "id": "used effect_chain.quantize_strength {\"holder\": {\"quantize\": \"OFF\"}}",
+    "owner": "effect_chain",
+    "path": ["quantize_strength"],
+    "context": {"holder": {"quantize": "OFF"}},
+    "used": false
+  },
+  {
+    "id": "used effect_chain.quantize_strength {\"holder\": {\"quantize\": \"1/24\"}}",
+    "owner": "effect_chain",
+    "path": ["quantize_strength"],
+    "context": {"holder": {"quantize": "1/24"}},
+    "used": true
+  },
+  {
+    "id": "used pattern.follow_action_1_probability_in_percent {\"holder\": {\"follow_action_1\": \"NEXT\", \"follow_action_2\": \"NEXT\"}}",
+    "owner": "pattern",
+    "path": ["follow_action_1_probability_in_percent"],
+    "context": {"holder": {"follow_action_1": "NEXT", "follow_action_2": "NEXT"}},
+    "used": false
+  },
+  {
+    "id": "used pattern.follow_action_1_probability_in_percent {\"holder\": {\"follow_action_1\": \"NEXT\", \"follow_action_2\": \"STOP\"}}",
+    "owner": "pattern",
+    "path": ["follow_action_1_probability_in_percent"],
+    "context": {"holder": {"follow_action_1": "NEXT", "follow_action_2": "STOP"}},
+    "used": true
+  },
+  {
+    "id": "used project.key {\"holder\": {\"scale_mode\": \"OFF\"}}",
+    "owner": "project",
+    "path": ["key"],
+    "context": {"holder": {"scale_mode": "OFF"}},
+    "used": false
+  },
+  {
+    "id": "used project.scale {\"holder\": {\"scale_mode\": \"STICK UP\"}}",
+    "owner": "project",
+    "path": ["scale"],
+    "context": {"holder": {"scale_mode": "STICK UP"}},
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"ARP\", \"parameter\": 1, \"slot\": {\"parameters\": [{\"name\": \"SYNC\", \"value\": 0}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "ARP", "parameter": 1, "slot": {"parameters": [{"name": "SYNC", "value": 0}]}},
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"ARP\", \"parameter\": 9, \"slot\": {\"parameters\": [{\"name\": \"SYNC\", \"value\": 0}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "ARP", "parameter": 9, "slot": {"parameters": [{"name": "SYNC", "value": 0}]}},
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"OUTPUT\", \"parameter\": 4, \"slot\": {\"parameters\": [{\"name\": \"OUTPUT\", \"value\": 6}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "OUTPUT", "parameter": 4, "slot": {"parameters": [{"name": "OUTPUT", "value": 6}]}},
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"OUTPUT\", \"parameter\": 4, \"slot\": {\"parameters\": [{\"name\": \"OUTPUT\", \"value\": 2}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "OUTPUT", "parameter": 4, "slot": {"parameters": [{"name": "OUTPUT", "value": 2}]}},
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"SCALER\", \"parameter\": 2, \"project\": {\"scale_mode\": \"STICK DOWN\"}, \"slot\": {\"parameters\": [{\"name\": \"SCALE\", \"value\": 0}]}, \"track\": {\"track_type\": \"POLY\"}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {
+      "effect": "SCALER",
+      "parameter": 2,
+      "slot": {"parameters": [{"name": "SCALE", "value": 0}]},
+      "track": {"track_type": "POLY"},
+      "project": {"scale_mode": "STICK DOWN"}
+    },
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"SCALER\", \"parameter\": 2, \"project\": {\"scale_mode\": \"STICK DOWN\"}, \"slot\": {\"parameters\": [{\"name\": \"SCALE\", \"value\": 3}]}, \"track\": {\"track_type\": \"DRUM\"}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {
+      "effect": "SCALER",
+      "parameter": 2,
+      "slot": {"parameters": [{"name": "SCALE", "value": 3}]},
+      "track": {"track_type": "DRUM"},
+      "project": {"scale_mode": "STICK DOWN"}
+    },
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"ENV\", \"parameter\": 0, \"slot\": {\"parameters\": []}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "ENV", "parameter": 0, "slot": {"parameters": []}},
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"ARPOLY\", \"parameter\": 9, \"slot\": {\"parameters\": [{\"name\": \"LOOP  II\", \"value\": 0}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "ARPOLY", "parameter": 9, "slot": {"parameters": [{"name": "LOOP  II", "value": 0}]}},
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"MATRIX\", \"parameter\": 0, \"slot\": {\"parameters\": []}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "MATRIX", "parameter": 0, "slot": {"parameters": []}},
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"ARPOLY\", \"parameter\": 9, \"slot\": {\"parameters\": [{\"name\": \"LOOP  II\", \"value\": 3}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "ARPOLY", "parameter": 9, "slot": {"parameters": [{"name": "LOOP  II", "value": 3}]}},
+    "used": true
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"OUTPUT\", \"parameter\": 1, \"slot\": {\"parameters\": [{\"name\": \"OUTPUT\", \"value\": 7}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "OUTPUT", "parameter": 1, "slot": {"parameters": [{"name": "OUTPUT", "value": 7}]}},
+    "used": false
+  },
+  {
+    "id": "used parameter.value {\"effect\": \"OUTPUT\", \"parameter\": 1, \"slot\": {\"parameters\": [{\"name\": \"OUTPUT\", \"value\": 4}]}}",
+    "owner": "parameter",
+    "path": ["value"],
+    "context": {"effect": "OUTPUT", "parameter": 1, "slot": {"parameters": [{"name": "OUTPUT", "value": 4}]}},
+    "used": true
+  },
+  {
+    "id": "used transpose_follow.follow_tr16_transpose {\"project\": {\"tracks\": [{\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {\"tr16_transpose\": \"OFF\"}}]}}",
+    "owner": "transpose_follow",
+    "path": ["follow_tr16_transpose"],
+    "context": {
+      "project": {
+        "tracks": [
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {"tr16_transpose": "OFF"}}
+        ]
+      }
+    },
+    "used": false
+  },
+  {
+    "id": "used transpose_follow.follow_tr16_transpose {\"project\": {\"tracks\": [{\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {}}, {\"effects\": {\"tr16_transpose\": \"MATCH CHORD\"}}]}}",
+    "owner": "transpose_follow",
+    "path": ["follow_tr16_transpose"],
+    "context": {
+      "project": {
+        "tracks": [
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {}},
+          {"effects": {"tr16_transpose": "MATCH CHORD"}}
+        ]
+      }
+    },
+    "used": true
+  },
+  {
+    "id": "used drum_lanes.lanes.input {\"track\": {\"track_type\": \"DRUM\"}}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "input"],
+    "context": {"track": {"track_type": "DRUM"}},
+    "used": true
+  },
+  {
+    "id": "used drum_lanes.lanes.input {\"track\": {\"track_type\": \"MPE\"}}",
+    "owner": "drum_lanes",
+    "path": ["lanes", "input"],
+    "context": {"track": {"track_type": "MPE"}},
+    "used": false
+  },
+  {
+    "id": "used track.live_view {\"holder\": {\"live_page\": \"LIVE CHORD\", \"track_type\": \"POLY\"}}",
+    "owner": "track",
+    "path": ["live_view"],
+    "context": {"holder": {"track_type": "POLY", "live_page": "LIVE CHORD"}},
+    "used": false
+  },
+  {
+    "id": "used track.live_jump {\"holder\": {\"live_page\": \"LIVE SCALE\", \"track_type\": \"MPE\"}}",
+    "owner": "track",
+    "path": ["live_jump"],
+    "context": {"holder": {"track_type": "MPE", "live_page": "LIVE SCALE"}},
+    "used": true
+  },
+  {
+    "id": "used matrix_row.depth {\"holder\": {\"destination\": null, \"source\": {\"number\": 1, \"type\": \"CC\"}}}",
+    "owner": "matrix_row",
+    "path": ["depth"],
+    "context": {"holder": {"source": {"type": "CC", "number": 1}, "destination": null}},
+    "used": false
+  },
+  {
+    "id": "used matrix_row.offset {\"holder\": {\"destination\": {\"number\": 7, \"type\": \"CC\"}, \"source\": {\"lfo\": \"B\", \"type\": \"LFO\"}}}",
+    "owner": "matrix_row",
+    "path": ["offset"],
+    "context": {"holder": {"source": {"type": "LFO", "lfo": "B"}, "destination": {"type": "CC", "number": 7}}},
+    "used": true
+  },
+  {
+    "id": "used matrix_row.consume {\"holder\": {\"destination\": null, \"source\": {\"type\": \"PITCHBEND\"}}}",
+    "owner": "matrix_row",
+    "path": ["consume"],
+    "context": {"holder": {"source": {"type": "PITCHBEND"}, "destination": null}},
+    "used": true
+  },
+  {
+    "id": "used matrix_row.consume {\"holder\": {\"destination\": {\"number\": 7, \"type\": \"CC\"}, \"source\": {\"lfo\": \"B\", \"type\": \"LFO\"}}}",
+    "owner": "matrix_row",
+    "path": ["consume"],
+    "context": {"holder": {"source": {"type": "LFO", "lfo": "B"}, "destination": {"type": "CC", "number": 7}}},
+    "used": false
+  },
+  {
+    "id": "used matrix_row.consume {\"holder\": {\"destination\": null, \"source\": null}}",
+    "owner": "matrix_row",
+    "path": ["consume"],
+    "context": {"holder": {"source": null, "destination": null}},
+    "used": false
+  }
+]

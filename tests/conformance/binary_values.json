@@ -1,0 +1,25 @@
+[
+  {
+    "id": "MATH 23 is OFF",
+    "file": "notes.dat",
+    "entry": {
+      "versions": {"notes_file": "2", "note_list": "1"},
+      "content": {
+        "tracks": [
+          {
+            "track": 0,
+            "patterns": [
+              {
+                "pattern": 0,
+                "notes": [
+                  {"position_in_ticks": 96, "muted": 0, "infinite": 0, "pitch": "C 5", "velocity": 80, "note_off_velocity": 0, "chance": 100, "math": 23, "roll": "OFF", "length_in_ticks": 96}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bytes": "053201000100003101000000086000003c5000006417006000"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "release-3.10 update",
+    "project": "release-3.10",
+    "expected": "release-3.10-in-3.22",
+    "settings": {"PATTERN TRIG": "RESTART"}
+  },
+  {"id": "notes-1.10 update", "project": "notes-1.10", "expected": "one-note"},
+  {"id": "drums-1.10 update", "project": "drums-1.10", "expected": "drums-1.10-in-3.22"}
+]

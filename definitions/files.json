@@ -1,0 +1,26 @@
+{
+  "format": "hapaxOS project",
+  "format_version": 1,
+  "boolean_fields": ["muted", "infinite", "pattern_muted", "follow_project_scale", "mono_edit", "program_change_pre_send", "length_set_by_hand", "follow_tr16_transpose", "consume", "sync", "interpolate", "locked"],
+  "pitch_fields": ["live_key", "root_note", "pitch", "key"],
+  "project_files": {
+    "project.dat": {
+      "root_object_type": "project_file",
+      "object_migration_order": ["parameter", "matrix_row", "effect_slot", "every_effect", "pattern", "track", "drum_lanes", "transposer", "held_note", "section", "lfo", "project"]
+    },
+    "notes.dat": {"root_object_type": "notes_file", "object_migration_order": ["notes_file"]},
+    "drums.dat": {"root_object_type": "drums_file", "object_migration_order": ["lane_hits", "hit_list", "drums_file"]},
+    "autom.dat": {"root_object_type": "automation_file", "object_migration_order": ["track_automation", "lane"]},
+    "mpe.dat": {"root_object_type": "mpe_file", "object_migration_order": ["curve", "mpe_file"]}
+  },
+  "schema_migrations": [],
+  "name_requirements": {"allowed_characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-+ ", "min_length": 1, "max_length": 16},
+  "units": {"ticks_per_sixteenth_note": 48, "ticks_per_whole_note": 768, "max_led_level": 63},
+  "memory_pools": {
+    "notes_and_hits": {"max_elements": 187245, "element_size_in_bytes": 28},
+    "mpe_notes": {"max_elements": 5041, "element_size_in_bytes": 104},
+    "automation_points": {"max_elements": 419430, "element_size_in_bytes": 20},
+    "curve_points": {"max_elements": 367001, "element_size_in_bytes": 20}
+  },
+  "max_fraction_of_free_elements_per_edit": 0.95
+}

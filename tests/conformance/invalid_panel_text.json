@@ -1,0 +1,95 @@
+[
+  {
+    "id": "typed source \"PC\"",
+    "owner": "source",
+    "path": [],
+    "text": "PC",
+    "refusal": "text_out_of_range",
+    "values": {
+      "field": "source",
+      "value": {"type": "PC"},
+      "range": {
+        "type": {"values": ["CC", "CV IN", "LFO", "AFTERTOUCH", "PITCHBEND", "KEYTRACKING", "VELOCITY", "FILL"]},
+        "by_type": {
+          "CC": {"number": {"from": 0, "to": 127, "step": 1}},
+          "CV IN": {"number": {"values": [1, 2]}},
+          "LFO": {"lfo": {"values": ["A", "B"]}}
+        }
+      }
+    }
+  },
+  {
+    "id": "typed project.bpm \"280.1 BPM\"",
+    "owner": "project",
+    "path": ["bpm"],
+    "text": "280.1 BPM",
+    "refusal": "text_out_of_range",
+    "values": {"field": "project.bpm", "value": 280.1, "range": {"from": 0.1, "to": 280.0, "step": 0.1}}
+  },
+  {
+    "id": "typed track.new_note_chance \"101%\"",
+    "owner": "track",
+    "path": ["new_note_chance"],
+    "text": "101%",
+    "refusal": "text_out_of_range",
+    "values": {"field": "track.new_note_chance", "value": 101, "range": {"from": 0, "to": 100, "step": 1}}
+  },
+  {
+    "id": "typed note.length_in_ticks \"513\"",
+    "owner": "note",
+    "path": ["length_in_ticks"],
+    "text": "513",
+    "refusal": "text_out_of_range",
+    "values": {"field": "note.length_in_ticks", "value": 24624, "range": {"from": 1, "to": 24576, "step": 1}}
+  },
+  {
+    "id": "typed hit.length_in_ticks \"513\"",
+    "owner": "hit",
+    "path": ["length_in_ticks"],
+    "text": "513",
+    "refusal": "text_out_of_range",
+    "values": {"field": "hit.length_in_ticks", "value": 24624, "range": {"from": 1, "to": 24576, "step": 1}}
+  },
+  {
+    "id": "typed output.channel \"17\"",
+    "owner": "output",
+    "path": ["channel"],
+    "text": "17",
+    "refusal": "text_out_of_range",
+    "values": {"field": "output.channel", "value": 17, "range": {"from": 1, "to": 16, "step": 1}}
+  },
+  {
+    "id": "typed track.live_key \"H 5\"",
+    "owner": "track",
+    "path": ["live_key"],
+    "text": "H 5",
+    "refusal": "text_not_shown",
+    "values": {"field": "track.live_key", "text": "H 5"}
+  },
+  {
+    "id": "typed output.port \"USB DEV 1\"",
+    "owner": "output",
+    "path": ["port"],
+    "text": "USB DEV 1",
+    "refusal": "text_not_shown",
+    "values": {"field": "output.port", "text": "USB DEV 1"}
+  },
+  {
+    "id": "typed parameter.value \"+6\"",
+    "owner": "parameter",
+    "path": ["value"],
+    "text": "+6",
+    "refusal": "text_out_of_range",
+    "values": {"field": "parameter.value", "value": 11, "range": {"from": 0, "to": 10, "step": 1}},
+    "context": {"effect": "ARP", "parameter": 2}
+  },
+  {
+    "id": "typed parameter.value \"SIDEWAYS\"",
+    "owner": "parameter",
+    "path": ["value"],
+    "text": "SIDEWAYS",
+    "refusal": "text_not_shown",
+    "values": {"field": "parameter.value", "text": "SIDEWAYS"},
+    "context": {"effect": "ARP", "parameter": 0}
+  }
+]

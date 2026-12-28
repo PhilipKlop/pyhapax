@@ -1,0 +1,23 @@
+[
+  {
+    "device_setting": "PATTERN TRIG",
+    "name_table": "PATTERN_TRIGGER_MODES",
+    "default_value": "RESTART",
+    "target_file": "project.dat",
+    "tracks_field": "tracks",
+    "patterns_field": "patterns",
+    "pattern_field": "trigger_mode",
+    "skip_if_any": [
+      {
+        "pattern_differs_from": {"length_set_by_hand": 0, "program_change": null, "bank_lsb": null, "bank_msb": null, "follow_action_1": "--", "follow_action_2": "--"}
+      },
+      {"has_events": {"file": "notes.dat", "events_field": "notes"}},
+      {"has_events": {"file": "drums.dat", "events_field": "hits"}},
+      {"has_events": {"file": "mpe.dat", "events_field": "notes"}},
+      {"has_automation_points": {"file": "autom.dat"}},
+      {
+        "has_active_effect": {"effect_path": "effects.slots[*]", "effect_type": "EUCLID", "nonzero_parameter_indices": [0, -1]}
+      }
+    ]
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "release": "1.10",
+  "written_object_versions": {"project_file": "1", "project": "7", "setting": "1", "track": "9", "pattern": "2", "effect_chain": "2", "transposer": "1", "transpose_follow": "1", "effect_slot": "1", "parameter": "2", "parameter_index": "1", "matrix_row": "2", "source": "1", "id": "1", "held_notes": "1", "held_note": "2", "sections": "1", "section": "1", "song": "1", "song_entry": "1", "lfo": "1", "track_list": "1", "notes_file": "1", "note_list": "1", "drums_file": "1", "hit_list": "1", "lane_hits": "1", "mpe_file": "1", "mpe_list": "1", "mpe_note": "1", "curve": "1", "automation_file": "1", "track_automation": "1", "pattern_automation": "4", "pattern_lanes": "1"},
+  "effect_parameter_defaults": {
+    "MATRIX": [["Mod Depth 1", 0, 0], ["Mod Depth 2", 1, 0], ["Mod Depth 3", 2, 0], ["Mod Depth 4", 3, 0], ["ON/OFF", 255, 1]],
+    "ARPEGGIATOR": [
+      ["STYLE", 0, 0],
+      ["RATE", 1, 7],
+      ["OCTAVE", 2, 5],
+      ["CHORD", 3, 2],
+      ["GATE", 4, 50],
+      ["HUMAN", 5, 0],
+      ["RE-TRIG", 6, 0],
+      ["REPEAT", 7, 0],
+      ["ON/OFF", 255, 1]
+    ],
+    "CHANCE": [["CHANCE", 0, 100], ["LOT", 1, 0], ["SYNC", 2, 0], ["SYNC-CH", 3, 100], ["ON/OFF", 255, 1]],
+    "EUCLID": [
+      ["NOTE", 0, 0],
+      ["RATE", 1, 7],
+      ["STEPS", 2, 16],
+      ["PULSES", 3, 6],
+      ["ROTATE", 4, 0],
+      ["GATE", 5, 50],
+      ["ON/OFF", 255, 1]
+    ],
+    "FILTER": [
+      ["NOTE LO", 0, 0],
+      ["NOTE HI", 1, 127],
+      ["CC LO", 2, 0],
+      ["CC HI", 3, 120],
+      ["PITCHB", 4, 0],
+      ["AFTERT", 5, 0],
+      ["ON/OFF", 255, 1]
+    ],
+    "HARMONIZER": [
+      ["ORIGIN", 0, 1],
+      ["NOTE 2", 1, 36],
+      ["NOTE 3", 2, 36],
+      ["NOTE 4", 3, 36],
+      ["NOTE 5", 4, 36],
+      ["NOTE 6", 5, 36],
+      ["NOTE 7", 6, 36],
+      ["NOTE 8", 7, 36],
+      ["ON/OFF", 255, 1]
+    ],
+    "LFO": [
+      ["WAVEFORM", 0, 0],
+      ["SYNC", 1, 0],
+      ["RATE", 2, 40],
+      ["S. RATE", 3, 10],
+      ["PHASE", 4, 180],
+      ["DEPTH", 5, 200],
+      ["OFFSET", 6, 100],
+      ["MODE", 7, 0],
+      ["ON/OFF", 255, 1]
+    ],
+    "RANDOMIZER": [
+      ["NOTE-", 0, 0],
+      ["NOTE+", 1, 0],
+      ["OCTAVE-", 2, 0],
+      ["OCTAVE+", 3, 0],
+      ["VELO-", 4, 0],
+      ["VELO+", 5, 0],
+      ["LENGTH", 6, 0],
+      ["CHANCE", 7, 100],
+      ["ON/OFF", 255, 1]
+    ],
+    "SCALER": [["SCALE", 0, 0], ["KEY", 1, 0], ["STICK", 2, 0], ["TRSP", 3, 36], ["ON/OFF", 255, 1]],
+    "SWING": [["GROOVE", 0, 50], ["SYNC", 1, 5], ["ACCENT", 2, 50], ["HUMAN", 3, 0], ["ON/OFF", 255, 1]],
+    "ENV": [
+      ["ATTACK", 0, 24],
+      ["DECAY", 1, 24],
+      ["SUSTAIN", 2, 66],
+      ["RELEASE", 3, 24],
+      ["DEPTH", 4, 200],
+      ["OFFSET", 5, 100],
+      ["HOLD", 6, 0],
+      ["CURVE A", 7, 10],
+      ["CURVE D", 8, 10],
+      ["CURVE R", 9, 10],
+      ["ON/OFF", 255, 1]
+    ]
+  },
+  "effect_parameter_counts": {"MATRIX": 4, "ARPEGGIATOR": 8, "CHANCE": 4, "EUCLID": 6, "FILTER": 6, "HARMONIZER": 8, "LFO": 8, "RANDOMIZER": 8, "SCALER": 4, "SWING": 4, "ENV": 10},
+  "effect_parameter_panel_ranges": {
+    "MATRIX": [
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 1}
+    ],
+    "ARPEGGIATOR": [
+      {"from": 0, "to": 29},
+      {"from": 0, "to": 10},
+      {"from": 0, "to": 10},
+      {"from": 0, "to": 4},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 13},
+      {"from": 0, "to": 16},
+      {"from": 0, "to": 1}
+    ],
+    "CHANCE": [{"from": 0, "to": 100}, {"from": 0, "to": 5}, {"from": 0, "to": 5}, {"from": 0, "to": 100}, {"from": 0, "to": 1}],
+    "EUCLID": [
+      {"from": 0, "to": 128},
+      {"from": 0, "to": 10},
+      {"from": 1, "to": 32},
+      {"from": 1, "to": 32},
+      {"from": 0, "to": 31},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 1}
+    ],
+    "FILTER": [
+      {"from": 0, "to": 127},
+      {"from": 0, "to": 127},
+      {"from": 0, "to": 120},
+      {"from": 0, "to": 120},
+      {"from": 0, "to": 1},
+      {"from": 0, "to": 1},
+      {"from": 0, "to": 1}
+    ],
+    "HARMONIZER": [
+      {"from": 0, "to": 1},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 72},
+      {"from": 0, "to": 1}
+    ],
+    "LFO": [
+      {"from": 0, "to": 4},
+      {"from": 0, "to": 1},
+      {"from": 1, "to": 100},
+      {"from": 0, "to": 18},
+      {"from": 0, "to": 360},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 17},
+      {"from": 0, "to": 1}
+    ],
+    "RANDOMIZER": [
+      {"from": 0, "to": 12},
+      {"from": 0, "to": 12},
+      {"from": 0, "to": 5},
+      {"from": 0, "to": 5},
+      {"from": 0, "to": 63},
+      {"from": 0, "to": 63},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 1}
+    ],
+    "SCALER": [{"from": 0, "to": 63}, {"from": 0, "to": 11}, {"from": 0, "to": 2}, {"from": 0, "to": 72}, {"from": 0, "to": 1}],
+    "SWING": [
+      {"from": 50, "to": 100},
+      {"from": 0, "to": 8},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 1}
+    ],
+    "ENV": [
+      {"from": 0, "to": 3072},
+      {"from": 0, "to": 3072},
+      {"from": 0, "to": 100},
+      {"from": 0, "to": 3072},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 200},
+      {"from": 0, "to": 3072},
+      {"from": 0, "to": 20},
+      {"from": 0, "to": 20},
+      {"from": 0, "to": 20},
+      {"from": 0, "to": 1}
+    ]
+  },
+  "saves_auto_load_file": false,
+  "table_overrides": {"QUANTIZE": ["--", "1/64", "1/32", "1/24", "1/16"]},
+  "tables": {
+    "scale_groups": [0, 1, 8, 24, 39, 43, 46, 51, 59],
+    "scales": ["CHROMATIC", "MAJ MAJOR", "MAJ HARMONIC", "MAJ AUGMENTED", "MAJ PENTATONIC", "MAJ PENTATONIC (V)", "MAJ PENTATONIC (ION)", "MAJ ARABIC", "MIN DORIAN", "MIN AEOLIAN", "MIN PHRYGIAN", "MIN JAPANESE", "MIN SPANISH", "MIN PENTATONIC", "MIN PENTA (DORIAN)", "MIN PENTA (PELOG)", "MIN BLUES", "MIN ROMAN", "MIN GYPSY b7", "MIN HAWAIIAN", "MIN MELODIC", "MIN HARMONIC", "MIN DIMINISHED", "MIN GYPSY", "DOMI MIXOLIDIAN", "DOMI ARABIC (7)", "DOMI BLUES", "DOMI PENTATONIC", "DOMI PENTA (IV)", "DOMI PENTA (D II)", "DOMI LYDIAN", "DOMI MELODIC", "DOMI PHRYGIAN", "DOMI DIMINISHED", "DOMI TRITONE", "DOMI ALTERED", "DOMI ROCK N ROLL", "DOMI WHOLE TONE", "DOMI INVERTED (AUG)", "SUS MIXOLIDIAN", "SUS PENTATONIC", "SUS RITUSEN", "SUS DORIAN (B2)", "HALF HALF DIMINISHED", "HALF LOCRIAN", "HALF PENTA MINOR B5", "DIMI DIMINISHED", "DIMI H TONE", "DIMI ROMANIAN", "DIMI ULTRALOC", "DIMI BLUES HEPTATONIC", "MESS 2ND MODE T", "MESS 3RD MODE", "MESS 4TH MODE", "MESS 4TH I MODE", "MESS 5TH MODE", "MESS 5TH I MODE", "MESS 6TH MODE", "MESS 6TH I MODE", "INT MIN THIRD", "INT MAJ THIRD", "INT 4TH", "INT 5TH OCTAVE", "INT OCTAVE"],
+    "effect_names": ["MATRIX", "ARPEGGIATOR", "CHANCE", "EUCLID", "FILTER", "HARMONIZER", "LFO", "RANDOMIZER", "SCALER", "SWING", "ENV"]
+  }
+}

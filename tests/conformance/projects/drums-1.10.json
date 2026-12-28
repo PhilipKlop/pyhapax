@@ -1,0 +1,29 @@
+{
+  "format": "hapaxOS project",
+  "format_version": 1,
+  "files": {
+    "drums.dat": {
+      "versions": {"drums_file": "1", "hit_list": "1", "lane_hits": "1"},
+      "content": {
+        "tracks": [
+          {
+            "track": 1,
+            "patterns": [
+              {
+                "pattern": 0,
+                "lanes": [
+                  {
+                    "lane": 7,
+                    "hits": [
+                      {"position_in_ticks": 48, "muted": false, "other_bits": 144, "velocity": 100, "original_velocity": 100, "lane": 224, "chance": 100, "math": "OFF", "roll": "OFF", "length_in_ticks": 48}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

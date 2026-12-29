@@ -2,9 +2,7 @@
 
 pyhapax is a Python library for reading, creating and editing Squarp Instruments Hapax projects. You can generate patterns, edit notes and automation across multiple tracks, and arrange sections into a song.
 
-The included `hapax2json` command-line tool converts projects between binary and JSON. The tool combines the binary files in a Hapax project folder into a single JSON document that you can inspect and edit.
-
-Neither tool requires a connected Hapax.
+The included `hapax2json` command-line tool converts projects between binary and JSON. The tool decodes the binary files from a Hapax project folder into a single JSON document that you can inspect and edit.
 
 ## Installation
 
@@ -60,13 +58,13 @@ project.save("BASS LINE")
 `hapax2json decode` reads a Hapax project folder and writes a single JSON document.
 
 ```sh
-hapax2json decode "BASS LINE" bass.json
+hapax2json decode "BASS LINE" bass-line.json
 ```
 
-For example, you can change the tempo in `bass.json` from `"bpm": 128.0` to `"bpm": 120.0`. Writing the edited project to a second folder lets you compare the two versions with `hapax2json diff`.
+For example, you can change the tempo in `bass-line.json` from `"bpm": 128.0` to `"bpm": 120.0`. Writing the edited project to a second folder lets you compare the two versions with `hapax2json diff`.
 
 ```sh
-hapax2json encode bass.json "SLOW BASS"
+hapax2json encode bass-line.json "SLOW BASS"
 hapax2json diff "BASS LINE" "SLOW BASS"
 ```
 
@@ -76,18 +74,14 @@ The tempo is the only difference.
 project.dat content.bpm: 128.0 -> 120.0
 ```
 
-Like `save()`, `hapax2json encode` creates the project folder if necessary and overwrites matching binary files. The `hapax2json decode` and `hapax2json upgrade` commands replace an existing JSON file at the output path.
-
 ## Documentation
 
-- Use the [API Reference](https://github.com/PhilipKlop/pyhapax/blob/main/API-REFERENCE.md) to find the method or property you need for an edit in Python and check how the edit affects the rest of the project.
-- Use the [JSON Reference](https://github.com/PhilipKlop/pyhapax/blob/main/PROJECT-JSON.md) to find a setting in a decoded project, understand the current value and check which values you can enter.
+- See the [API Reference](https://github.com/PhilipKlop/pyhapax/blob/main/API-REFERENCE.md) to explore the full possibilities and find the methods you need.
+- See the [JSON Reference](https://github.com/PhilipKlop/pyhapax/blob/main/PROJECT-JSON.md) to study the JSON representation of a decoded project, useful for developers of derivative tools.
 
 ## Compatibility
 
-pyhapax reads projects saved with hapaxOS 1.0 through 3.22. `hapax2json decode` and `hapax2json encode` preserve the original binary format. `hapax2json verify-roundtrip FOLDER` checks whether converting a project to JSON and back preserves every byte.
-
-`Project.open()` and `Project.from_dict()` upgrade older projects to the latest supported format. The command `hapax2json upgrade IN.json OUT.json` [upgrades a JSON document](https://github.com/PhilipKlop/pyhapax/blob/main/PROJECT-JSON.md#projects-from-older-releases).
+pyhapax reads projects saved with hapaxOS 1.0 through 3.22. `Project.open()` and `Project.save()` upgrade older projects to the latest version, whereas `hapax2json decode` and `encode` preserve the original binary format's version.
 
 You can inspect and correct invalid values after opening a project. Before writing, pyhapax [validates the project](https://github.com/PhilipKlop/pyhapax/blob/main/PROJECT-JSON.md#validation). For example, pyhapax refuses to save a project if an automation lane refers to a missing effect.
 

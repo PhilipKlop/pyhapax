@@ -31,7 +31,9 @@ class CvGateOutput:
             return validate_choice('CV/GATE output', value, CV_GATE_OUTPUTS.values())
         validate_integer('CV/GATE output', value, 0, 65535)
         if rejects_unnamed_code(CV_GATE_OUTPUT_FIELD, value, CV_GATE_OUTPUTS):
-            raise InvalidValueError(f'CV/GATE output code {value} can stop the Hapax')
+            raise InvalidValueError(
+                f'Unknown CV/GATE output code {value}. Choose from GATE 1 to GATE 4, CV 1 to CV 4 or CV/G 1 to CV/G 4'
+            )
         return value
 
     @classmethod
@@ -76,7 +78,7 @@ class DrumLane:
         if channel == TRACK_CHANNEL:
             return self.track.channel
         if channel not in get_table('LANE_OUTPUT_CHANNELS').values():
-            raise InvalidValueError(f'Unknown drum output channel {channel!r}')
+            raise InvalidValueError(f'Unknown drum output channel {channel!r}. Expected TRACK CH or CH01 to CH16')
         return int(channel[2:])
 
     @output_channel.setter
@@ -123,6 +125,8 @@ class HitLane(Reference):
 
 class Hit(PatternEvent):
     __slots__ = ()
+
+    _type_name = 'hit'
 
     _location = 'drums.dat tracks[].patterns[].hits[]'
     _collection = EventCollection.HITS

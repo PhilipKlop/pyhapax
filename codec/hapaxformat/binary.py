@@ -29,12 +29,13 @@ def decode_object(format_definition, object_type, data):
 
 
 def validate_file_entry(name, entry):
-    if (
-        not isinstance(entry, dict)
-        or set(entry) != {'versions', 'content'}
-        or not all(isinstance(entry[key], dict) for key in ('versions', 'content'))
-    ):
-        raise FormatError('file_entry_invalid').with_location(name, [])
+    if not isinstance(entry, dict):
+        raise FormatError('not_an_object', value=entry).with_location(name, [])
+    if set(entry) != {'versions', 'content'}:
+        raise FormatError('file_entry_invalid', keys=list(entry)).with_location(name, [])
+    for key in ('versions', 'content'):
+        if not isinstance(entry[key], dict):
+            raise FormatError('not_an_object', value=entry[key]).with_location(name, [key])
 
 
 def encode_project_file(format_definition, name, entry, warnings=None):
@@ -48,5 +49,5 @@ def encode_project_file(format_definition, name, entry, warnings=None):
     except FormatError as error:
         raise error.with_location(name, codec.path)
     except (TypeError, AttributeError, KeyError, ValueError, OverflowError) as error:
-        raise FormatError('wrong_value_type').with_location(name, codec.path) from error
+        raise codec.describe_wrong_type(entry['content']).with_location(name, codec.path) from error
     return bytes(writer.encoded_bytes)

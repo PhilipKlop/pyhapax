@@ -34,6 +34,11 @@ from .track_types import AFTR, DRUM, MPE, POLY
 from .values import validate_choice
 
 
+def describe_track_type(track):
+    article = 'an' if track.type in (MPE, AFTR) else 'a'
+    return f'Track {track.number} is {article} {track.type} track'
+
+
 class Pattern(PatternSettings, EventTransforms):
     __slots__ = ('_track', '_index')
 
@@ -182,7 +187,9 @@ class Pattern(PatternSettings, EventTransforms):
         note_off_velocity=0,
     ):
         if self.track.type not in (POLY, MPE, AFTR):
-            raise InvalidValueError('Use add_hit on a DRUM track')
+            raise InvalidValueError(
+                f'Track {self.track.number} is a {self.track.type} track. add_note requires a POLY, MPE or AFTR track'
+            )
         note = self._create_event(
             position_in_ticks,
             position_in_sixteenth_notes,
@@ -235,7 +242,7 @@ class Pattern(PatternSettings, EventTransforms):
         roll=None,
     ):
         if self.track.type != DRUM:
-            raise InvalidValueError('add_hit requires a DRUM track')
+            raise InvalidValueError(f'{describe_track_type(self.track)}. add_hit requires a DRUM track')
         lane = resolve_drum_lane(self.track, lane)
         raw = self._create_event(
             position_in_ticks,
@@ -262,7 +269,7 @@ class Pattern(PatternSettings, EventTransforms):
         if type(event) is not event_type or event.pattern is not self:
             raise InvalidValueError(f'Expected a {event_type.__name__} from this pattern')
         events = self._get_pattern_events(event_type._collection)
-        remove_event(events, event.raw)
+        remove_event(events, event.raw, event._type_name)
         self.project._revision += 1
         if not events:
             self._discard_events(event_type._collection)
@@ -313,7 +320,9 @@ class Pattern(PatternSettings, EventTransforms):
             return
         ticks = resolve_ticks(self.project, 'length', None, length_in_sixteenth_notes, length_in_beats)
         if ticks % TICKS_PER_SIXTEENTH_NOTE:
-            raise InvalidValueError('Pattern length must be a whole number of sixteenth notes')
+            raise InvalidValueError(
+                f'Pattern length {ticks} ticks is not a multiple of {TICKS_PER_SIXTEENTH_NOTE} ticks (a sixteenth note)'
+            )
         self.length_in_sixteenth_notes = ticks // TICKS_PER_SIXTEENTH_NOTE
 
     def copy_from(self, source):
@@ -377,7 +386,7 @@ class Pattern(PatternSettings, EventTransforms):
         validate_integer('Maximum velocity', max_velocity, min_velocity, MIDI_DATA_LIMITS[1])
         if lane is not None:
             if self.track.type != DRUM:
-                raise InvalidValueError('Lane selection requires a DRUM track')
+                raise InvalidValueError(f'{describe_track_type(self.track)}. Lane selection requires a DRUM track')
             lane = resolve_drum_lane(self.track, lane)
         if pitch is not None:
             pitch = parse_note_number(pitch)

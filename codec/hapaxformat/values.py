@@ -18,6 +18,7 @@ from ...definitions.catalog import (
 from .destinations import encode_destination_parts, decode_destination_parts
 from .fields import (
     RangeContext,
+    get_destination_track,
     resolve_destination_effect,
     find_effect_slot,
     resolve_effect_parameter,
@@ -25,6 +26,7 @@ from .fields import (
     is_in_range,
     get_panel_range,
     resolve_field_range,
+    resolve_shown_range,
     split_value_parts,
     get_storable_range,
 )
@@ -57,7 +59,7 @@ def select_display_format(format_definition, value_format, context):
             value_format = value_format['formats'].get(destination.get('type'))
             continue
         effect, parameter_offset = resolve_destination_effect(
-            (context or {}).get('track'), dict(destination, type='FX')
+            get_destination_track(context or {}, destination), dict(destination, type='FX')
         )
         formats = (
             format_definition['releases'][get_latest_firmware_release(format_definition)]
@@ -273,7 +275,7 @@ def format_destination(format_definition, value, context):
     if destination_type == 'CC PAIR':
         return 'CC%d + CC%d' % (first_byte, second_byte)
     if destination_type == 'FX':
-        slot, effect = find_effect_slot((context or {}).get('track'), first_byte >> 5)
+        slot, effect = find_effect_slot(get_destination_track(context or {}, value), first_byte >> 5)
         if effect is None or slot > 7:
             return 'ERROR_NULL_FX'
         name = next(
@@ -560,7 +562,9 @@ def parse_panel_value(format_definition, owner, path, text, context=None):
     if value is UNRECOGNIZED_VALUE:
         raise FormatError('text_not_shown', field=label, text=text)
     if not is_in_range(range_definition, value, range_context):
-        raise FormatError('text_out_of_range', field=label, value=value, range=range_definition)
+        raise FormatError(
+            'text_out_of_range', field=label, value=value, range=resolve_shown_range(range_definition, range_context)
+        )
     return value
 
 
@@ -584,6 +588,19 @@ def distribute_values(min_value, max_value, count):
     ]
 
 
+def find_missing_destination_part(panel_range, context):
+    destination = context.get('destination') or {}
+    if destination.get('type') not in panel_range['by_destination']:
+        return 'type'
+    if destination['type'] != 'FX':
+        return 'range'
+    track = get_destination_track(context, destination)
+    _, effect = find_effect_slot(track, destination.get('effect_id'))
+    if effect is None:
+        return 'effect'
+    return 'parameter' if resolve_destination_effect(track, destination)[1] is None else 'range'
+
+
 def get_absent_value(format_definition, owner, path, context=None):
     path = tuple(path)
     label = format_field_label(owner, path)
@@ -591,16 +608,25 @@ def get_absent_value(format_definition, owner, path, context=None):
     rule = (field_definition or {}).get('absent_value')
     if rule is None:
         raise FormatError('no_absent_value', field=label)
+    context = context or {}
+    panel_range = get_panel_range(field_definition, get_latest_firmware_release(format_definition))
     range_definition = resolve_nested_range(
-        get_panel_range(field_definition, get_latest_firmware_release(format_definition)),
-        build_range_context(format_definition, owner, path, None, context),
+        panel_range, build_range_context(format_definition, owner, path, None, context)
     )
     if (
         not isinstance(range_definition, dict)
         or not is_number(range_definition.get('from'))
         or not is_number(range_definition.get('to'))
     ):
-        raise FormatError('absent_value_unresolved', field=label)
+        error = FormatError(
+            'absent_value_unresolved',
+            field=label,
+            destination=context.get('destination'),
+            missing=find_missing_destination_part(panel_range, context),
+        )
+        if 'location' in context:
+            error.location = dict(context['location'], path=[*context['location']['path'], *path])
+        raise error
     return distribute_values(range_definition['from'], range_definition['to'], rule['spread'])
 
 

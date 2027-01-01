@@ -1,6 +1,12 @@
 from copy import deepcopy
 
-from .destinations import Destination, EffectTrack, create_destination
+from .destinations import (
+    DESTINATION_PARTS,
+    Destination,
+    EffectTrack,
+    create_destination,
+    describe_field_problems,
+)
 from .errors import InvalidValueError
 from .references import INVALID_MATRIX_DESTINATIONS
 from .settings import Setting, WritePolicy
@@ -12,6 +18,9 @@ from .values import (
     Switch,
     validate_choice,
 )
+
+SOURCES_WITHOUT_FIELDS = ('AFTERTOUCH', 'PITCHBEND', 'KEYTRACKING', 'VELOCITY', 'FILL')
+MATRIX_SOURCES = ('CC', 'CV IN', 'LFO', *SOURCES_WITHOUT_FIELDS)
 
 
 class ProjectLfo:
@@ -78,37 +87,55 @@ class MatrixRow:
         if source_type == 'LFO' and fields.keys() == {'lfo'}:
             source = dict(type='LFO', lfo=validate_choice('LFO', fields['lfo'], ('A', 'B')))
         elif source_type in ('CC', 'CV IN'):
-            source = create_destination(source_type, fields)
-        elif not fields and source_type in (
-            None,
-            'AFTERTOUCH',
-            'PITCHBEND',
-            'KEYTRACKING',
-            'VELOCITY',
-            'FILL',
-        ):
+            source = create_destination(source_type, fields, role='source')
+        elif not fields and source_type in (None, *SOURCES_WITHOUT_FIELDS):
             source = None if source_type is None else dict(type=source_type)
         else:
-            raise InvalidValueError(f'Unsupported MATRIX source or fields for {source_type!r}')
+            raise InvalidValueError(describe_source_fault(source_type, fields))
         self.raw['source'] = source
 
     def set_destination(self, destination_type: str | None, **fields) -> None:
         MatrixRow._destination.accept_type(destination_type)
-        self.raw['destination'] = resolve_destination(self.track, destination_type, fields)
+        self.raw['destination'] = resolve_destination(
+            self.track, destination_type, fields, refused_types=INVALID_MATRIX_DESTINATIONS
+        )
 
 
-def resolve_destination(track, destination_type, fields, *, automation=False):
+def describe_source_fault(source_type, fields):
+    if source_type is not None and source_type not in MATRIX_SOURCES:
+        *others, last = MATRIX_SOURCES
+        return f'Unknown MATRIX source {source_type!r}. Choose from {", ".join(others)} or {last}'
+    expected = ('lfo',) if source_type == 'LFO' else ()
+    return f'Invalid {source_type} source fields ({describe_field_problems(expected, fields)})'
+
+
+def describe_effect_fault(track, effect, any_track):
+    expected = 'this project' if any_track else f'track {track.number}'
+    target = getattr(effect, 'track', None)
+    if target is None or not hasattr(effect, 'type'):
+        found = repr(effect)
+    else:
+        found = f'{effect.type} of track {target.number}'
+        if target.project is not track.project:
+            found += ' of another project'
+    return f'Expected an effect of {expected}. Got {found}'
+
+
+def resolve_destination(track, destination_type, fields, *, any_track=False, refused_types=()):
     if destination_type is None and not fields:
         return None
     if destination_type == 'FX':
-        if fields.keys() != {'effect', 'parameter'}:
-            raise InvalidValueError('An FX destination needs an effect and a parameter')
+        expected = ('effect', 'parameter')
+        if fields.keys() != set(expected):
+            raise InvalidValueError(f'Invalid FX destination fields ({describe_field_problems(expected, fields)})')
         effect = fields['effect']
         target = getattr(effect, 'track', None)
-        if target is not track and (not automation or getattr(target, 'project', None) is not track.project):
-            scope = 'project' if automation else 'track'
-            raise InvalidValueError(f'Choose an effect from this {scope} as the FX destination')
+        if target is not track and (not any_track or getattr(target, 'project', None) is not track.project):
+            raise InvalidValueError(describe_effect_fault(track, effect, any_track))
         if not any(item.raw is effect.raw for item in target.effects):
-            raise InvalidValueError('The selected effect is missing. Choose an effect on the track')
+            raise InvalidValueError(f'The effect is no longer on track {target.number}')
         return effect._create_destination(fields['parameter'])
+    accepted_types = [name for name in ('FX', *DESTINATION_PARTS) if name not in refused_types]
+    if destination_type not in accepted_types:
+        raise InvalidValueError(f'Unknown destination {destination_type!r}. Choose from {", ".join(accepted_types)}')
     return create_destination(destination_type, fields)

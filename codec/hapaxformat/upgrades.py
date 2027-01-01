@@ -127,7 +127,7 @@ def apply_value_operations(format_definition, operations, value, project_object,
         elif 'lookup' in operation:
             entries = get_migration_table(format_definition, operation['lookup'], migration)
             if str(value) not in entries:
-                raise FormatError(operation['refusal'], code=value)
+                raise FormatError(operation['refusal'], code=value, track=project_object['number'])
             value = copy.deepcopy(entries[str(value)])
         elif 'null_if_equal_to_entry' in operation:
             entries = get_migration_table(format_definition, operation['null_if_equal_to_entry'], migration)

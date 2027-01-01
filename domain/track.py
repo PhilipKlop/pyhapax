@@ -6,12 +6,13 @@ from .automation import (
     MAX_LANES_PER_TRACK,
     AutomationLane,
     create_lane,
+    get_destination_name,
     get_lane_list,
     resolve_effect_destination,
 )
 from .destinations import get_effect_track
 from .drums import DrumLane, Hit
-from .effects import Effect, create_effect, iter_destinations, remove_effect
+from .effects import Effect, create_effect, iter_destinations, iter_destinations_on_any_track, remove_effect
 from .errors import (
     CapacityError,
     CopyError,
@@ -101,8 +102,7 @@ class Track(TrackSettings):
         index = self.raw['current_pattern']
         if index == PATTERNS_PER_TRACK:
             raise InvalidValueError(
-                f'Track {self.number} uses the SNAPSHOT pattern (index {index}). '
-                'Call track.select_pattern() with an index from 0 to 15 to select a numbered pattern.'
+                f'The current pattern of track {self.number} is SNAPSHOT. current_pattern returns patterns 1 to 16 only'
             )
         return self.patterns[validate_integer('Current pattern', index, 0, len(self.patterns) - 1)]
 
@@ -155,19 +155,21 @@ class Track(TrackSettings):
         routing.update_mpe_zones(self.project)
 
     def _check_effect_references_before_copy(self, source):
-        for lane in source.automation_lanes:
-            destination = lane.raw['destination']
+        for destination in iter_destinations_on_any_track(source):
             if destination['type'] == 'FX':
                 effect_track = get_effect_track(source, destination)
                 resolve_effect_destination(destination, effect_track, source)
         for owner in self.project.tracks:
             if owner is self:
                 continue
-            destinations = [lane.raw['destination'] for lane in owner.automation_lanes]
+            destinations = list(iter_destinations_on_any_track(owner))
             destinations.extend(owner.raw['effects']['assign'].values())
             for destination in destinations:
                 if destination and destination['type'] == 'FX' and destination['track'] == self.index:
-                    raise CopyError('Disconnect automation and assignments on other tracks before replacing this track')
+                    raise CopyError(
+                        f'Track {owner.number} has an automation lane, assignment or instrument default with an effect of '
+                        f'track {self.number} as the destination'
+                    )
 
     def _check_drum_pitches(self, lanes):
         for pattern in self.patterns:
@@ -177,7 +179,7 @@ class Track(TrackSettings):
                     Hit.pitch.check(lanes[index].note, hit.transpose)
                 except InvalidValueError as error:
                     raise InvalidValueError(
-                        f'Invalid pitch in pattern {pattern.number}, lane {index}. {error}'
+                        f'Invalid pitch in pattern {pattern.number}, lane {index + 1}. {error}'
                     ) from error
 
     def set_type(self, track_type):
@@ -263,7 +265,7 @@ class Track(TrackSettings):
         return deepcopy(self.project.raw['track_lists'][self.index])
 
     def set_instrument_default(self, destination_type: str, value: int | str | None, **fields) -> None:
-        destination = resolve_destination(self, destination_type, fields)
+        destination = resolve_destination(self, destination_type, fields, any_track=True)
         if destination is None:
             raise InvalidValueError('Specify an instrument destination')
         identify_destination = self.project._panel.identify_destination
@@ -279,9 +281,14 @@ class Track(TrackSettings):
                     entry['value'] = value
                 return
         if value is None:
-            raise DomainError('The destination has no default')
+            raise DomainError(
+                f'Track {self.number} has no instrument default for {get_destination_name(self, destination)}'
+            )
         if len(entries) >= MAX_INSTRUMENT_DEFAULTS:
-            raise CapacityError('A track can have at most eight instrument defaults')
+            raise CapacityError(
+                f'Track {self.number} exceeds the maximum of {MAX_INSTRUMENT_DEFAULTS} instrument defaults '
+                f'({len(entries) + 1} requested)'
+            )
         entries.append(dict(destination=destination, value=value))
 
     def get_lane_by_name(self, name):
@@ -294,7 +301,7 @@ class Track(TrackSettings):
         return self._add_automation_lane(self._resolve_lane_destination(destination_type, fields))
 
     def _resolve_lane_destination(self, destination_type, fields):
-        destination = resolve_destination(self, destination_type, fields, automation=True)
+        destination = resolve_destination(self, destination_type, fields, any_track=True)
         if destination is None:
             raise InvalidValueError('Specify a lane destination')
         return destination
@@ -308,14 +315,19 @@ class Track(TrackSettings):
     def _check_lane_destination(self, destination, excluding=None):
         lanes = self.automation_lanes
         if excluding is None and len(lanes) >= MAX_LANES_PER_TRACK:
-            raise CapacityError('A track can contain at most 64 automation lanes')
+            raise CapacityError(
+                f'Track {self.number} exceeds the maximum of {MAX_LANES_PER_TRACK} automation lanes '
+                f'({len(lanes) + 1} requested)'
+            )
         identify_destination = self.project._panel.identify_destination
         key = identify_destination(destination)
         if any(
             lane.raw is not excluding and identify_destination(lane.raw['destination']) == key
             for lane in lanes
         ):
-            raise DomainError('The destination already has an automation lane')
+            raise DomainError(
+                f'Track {self.number} already has an automation lane for {get_destination_name(self, destination)}'
+            )
 
     def _add_automation_lane(self, destination):
         self._check_lane_destination(destination)
@@ -327,7 +339,7 @@ class Track(TrackSettings):
         if not isinstance(lane, AutomationLane) or lane.track is not self:
             raise InvalidValueError('Expected an automation lane from this track')
         lanes = self.project._data.get_lanes(self.index)
-        remove_event(lanes, lane.raw)
+        remove_event(lanes, lane.raw, 'automation lane')
         self.project._revision += 1
         self.project._data.discard_empty_lane_group(self.index)
 

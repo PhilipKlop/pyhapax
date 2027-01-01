@@ -1,9 +1,9 @@
 import json
 
 from ...definitions.catalog import (
-    find_code_for_name,
     get_default_format_definition,
     get_table,
+    is_number,
     read_stored_number,
 )
 from ...domain.errors import InvalidValueError
@@ -12,15 +12,7 @@ from ...domain.pitch import format_note_name, parse_note_number
 from ..errors import FormatError
 
 FORMAT_DEFINITION = get_default_format_definition()
-LOCATION_FIELDS = ('track', 'pattern', 'position_in_ticks')
-ENCODING_DESCRIPTIONS = {
-    'u8': 'one byte, 0 to 255',
-    'i8': 'one signed byte, -128 to 127',
-    'u16': 'two bytes, 0 to 65535',
-    'i16': 'two signed bytes, -32768 to 32767',
-    'u32': 'four bytes, 0 to 4294967295',
-    'f32': 'a 32-bit float',
-}
+LOCATION_FIELDS = (('track', 'track', 1), ('pattern', 'pattern', 1), ('position_in_ticks', 'tick', 0))
 
 
 def collect_field_names(description):
@@ -47,7 +39,7 @@ def format_unknown_field(field, known):
         return f'Unknown field {format_value(field)}. Did you mean {format_value(closest)}?'
     if not known:
         return f'Unknown field {format_value(field)}'
-    return f'Unknown field {format_value(field)}. {describe_choices(field, known, format_value)}'
+    return f'Unknown field {format_value(field)}. Known fields are {format_value_list(known)}'
 
 
 def normalize_pitch_name(text):
@@ -77,6 +69,19 @@ def format_destination_limit(limit, destination):
     return 'a destination of type ' + format_limit(type_limit)
 
 
+def format_number(value):
+    return str(int(value)) if value == int(value) else f'{value:g}'
+
+
+def format_alternatives(values):
+    *others, last = map(format_value, values)
+    return f'{", ".join(others)} or {last}' if others else last
+
+
+def format_part_limit(part):
+    return format_alternatives(part['values']) if 'values' in part else f'{part["from"]} to {part["to"]}'
+
+
 def format_limit(limit, value=None):
     if not isinstance(limit, dict):
         return format_value(limit)
@@ -85,68 +90,135 @@ def format_limit(limit, value=None):
         minimum = limit.get('min_length', requirements['min_length'])
         maximum = limit.get('max_length', requirements['max_length'])
         return f"{minimum} to {maximum} characters from {format_value(requirements['allowed_characters'])}"
-    if limit.get('requires_named_code'):
-        return 'one of the named choices'
     if limit.get('each_once'):
         return f"each number from {limit['from']} to {limit['to']} exactly once"
-    if 'by_type' in limit and isinstance(value, dict):
-        return format_destination_limit(limit, value)
+    if 'by_type' in limit:
+        return format_destination_limit(limit, value if isinstance(value, dict) else {})
     texts = []
     if 'from' in limit and 'to' in limit:
-        texts.append('%s to %s' % (limit['from'], limit['to']))
-    elif 'from' in limit and 'below' in limit:
-        texts.append('from %s to less than %s' % (limit['from'], limit['below']))
+        texts.append(f'{format_number(limit["from"])} to {format_number(limit["to"])}')
+    if 'max_length' in limit:
+        texts.append(f'at most {limit["max_length"]} characters')
+    if 'max_elements' in limit:
+        texts.append(f'at most {limit["max_elements"]} items')
+    if 'parts' in limit:
+        texts.append(' over '.join(map(format_part_limit, limit['parts'])))
+    if 'port' in limit:
+        cable = f' with cable {format_part_limit(limit["cable"])}' if 'cable' in limit else ''
+        texts.append(f'port {format_alternatives(limit["port"]["values"])}{cable}')
+    elif 'cable' in limit:
+        texts.append(f'cable {format_part_limit(limit["cable"])}')
     if limit.get('values'):
         texts.append(format_value_list(limit['values']))
     if limit.get('allows_null'):
         texts.append('null')
-    if 'codes' in limit:
-        texts.append(
-            'the names of the stored numbers %d to %d' % (limit['codes']['from'], limit['codes']['to'])
-        )
     return ' or '.join(texts) or format_value(limit)
 
 
+def find_range_fault(field, value, limit):
+    value = read_stored_number(value)
+    if not isinstance(limit, dict):
+        return field, value, limit
+    if isinstance(value, list) and 'each_once' not in limit and 'from' in limit:
+        for item in value:
+            if not is_number(item) or not limit['from'] <= item <= limit['to']:
+                return field, item, limit
+    if isinstance(value, str) and 'parts' in limit:
+        pieces = value.split(limit['joined_by'])
+        if len(pieces) == len(limit['parts']) and all(piece.isdigit() for piece in pieces):
+            for part, piece in zip(limit['parts'], map(int, pieces)):
+                if piece not in part.get('values', [piece]) or not part.get('from', piece) <= piece <= part.get('to', piece):
+                    return part['name'], piece, part
+    return field, value, limit
+
+
+def format_range_fault(field, value, limit):
+    field, value, limit = find_range_fault(field, value, limit)
+    subject = f'{field} ' if field else ''
+    if isinstance(limit, dict):
+        if isinstance(value, list) and len(value) > limit.get('max_elements', len(value)):
+            return f'{len(value)} {field or "items"} exceed the maximum of {limit["max_elements"]}'
+        if isinstance(value, str) and len(value) > limit.get('max_length', len(value)):
+            return f'{subject}{format_value(value)} exceeds the maximum of {limit["max_length"]} characters'
+        if is_number(value) and is_number(limit.get('to')) and value > limit['to']:
+            return f'{subject}{format_number(value)} exceeds the maximum of {format_number(limit["to"])}'
+        if is_number(value) and is_number(limit.get('from')) and value < limit['from']:
+            return f'{subject}{format_number(value)} is below the minimum of {format_number(limit["from"])}'
+        if limit.get('values') and field:
+            return f'Unknown {field} {format_value(value)}. Choose from {format_limit(limit, value)}'
+        if limit.get('values'):
+            return f'{format_value(value)} is not a valid choice. Choose from {format_limit(limit, value)}'
+    return f'{subject}{format_unsupported_value(value, limit)}'
+
+
+def format_value_outside_range(value, limit):
+    choices = {key: limit[key] for key in ('from', 'to', 'values') if key in limit}
+    if 'from' in choices:
+        return f'{format_value(value)} is outside {format_limit(choices)}'
+    return f'{format_value(value)} is not a valid choice. Choose from {format_limit(choices)}'
+
+
+def format_refused_value(value, limit):
+    if is_number(value) and isinstance(limit, dict) and 'from' in limit:
+        return format_value_outside_range(value, limit)
+    return format_unsupported_value(value, limit)
+
+
+def format_unresolved_destination(field, destination, missing):
+    destination = destination or {}
+    track = f'track {destination["track"] + 1}' if 'track' in destination else ''
+    reason = {
+        'effect': f'{track} has no effect {destination.get("effect_id")}',
+        'parameter': f'effect {destination.get("effect_id")} on {track} has no parameter {destination.get("parameter_index")}',
+        'type': f'destination type {destination.get("type")} is unknown',
+        'range': f'the range of destination {destination.get("type")} is unknown',
+    }[missing]
+    return f'{reason}. Choose a different destination'
+
+
+def format_unsupported_value(value, limit):
+    if isinstance(value, list) and isinstance(limit, dict) and len(value) > limit.get('max_elements', len(value)):
+        return f'{len(value)} items exceed the maximum of {limit["max_elements"]}'
+    return f'{format_value(value)} is not supported. Supported values are {format_limit(limit, value)}'
+
+
+VALUE_TYPE_NAMES = {
+    'name_or_number': 'a name or a number',
+    'number': 'a number',
+    'text': 'text',
+    'list': 'a JSON array',
+    'object': 'a JSON object',
+}
 ERROR_FORMATTERS = {
-    'file_ends': lambda error_details: (
-        'The file ends after %d bytes, before a read of %d bytes could finish'
-        % (error_details['file_size_in_bytes'], error_details['requested_bytes'])
-    ),
+    'file_ends': lambda error_details: 'The file ended unexpectedly after %d bytes' % error_details['file_size_in_bytes'],
     'text_unended': lambda error_details: 'The text starting at byte %d has no terminating zero byte' % error_details['offset'],
     'const_differs': lambda error_details: (
-        '%s: 0x%02x at %d, 0x%02x expected'
+        'Byte %d is 0x%02x. Expected 0x%02x (%s)'
         % (
-            error_details['const'].replace('_', ' '),
-            error_details['found'],
             error_details['offset'],
+            error_details['found'],
             error_details['expected'],
+            error_details['const'].replace('_', ' '),
         )
     ),
     'wrong_tag': lambda error_details: (
-        '%s: tag 0x%02x at %d, 0x%02x expected'
-        % (
-            error_details['object'],
-            error_details['found'],
-            error_details['offset'],
-            error_details['expected'],
-        )
+        'Byte %d is 0x%02x. Expected 0x%02x (tag of %s)'
+        % (error_details['offset'], error_details['found'], error_details['expected'], error_details['object'])
     ),
     'bytes_left': lambda error_details: (
         'Found %d unexpected bytes starting at byte %d' % (error_details['count'], error_details['offset'])
     ),
     'two_versions': lambda error_details: (
-        '%s at byte %d has version %r. Another %s has version %r. hapaxOS writes one version of '
-        'each object in a file'
+        '%s at byte %d has version %s. Expected version %s'
         % (
             error_details['object'],
             error_details['offset'],
-            error_details['version'],
-            error_details['object'],
-            error_details['other_version'],
+            format_value(error_details['version']),
+            format_value(error_details['other_version']),
         )
     ),
     'unknown_version': lambda error_details: (
-        '%s (tag 0x%02x) at byte %d has version %s. Supported versions include %s'
+        '%s (tag 0x%02x) at byte %d has version %s. Supported versions are %s'
         % (
             error_details['object'],
             error_details['tag'],
@@ -156,7 +228,7 @@ ERROR_FORMATTERS = {
         )
     ),
     'unknown_effect_version': lambda error_details: (
-        'effect %s at byte %d has version %s. Supported versions include %s'
+        'effect %s at byte %d has version %s. Supported versions are %s'
         % (
             error_details['effect'],
             error_details['offset'],
@@ -169,7 +241,7 @@ ERROR_FORMATTERS = {
         % (error_details['object'], error_details['release'], format_value(error_details['latest']))
     ),
     'version_not_read': lambda error_details: (
-        '%s has version %s. Supported versions include %s'
+        '%s has version %s. Supported versions are %s'
         % (
             error_details['object'],
             format_value(error_details['version']),
@@ -181,7 +253,7 @@ ERROR_FORMATTERS = {
         % (error_details['effect'], error_details['release'], format_value(error_details['latest']))
     ),
     'effect_version_not_read': lambda error_details: (
-        'Effect %s has version %s. Supported versions include %s'
+        'Effect %s has version %s. Supported versions are %s'
         % (
             error_details['effect'],
             format_value(error_details['version']),
@@ -189,16 +261,27 @@ ERROR_FORMATTERS = {
         )
     ),
     'effect_version_unwritten': lambda error_details: (
-        'No supported hapaxOS release writes effect %s version %r' % (error_details['effect'], error_details['version'])
-    ),
-    'value_does_not_fit': lambda error_details: (
-        '%s does not fit in %s'
+        'Effect %s has version %s. Supported versions are %s'
         % (
-            format_value(error_details['value']),
-            ENCODING_DESCRIPTIONS.get(error_details['encoding'], error_details['encoding']),
+            error_details['effect'],
+            format_value(error_details['version']),
+            format_value_list(error_details['known']),
         )
     ),
-    'invalid_value': lambda error_details: error_details['reason'],
+    'value_does_not_fit': lambda error_details: format_value_outside_range(
+        error_details['value'], error_details['range']
+    ),
+    'too_large': lambda error_details: (
+        f'{format_value(error_details["value"])} is slightly too {"small" if error_details["value"] < 0 else "large"}'
+    ),
+    'not_whole_code': lambda error_details: (
+        f'Expected a whole number. Got {format_value(error_details["value"])}'
+    ),
+    'wrong_bits': lambda error_details: (
+        f'{format_value(error_details["value"])} is not supported. '
+        f'Only bits {format_value_list(error_details["bits"])} can be set'
+    ),
+    'text_has_zero_byte': lambda error_details: f'Text contains a zero byte at index {error_details["index"]}',
     'text_not_latin1': lambda error_details: (
         '%s has characters outside Latin-1' % format_value(error_details['value'])
     ),
@@ -214,7 +297,7 @@ ERROR_FORMATTERS = {
         'Received %d items. Expected exactly %d' % (error_details['count'], error_details['expected'])
     ),
     'not_keyed': lambda error_details: (
-        'Use a JSON object with position numbers from 0 to %d as keys' % (error_details['last'],)
+        f'Expected a JSON object with keys from 0 to {error_details["last"]}. Got {format_value(error_details["value"])}'
     ),
     'keys_not_positions': lambda error_details: (
         'keys %s are not positions 0 to %d'
@@ -242,15 +325,12 @@ ERROR_FORMATTERS = {
         '%s is not a time signature such as "4/4"' % format_value(error_details['value'])
     ),
     'denominator_not_power_of_two': lambda error_details: (
-        'the denominator of %s is not a power of two from 1 to 2^255' % format_value(error_details['value'])
+        'The denominator of %s must be a power of two from 1 to 256' % format_value(error_details['value'])
     ),
     'id_without_type': lambda error_details: (
         'Expected a destination object with a "type" field. Got %s' % format_value(error_details['value'])
     ),
-    'out_of_range': lambda error_details: (
-        '%s is outside the supported range of %s'
-        % (format_value(error_details['value']), format_limit(error_details['range'], error_details['value']))
-    ),
+    'out_of_range': lambda error_details: format_refused_value(error_details['value'], error_details['range']),
     'not_a_port': lambda error_details: (
         '%s is not one of %s'
         % (format_value(error_details['value']), format_value_list(error_details['ports']))
@@ -263,28 +343,22 @@ ERROR_FORMATTERS = {
         % format_value(error_details['value'])
     ),
     'not_lane_input': lambda error_details: (
-        'a drum lane\'s input is "LINKED", a note number 0 to 127 or {"stored": n}, not %s'
-        % format_value(error_details['value'])
+        'Input must be LINKED or a note number from 0 to 127. Got %s' % format_value(error_details['value'])
     ),
     'parameter_count_low': lambda error_details: (
         '%d parameters for the effect %s, at least %d (ON/OFF) expected'
         % (error_details['value'], error_details['type'], error_details['min_parameter_count'])
     ),
-    'effect_type_unknown': lambda error_details: (
-        'no release that writes effect slot version %s has an effect %s'
-        % (format_value(error_details['version']), format_value(error_details['value']))
-    ),
+    'effect_type_unknown': lambda error_details: 'Unknown effect code %s' % format_value(error_details['value']),
     'lane_cv_fault': lambda error_details: (
-        '%r: the Hapax can stop with a fault when displaying a lane whose CV/GATE '
-        'output has a nonzero high byte and a low byte outside %d to %d. Valid outputs are %s.'
-        % (
-            (error_details['value'],)
-            + get_low_byte_range(error_details['names'])
-            + (', '.join(error_details['names']),)
-        )
+        f'Unknown CV/GATE output code {error_details["value"]}. Choose from {", ".join(error_details["names"])}'
     ),
-    'file_entry_invalid': lambda error_details: 'Each file entry must contain exactly two JSON objects named "versions" and "content"',
-    'wrong_value_type': lambda error_details: 'The value has the wrong type for this field',
+    'file_entry_invalid': lambda error_details: (
+        f'Expected the keys "versions" and "content". Got {format_value_list(error_details["keys"]) or "no keys"}'
+    ),
+    'wrong_value_type': lambda error_details: (
+        f'Expected {VALUE_TYPE_NAMES[error_details["expected"]]}. Got {format_value(error_details["value"])}'
+    ),
     'not_project_format': lambda error_details: (
         f'Expected "format" to be {format_value(error_details["expected"])}. '
         f'Got {format_value(error_details["found"])}'
@@ -294,24 +368,29 @@ ERROR_FORMATTERS = {
         % (error_details['version'], ', '.join(map(str, error_details['readable'])))
     ),
     'not_project_text': lambda error_details: (
-        'A project must contain exactly "format", "format_version" and "files". The "files" value must be a JSON object'
+        f'Expected the keys "format", "format_version" and "files". Got {format_value_list(error_details["keys"])}'
+    ),
+    'files_not_an_object': lambda error_details: (
+        f'Expected "files" to be a JSON object. Got {format_value(error_details["value"])}'
     ),
     'unknown_files': lambda error_details: (
         'files %s are not project files (%s)'
         % (', '.join(error_details['files']), ', '.join(error_details['known']))
     ),
     'output_code_refused': lambda error_details: (
-        'Cannot upgrade the track with unknown output code %d.' % error_details['code']
+        f'project.dat track {error_details["track"] + 1}: unknown output code {error_details["code"]}'
     ),
     'input_code_refused': lambda error_details: (
-        'Cannot upgrade the track with unknown input code %d.' % error_details['code']
+        f'project.dat track {error_details["track"] + 1}: unknown input code {error_details["code"]}'
     ),
     'no_step': lambda error_details: (
-        '%s %s version %r: no update step to version %r'
-        % (error_details['file'], error_details['object'], error_details['version'], error_details['latest'])
+        f'{error_details["object"]} version {format_value(error_details["version"])} cannot be converted to '
+        f'version {format_value(error_details["latest"])}'
     ),
     'no_enclosing_object': lambda error_details: (
-        'the format description refers to a field of %s outside one' % error_details['object']
+        'the format description refers to a field of {object}, but no {object} contains the current field'.format(
+            object=error_details['object']
+        )
     ),
     'path_missing': lambda error_details: (
         'the format description\'s path %s leads to no field' % error_details['path']
@@ -331,16 +410,19 @@ ERROR_FORMATTERS = {
     'unknown_condition': lambda error_details: (
         'the format description has an unknown condition %s' % json.dumps(error_details['condition'])
     ),
-    'not_shown': lambda error_details: 'No panel display format is defined for this field',
-    'no_absent_value': lambda error_details: 'No default is defined for this field',
-    'absent_value_unresolved': lambda error_details: 'Cannot determine the value range for this destination',
-    'value_not_shown': lambda error_details: (
-        'No panel label is defined for %s' % (json.dumps(error_details['value']))
+    'not_shown': lambda error_details: (
+        f'The format description does not say how the Hapax shows {error_details["field"]}'
     ),
-    'text_not_shown': lambda error_details: 'Unknown panel label %s' % (json.dumps(error_details['text'])),
-    'text_out_of_range': lambda error_details: (
-        '%s is outside the panel\'s range, %s'
-        % (format_value(error_details['value']), format_limit(error_details['range']))
+    'no_absent_value': lambda error_details: 'No default is defined for this field',
+    'absent_value_unresolved': lambda error_details: format_unresolved_destination(**error_details),
+    'value_not_shown': lambda error_details: (
+        f'The Hapax shows no name for {error_details["field"]} {format_value(error_details["value"])}'
+    ),
+    'text_not_shown': lambda error_details: (
+        f'Unknown {error_details["field"]} {format_value(error_details["text"])}. Use the name or number the Hapax shows'
+    ),
+    'text_out_of_range': lambda error_details: format_range_fault(
+        error_details['field'], error_details['value'], error_details['range']
     ),
     'no_parts': lambda error_details: 'This field does not support separate components',
     'value_not_parts': lambda error_details: (
@@ -350,16 +432,34 @@ ERROR_FORMATTERS = {
     'format_type_unknown': lambda error_details: (
         'the format description has an unknown format type %s' % error_details['type']
     ),
+    'ram_address': lambda error_details: (
+        'the RAM description has an unknown address %s' % json.dumps(error_details['spec'])
+    ),
+    'ram_value': lambda error_details: (
+        'the RAM description has an unknown value type %s' % json.dumps(error_details['spec'])
+    ),
+    'ram_text_too_long': lambda error_details: (
+        'the text in RAM has %d bytes. The maximum is %d' % (error_details['length'], error_details['maximum'])
+    ),
+    'ram_list': lambda error_details: 'the RAM description has an unknown list %s' % json.dumps(error_details['spec']),
+    'ram_field_unknown': lambda error_details: 'the RAM description has no field %s' % error_details['field'],
+    'ram_list_unknown': lambda error_details: 'the RAM description has no list %s' % error_details['field'],
 }
 
 
-def get_low_byte_range(names):
-    codes = [find_code_for_name(name, get_table(FORMAT_DEFINITION, 'LANE_CV_OUTPUTS')) & 0xFF for name in names]
-    return min(codes), max(codes)
+REFUSALS_NAMING_THE_FIELD = {
+    'not_shown',
+    'value_not_shown',
+    'text_not_shown',
+    'text_out_of_range',
+    'ram_field_unknown',
+    'ram_list_unknown',
+}
 
 
 def format_location(location, entry):
-    numbers, value = [], (entry or {}).get('content')
+    numbers = [f'{name} {number}' for name, number in location.get('numbers', {}).items()]
+    value = (entry or {}).get('content')
     for part in location['path']:
         if isinstance(value, dict):
             value = value.get(str(part))
@@ -369,7 +469,7 @@ def format_location(location, entry):
             )
         if isinstance(value, dict):
             numbers += [
-                '%s %s' % (key, value[key]) for key in LOCATION_FIELDS if isinstance(value.get(key), int)
+                f'{name} {value[key] + first}' for key, name, first in LOCATION_FIELDS if isinstance(value.get(key), int)
             ]
     return ' '.join([location['file'], '.'.join(map(str, location['path']))]).rstrip() + (
         ' (%s)' % ', '.join(numbers) if numbers else ''
@@ -379,7 +479,10 @@ def format_location(location, entry):
 def format_error(error, entry=None):
     if not isinstance(error, FormatError):
         return str(error)
-    subject = format_location(error.location, entry) if error.location else error.values.get('field')
+    if error.location:
+        subject = format_location(error.location, entry)
+    else:
+        subject = None if error.refusal in REFUSALS_NAMING_THE_FIELD else error.values.get('field')
     text = format_error_message(error, entry)
     return '%s: %s' % (subject, text) if subject else text
 
@@ -408,20 +511,18 @@ def suggest_unknown_field(error, entry):
 
 def format_range_warning(file_name, entry, warning):
     location = format_location({'file': file_name, 'path': warning['path']}, entry)
-    value = read_stored_number(warning['value'])
-    if warning['path'][-1:] == ['length_in_ticks']:
-        if value == 0 and file_name == 'mpe.dat':
-            return f'{location}: A zero-length MPE or AFTR note can sound until STOP.'
-        if value == 0:
-            return f'{location}: A length of 0 ticks plays for only a few milliseconds.'
-        duration = 'one pattern' if file_name == 'mpe.dat' else 'one loop'
-        return f'{location}: Stored length {value} ticks. Playback limits the note to {duration}.'
-    if warning.get('destination_type') == 'VELOCITY':
-        return f'{location}: {format_value(value)} is stored. The Hapax sends velocity 127 for values above 127.'
-    if warning['path'][-1:] == ['loop_end_in_ticks'] and isinstance(warning['range'].get('to'), int):
-        return f"{location}: {format_value(value)} is stored. Playback loops at the pattern end, tick {warning['range']['to']}."
-    if warning['path'][-1:] == ['elasticity'] and value > 200:
-        return f'{location}: {value}% is stored, but Hapax plays at 200%.'
-    if warning['path'][-1:] == ['current_pattern'] and value == 16:
-        return f'{location}: 16 selects the SNAPSHOT pattern. The numbered patterns use indices 0 to 15.'
-    return f"{location}: {format_value(value)} is outside the panel's range, {format_limit(warning['range'], value)}"
+    value, limit = read_stored_number(warning['value']), warning['range']
+    field = next(part for part in reversed(warning['path']) if isinstance(part, str) and not part.isdigit())
+    if field == 'length_in_ticks':
+        if value < 1:
+            return f'{location}: {value} is below the minimum of 1 tick'
+        return f'{location}: {value} exceeds the maximum of {limit["to"]} ticks'
+    if warning.get('destination_type') == 'VELOCITY' and value > limit['to']:
+        return f'{location}: velocity {value} exceeds the maximum of {limit["to"]}'
+    if field == 'loop_end_in_ticks' and is_number(limit.get('to')) and value > limit['to']:
+        return f'{location}: {value} exceeds the pattern length of {limit["to"]} ticks'
+    if field == 'elasticity' and value > limit['to']:
+        return f'{location}: {format_number(value)}% exceeds the maximum of {format_number(limit["to"])}%'
+    if field == 'current_pattern' and value == 16:
+        return f'{location}: {value} is the SNAPSHOT pattern'
+    return f'{location}: {format_range_fault(None, value, limit)}'

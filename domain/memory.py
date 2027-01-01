@@ -4,6 +4,7 @@ from ..definitions import MEMORY_POOLS
 from ..storage import EventCollection
 from ..storage.project_data import get_records
 from .errors import CapacityError
+from .messages import format_message
 from .settings import Declaration
 
 
@@ -19,7 +20,7 @@ class MemoryPool(Declaration):
     def find_fault(self, count: int) -> str | None:
         if count <= self.max_items:
             return None
-        return f'exceeds the project limit of {self.max_items} entries ({count} requested)'
+        return format_message('memory_full', maximum=self.max_items, count=count)
 
 
 def count_curve_points(notes):

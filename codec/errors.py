@@ -11,6 +11,7 @@ class FormatError(CodecError):
         self.refusal = refusal
         self.values = values
         self.location = None
+        self.has_setting_range = refusal != 'value_does_not_fit'
 
     def with_location(self, file_name, path):
         if self.location is None:

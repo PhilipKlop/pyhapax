@@ -626,7 +626,7 @@ The read-only `track`, `name` and `destination` identify the lane. For an ARP ra
 | `"VOID"` | `number` 1–254 | 0–127 |
 | `"FX"` | `effect` as an `Effect` and `parameter` as a name | [Limits by parameter](PROJECT-JSON.md#effect-automation) |
 
-Playback limits FX values to the parameter range. A CHANCE LOT row can store 7 and produce a point at 5. For values that can stop the Hapax on the AUTOM page, `InvalidValueError` gives a replacement with the same playback result.
+Playback limits FX values to the parameter range. A CHANCE LOT row can store 7 and produce a point at 5. A point above the parameter's panel maximum keeps the value in memory, and writing the project stores the panel maximum with a [warning](#warnings). For example, a point of 127 on ARP RATE is stored as 10.
 
 An FX lane can target another track in the same project. The lane uses the source track’s patterns and changes the target track’s effect.
 
@@ -704,13 +704,13 @@ assert point.value == 7
 
 `effect.set_destination(destination_type, **fields)` sets the target of an LFO or ENV effect. Either can target a parameter on the same effect. `effect.destination` returns a copy of the destination dictionary or `None`.
 
-Both methods accept `None` to disconnect the target. FX targets for modulation, ASSIGN and instrument defaults must belong to the same track.
+Both methods accept `None` to disconnect the target. FX targets for modulation and ASSIGN must belong to the same track. An FX target of an automation lane or an instrument default can belong to any track of the project.
 
 ### Assignments and Instrument Defaults
 
 `track.set_assignment(index, destination_type, **fields)` maps one of eight ASSIGN slots (0–7). A destination of `None` clears that slot. `track.assignments` returns a copy of the eight slots in index order.
 
-`track.set_instrument_default(destination_type, value, **fields)` adds or replaces a default. A value of `None` removes the entry. `track.instrument_defaults` returns a copy of up to eight entries.
+`track.set_instrument_default(destination_type, value, **fields)` adds or replaces a default. The effect of an FX default can be on another track, and the value must fit that effect’s parameter. A value of `None` removes the entry. `track.instrument_defaults` returns a copy of up to eight entries.
 
 ```python
 from pyhapax import Project
@@ -825,7 +825,7 @@ A loop end can extend up to tick 65,534. Beyond the pattern, the end can fall be
 
 ### Warnings
 
-`report_warning` accepts a callback that receives one string per warning. The default `None` suppresses warnings. A warning allows the write to proceed. Panel range warnings depend on which controls are active. For example, the free LFO rate applies only when SYNC is off and the waveform differs from FLAT.
+`report_warning` accepts a callback that receives one string per warning. The default `None` suppresses warnings. A warning allows the write to proceed. Automation points above an effect parameter's panel maximum are the only values a write changes, and the warning names the value and the limit. Panel range warnings depend on which controls are active. For example, the free LFO rate applies only when SYNC is off and the waveform differs from FLAT.
 
 ```python
 from pyhapax import Project

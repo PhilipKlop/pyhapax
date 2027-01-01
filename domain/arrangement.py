@@ -23,9 +23,7 @@ class Section:
 
     number = StoredValue[int]()
     name = Setting(must_be=Latin1Text(), write_policy=WritePolicy.CHECK_ENCODING)
-    _repeated_number = RepeatWarning(
-        key='number', consequence='The song plays the first section with this number.'
-    )
+    _repeated_number = RepeatWarning(key='number', value_name='section number')
     _pattern_indices = ListElements(key='patterns', each_must_be=Index(PATTERNS_PER_TRACK))
 
     @property
@@ -38,7 +36,7 @@ class Section:
 
     @property
     def raw(self):
-        return require_attached(self._raw, self.project.raw['sections'])
+        return require_attached(self._raw, self.project.raw['sections'], 'section')
 
     def __repr__(self):
         return '<Section %d %s>' % (self.number, self.name)
@@ -101,7 +99,7 @@ class SongEntry:
 
     @property
     def raw(self):
-        return require_attached(self._raw, self.project.raw['song'])
+        return require_attached(self._raw, self.project.raw['song'], 'song entry')
 
     def __repr__(self):
         return '<SongEntry %s %d sixteenth notes>' % (self.section.name, self.duration_in_sixteenth_notes)

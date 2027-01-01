@@ -1,7 +1,9 @@
 from ...definitions.catalog import (
+    EFFECT_KEY_PREFIX,
     get_effect_parameter_count,
     get_name_for_code,
     is_integer,
+    list_known_object_versions,
 )
 from ..errors import FormatError
 from .ranges import warn_if_outside_panel_range
@@ -20,7 +22,12 @@ def get_list_count(codec, field_definition, project_object):
         object_version = codec.object_versions.get('effects', {}).get(effect)
         count_source = get_effect_parameter_count(codec.format_definition, effect, object_version)
         if count_source is None:
-            raise FormatError('effect_version_unwritten', effect=effect, version=object_version)
+            raise FormatError(
+                'effect_version_unwritten',
+                effect=effect,
+                version=object_version,
+                known=list_known_object_versions(codec.format_definition, EFFECT_KEY_PREFIX + effect),
+            )
         return count_source + count.get('add', 0)
     return None
 
@@ -57,7 +64,7 @@ def process_list(codec, field_definition, field_value, project_object):
         return items
     if shape == 'keyed':
         if not isinstance(field_value, dict):
-            raise FormatError('not_keyed', field=key, last=count - 1)
+            raise FormatError('not_keyed', field=key, value=field_value, last=count - 1)
         invalid_keys = [
             field_key
             for field_key in field_value

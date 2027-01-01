@@ -8,6 +8,7 @@ from ..definitions import get_table
 from ..definitions.catalog import find_code_for_name, read_stored_number
 from .errors import CapacityError, InvalidValueError
 from .locations import RecordContext, get_location
+from .messages import format_message
 from .numbers import is_integer, validate_integer
 from .pitch import MidiPitch
 from .timing import TICKS_PER_SIXTEENTH_NOTE
@@ -156,13 +157,14 @@ class MaximumItemCount(Declaration):
 
     def check_count(self, count: int) -> None:
         if not self.allows_count(count):
-            raise CapacityError(f'Cannot store more than {self.max_items} {self.item_name}')
+            raise CapacityError(f'{count} {self.item_name} exceed the maximum of {self.max_items}')
 
     def iter_faults(self, record: dict[str, Any], context: RecordContext) -> Iterable[Fault]:
         items = record.get(self.key)
         if not isinstance(items, list) or self.allows_count(len(items)):
             return ()
-        return ((self.key, f'allows at most {self.max_items} {self.item_name}, got {len(items)}'),)
+        message = format_message('too_many_items', maximum=self.max_items, count=len(items))
+        return ((self.key, message),)
 
 
 class RecordIndex(Declaration):
@@ -172,7 +174,7 @@ class RecordIndex(Declaration):
         number = record[self.key]
         if number == context.index and not isinstance(number, bool):
             return ()
-        return ((self.key, f'must be {context.index}, got {record[self.key]}'),)
+        return ((self.key, format_message('wrong_index', expected=context.index, value=record[self.key])),)
 
 
 class UniqueIndex(Declaration):
@@ -192,14 +194,14 @@ class UniqueIndex(Declaration):
             if message is not None:
                 yield f'{index}.{self.key}', message
             if number in used_indices:
-                yield str(index), f'repeats {self.key} {number}'
+                yield str(index), format_message('repeated_index', key=self.key, number=number + 1)
             used_indices.add(number)
 
 
 class RepeatWarning(Declaration):
-    def __init__(self, *, consequence: str, key: str | None = None) -> None:
+    def __init__(self, *, value_name: str, key: str | None = None) -> None:
         super().__init__(key)
-        self.consequence = consequence
+        self.value_name = value_name
 
     def iter_list_faults(self, records: list[Any], context: RecordContext) -> Iterable[Fault]:
         if context.report_warning is None:
@@ -211,7 +213,7 @@ class RepeatWarning(Declaration):
                 continue
             if value in first:
                 context.report_warning(
-                    f'{context.path}.{index}.{self.key} repeats {value} from index {first[value]}. {self.consequence}'
+                    f'{context.path}.{index}.{self.key} repeats {self.value_name} {value} from index {first[value]}'
                 )
             else:
                 first[value] = index
@@ -256,7 +258,7 @@ class Reference(Declaration):
         if isinstance(self.lookup, StoredValue):
             if value in context.collect_numbers(get_location(self.target_type), self.lookup.key):
                 return ()
-            return ((self.key, f'refers to missing {self.key} {value}'),)
+            return ((self.key, format_message('missing_record', key=self.key, value=value)),)
         message = self.lookup.find_fault(self.key, value)
         return () if message is None else ((self.key, message),)
 
@@ -280,7 +282,8 @@ class SumConstraint(Declaration):
         return self if instance is None else self._add_terms(instance)
 
     def __set__(self, instance: Any, value: Any) -> None:
-        raise AttributeError(f'{self.name} follows from other settings')
+        keys = [term.reference.key if isinstance(term, ReferencedSetting) else term.key for term in self.terms]
+        raise AttributeError(f'{self.name} is read-only. Set {" or ".join(keys)}')
 
     def check(self, *values: int) -> int:
         total = sum(values)
@@ -312,22 +315,29 @@ class SumConstraint(Declaration):
             self._add_terms(record, changed_setting, value)
 
     def iter_faults(self, record: dict[str, Any], context: RecordContext) -> Iterable[Fault]:
-        total, reference_details, error_field = 0, '', self.key
+        total, referenced, error_field = 0, {}, self.key
         for term in self.terms:
             if isinstance(term, ReferencedSetting):
                 target = term.reference.find_record(record, context)
                 value = None if target is None else target.get(term.setting.key)
-                key = term.reference.key
-                reference_details = f' on {key} {record.get(key)} ({term.setting.key} {value})'
+                index = record.get(term.reference.key)
             else:
                 value, error_field = record.get(term.key), term.key
             if not is_integer(value):
                 return ()
+            if isinstance(term, ReferencedSetting) and is_integer(index):
+                referenced = dict(reference=term.reference.key, number=index + 1, setting=term.setting.key, value=value)
             total += value
         minimum, maximum = self.must_be.limits
         if minimum <= total <= maximum:
             return ()
-        return ((error_field, f'gives {self.name} {total}{reference_details}. Expected {minimum} to {maximum}'),)
+        message = format_message(
+            'outside_sum_range', sum=self.name, total=total, minimum=minimum, maximum=maximum, **referenced
+        )
+        return ((error_field, message),)
+
+
+START_LABEL, END_LABEL = 'Loop start', 'Loop end'
 
 
 class LoopBoundaryError(InvalidValueError):
@@ -353,17 +363,21 @@ class LoopWindow(Declaration):
             end = None
         stored_end = duration if end is None else end
         for field, label, value, minimum, maximum in (
-            (self.start.key, 'Loop start', start, 0, duration - 1),
-            (self.end.key, 'Loop end', stored_end, 1, self.no_end - 1),
+            (self.start.key, START_LABEL, start, 0, duration - 1),
+            (self.end.key, END_LABEL, stored_end, 1, self.no_end - 1),
         ):
             try:
                 validate_integer(label, value, minimum, maximum, unit='ticks')
             except InvalidValueError as error:
                 raise LoopBoundaryError(field, str(error)) from error
             if min(value, duration) % self.step_in_ticks:
-                raise LoopBoundaryError(field, f'{label} at tick {value} must fall on a sixteenth note (every {self.step_in_ticks} ticks)')
+                raise LoopBoundaryError(
+                    field, format_message('between_sixteenth_notes', label=label, value=value, step=self.step_in_ticks)
+                )
         if stored_end <= start:
-            raise LoopBoundaryError(self.end.key, f'Loop end at tick {stored_end} must be later than the start at tick {start}')
+            raise LoopBoundaryError(
+                self.end.key, format_message('end_before_start', label=END_LABEL, value=stored_end, start=start)
+            )
         return end
 
     def iter_faults(self, record: dict[str, Any], context: RecordContext) -> Iterable[Fault]:

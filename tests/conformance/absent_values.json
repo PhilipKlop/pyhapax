@@ -88,6 +88,23 @@
     "value": [0, 1, 2, 3, 4, 5, 6, 7]
   },
   {
+    "id": "absent value lane.row_values {\"effect_id\": 1, \"parameter_index\": 1, \"project\": \"A\", \"track\": 1, \"type\": \"FX\"}",
+    "owner": "lane",
+    "path": ["row_values"],
+    "context": {
+      "destination": {"type": "FX", "effect_id": 1, "track": 1, "project": "A", "parameter_index": 1},
+      "tracks": [
+        {
+          "effects": {"slots": {"1": {"type": "CHANCE", "effect_id": 1, "parameters": [{"index": 0}, {"index": 1}, {"index": 2}]}}}
+        },
+        {
+          "effects": {"slots": {"1": {"type": "ARP", "effect_id": 1, "parameters": [{"index": 0}, {"index": 1}, {"index": 2}]}}}
+        }
+      ]
+    },
+    "value": [0, 1, 2, 4, 5, 7, 8, 10]
+  },
+  {
     "id": "absent value refused track.live_view no_absent_value",
     "owner": "track",
     "path": ["live_view"],
@@ -95,13 +112,114 @@
     "values": {"field": "track.live_view"}
   },
   {
-    "id": "absent value refused lane.row_values absent_value_unresolved",
+    "id": "absent value refused lane.row_values absent_value_unresolved effect",
     "owner": "lane",
     "path": ["row_values"],
     "refusal": "absent_value_unresolved",
-    "values": {"field": "lane.row_values"},
+    "values": {
+      "field": "lane.row_values",
+      "destination": {"type": "FX", "effect_id": 3, "track": 0, "project": "A", "parameter_index": 4},
+      "missing": "effect"
+    },
     "context": {
       "destination": {"type": "FX", "effect_id": 3, "track": 0, "project": "A", "parameter_index": 4},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "absent value refused lane.row_values absent_value_unresolved parameter",
+    "owner": "lane",
+    "path": ["row_values"],
+    "refusal": "absent_value_unresolved",
+    "values": {
+      "field": "lane.row_values",
+      "destination": {"type": "FX", "effect_id": 2, "track": 0, "project": "A", "parameter_index": 200},
+      "missing": "parameter"
+    },
+    "context": {
+      "destination": {"type": "FX", "effect_id": 2, "track": 0, "project": "A", "parameter_index": 200},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "absent value refused lane.row_values absent_value_unresolved type",
+    "owner": "lane",
+    "path": ["row_values"],
+    "refusal": "absent_value_unresolved",
+    "values": {"field": "lane.row_values", "destination": {"type": 12}, "missing": "type"},
+    "context": {
+      "destination": {"type": 12},
+      "track": {
+        "effects": {
+          "slots": {
+            "1": {
+              "type": "LFO",
+              "effect_id": 2,
+              "parameters": [
+                {"index": 0},
+                {"index": 1},
+                {"index": 2},
+                {"index": 3},
+                {"index": 4},
+                {"index": 5},
+                {"index": 6},
+                {"index": 7},
+                {"index": 255}
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "absent value refused lane.row_values absent_value_unresolved range",
+    "owner": "lane",
+    "path": ["row_values"],
+    "refusal": "absent_value_unresolved",
+    "values": {"field": "lane.row_values", "destination": {"type": "NRPN", "msb": 1, "lsb": 2}, "missing": "range"},
+    "context": {
+      "destination": {"type": "NRPN", "msb": 1, "lsb": 2},
       "track": {
         "effects": {
           "slots": {

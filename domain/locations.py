@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, NamedTuple
 
 from ..definitions.catalog import is_integer
 from ..storage.project_data import PROJECT_FILE, get_records
@@ -23,18 +23,27 @@ def split_location(location: str) -> tuple[str, tuple[tuple[str, str], ...]]:
     return file_name, tuple(parts)
 
 
+class Correction(NamedTuple):
+    path: str
+    value: int
+
+
 class RecordContext:
-    __slots__ = ('files', 'release', 'report_warning', 'track_index', 'index', 'path', 'enclosing', 'cache')
+    __slots__ = (
+        'files', 'release', 'report_warning', 'corrections', 'track_index', 'index', 'path', 'enclosing', 'cache'
+    )
 
     def __init__(
         self,
         files: dict[str, Any],
         release: dict[str, Any],
         report_warning: Callable[[str], None] | None = None,
+        corrections: list[Correction] | None = None,
     ) -> None:
         self.files = files
         self.release = release
         self.report_warning = report_warning
+        self.corrections: list[Correction] = [] if corrections is None else corrections
         self.track_index: Any = UNRESOLVED_TRACK_INDEX
         self.index: Any = None
         self.path = ''

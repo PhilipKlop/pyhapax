@@ -6,6 +6,7 @@ from typing import Any
 from ..definitions import RELEASE
 from ..definitions.catalog import get_name_for_code
 from .locations import RecordContext
+from .messages import format_message
 from .numbers import is_integer
 from .settings import Declaration, Fault
 
@@ -45,7 +46,9 @@ class EffectParameters(Declaration):
         if not defaults:
             return
         if len(parameters) != len(defaults):
-            yield self.key, f'{effect} requires {len(defaults)} parameters'
+            yield self.key, format_message(
+                'wrong_parameter_count', label=effect, expected=len(defaults), count=len(parameters)
+            )
             return
         if not all(isinstance(parameter, dict) for parameter in parameters):
             return
@@ -54,18 +57,22 @@ class EffectParameters(Declaration):
             return
         ranges = release.get('effect_parameter_panel_ranges', {}).get(effect, [])
         for position, (name, index, _) in enumerate(defaults):
-            path = f'{self.key}.{position}'
+            path, label = f'{self.key}.{position}', f'{effect} {name}'
             if order[position] != index or isinstance(order[position], bool):
-                yield f'{path}.index', f'must be {index} for {effect} {name}, got {order[position]!r}'
+                yield f'{path}.index', format_message(
+                    'wrong_parameter_index', expected=index, parameter=label, value=repr(order[position])
+                )
                 continue
             if position >= len(ranges):
                 continue
             minimum, maximum = self.get_limits(effect, position, release)
             for location, value in iter_parameter_values(parameters[position], path):
                 if isinstance(value, bool):
-                    yield location, f'must be a number for {effect} {name}, got {value}'
+                    yield location, format_message('boolean_for_parameter', parameter=label, value=value)
                 elif is_integer(value) and not minimum <= value <= maximum:
-                    yield location, f'must be between {minimum} and {maximum} for {effect} {name}, got {value}'
+                    yield location, format_message(
+                        'outside_parameter_range', minimum=minimum, maximum=maximum, parameter=label, value=value
+                    )
 
 
 def iter_parameter_values(parameter: dict[str, Any], path: str) -> Iterable[tuple[str, Any]]:

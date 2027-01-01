@@ -7,4 +7,4 @@ class ValidationIssue:
     message: str
 
     def __str__(self):
-        return f'{self.path} {self.message}'
+        return f'{self.path}: {self.message}'

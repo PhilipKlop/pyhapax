@@ -1,6 +1,7 @@
 from ...definitions.catalog import (
     find_field_definition,
     get_latest_firmware_release,
+    get_name_for_code,
     get_release_sort_key,
     get_stored_code,
     has_code_name,
@@ -118,6 +119,37 @@ def resolve_field_range(range_definition, range_context):
                 else destination_range
             )
     return range_definition
+
+
+def resolve_shown_range(range_definition, range_context):
+    resolved = resolve_field_range(range_definition, range_context)
+    if not isinstance(resolved, dict):
+        return resolved
+    shown, names = dict(resolved), range_context.names
+    if 'effect_parameter_defaults' in shown:
+        expected = range_context.resolve_context_quantity('effect_parameter_defaults')
+        if expected is not None:
+            return {'values': [expected[shown['effect_parameter_defaults']]]}
+    if names is not None and 'codes' in shown:
+        codes = shown.pop('codes')
+        shown['values'] = [
+            *shown.get('values', []),
+            *(get_name_for_code(code, names) for code in range(codes['from'], codes['to'] + 1)),
+        ]
+    elif 'codes' in shown:
+        codes = shown.pop('codes')
+        shown.update({'from': codes['from'], 'to': codes['to']})
+    if names is not None and shown.get('requires_named_code'):
+        del shown['requires_named_code']
+        shown['values'] = [*shown.get('values', []), *list_names(names)]
+    upper_bound = range_context.resolve_quantity(shown['below']) if 'below' in shown else None
+    if upper_bound is not None:
+        del shown['below']
+        shown['to'] = upper_bound - 1
+    if 'to' in shown:
+        maximum = range_context.resolve_quantity(shown['to'])
+        shown['to'] = shown['to'] if maximum is None else maximum
+    return shown
 
 
 def split_value_parts(range_definition, value):
@@ -251,7 +283,9 @@ def resolve_effect_parameter(format_definition, context):
     release_definition = format_definition['releases'][get_latest_firmware_release(format_definition)]
     if 'effect' in context:
         return release_definition, context['effect'], context['parameter']
-    effect, parameter_offset = resolve_destination_effect(context.get('track'), context.get('destination'))
+    effect, parameter_offset = resolve_destination_effect(
+        get_destination_track(context, context.get('destination')), context.get('destination')
+    )
     return release_definition, effect, parameter_offset
 
 
@@ -268,6 +302,13 @@ def get_effect_table_entry(release_definition, table_name, effect, parameter_off
         return ranges['exceptions'].get(effect, {}).get(parameters[parameter_offset][0], ranges['default'])
     entries = release_definition.get(table_name, {}).get(effect)
     return entries[parameter_offset] if entries and parameter_offset < len(entries) else None
+
+
+def get_destination_track(context, destination):
+    if 'tracks' not in context:
+        return context.get('track')
+    index = (destination or {}).get('track')
+    return context['tracks'][index] if is_integer(index) and 0 <= index < len(context['tracks']) else None
 
 
 def resolve_destination_effect(track, destination):

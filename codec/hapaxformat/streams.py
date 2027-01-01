@@ -2,6 +2,15 @@ import struct
 
 from ..errors import FormatError
 
+LARGEST_F32 = float.fromhex('0x1.fffffep+127')
+NUMBER_LIMITS = {
+    'B': (0, 255),
+    'b': (-128, 127),
+    'H': (0, 65535),
+    'h': (-32768, 32767),
+    'I': (0, 4294967295),
+    'f': (-LARGEST_F32, LARGEST_F32),
+}
 STRUCT_CODES_BY_ENCODING = {'u8': 'B', 'i8': 'b', 'u16': 'H', 'i16': 'h', 'u32': 'I', 'f32': 'f'}
 
 
@@ -78,12 +87,14 @@ class BinaryWriter:
         self.encoded_bytes = bytearray()
 
     def write_number(self, struct_format, value, entry):
-        try:
-            self.encoded_bytes += struct.pack('<' + struct_format, value)
-        except (struct.error, OverflowError):
+        minimum, maximum = NUMBER_LIMITS[struct_format]
+        if struct_format != 'f' and not isinstance(value, int):
+            raise FormatError('not_whole_number', field=entry.get('key'), value=value)
+        if not minimum <= value <= maximum:
             raise FormatError(
-                'value_does_not_fit', field=entry.get('key'), value=value, encoding=entry.get('encoding')
+                'value_does_not_fit', field=entry.get('key'), value=value, range={'from': minimum, 'to': maximum}
             )
+        self.encoded_bytes += struct.pack('<' + struct_format, value)
 
     def write_count(self, struct_format, value, entry):
         self.write_number(struct_format, value, entry)
@@ -97,9 +108,7 @@ class BinaryWriter:
 
     def write_text(self, value, entry):
         if '\0' in value:
-            raise FormatError(
-                'invalid_value', field=entry.get('key'), reason='Text cannot contain a zero byte'
-            )
+            raise FormatError('text_has_zero_byte', field=entry.get('key'), index=value.index('\0'))
         try:
             self.encoded_bytes += value.encode('latin-1') + b'\0'
         except UnicodeEncodeError:

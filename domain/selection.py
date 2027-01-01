@@ -105,7 +105,9 @@ class EventSelection(EventTransforms, Sequence):
         self._track_type = pattern.track.type
         expected = {'POLY': Note, 'DRUM': Hit, 'MPE': MpeNote, 'AFTR': MpeNote}[self._track_type]
         if any(type(event) is not expected or event.pattern is not pattern for event in self._events):
-            raise InvalidValueError('Select events from the active track type of one pattern')
+            raise InvalidValueError(
+                f'Expected {expected.__name__} events from pattern {pattern.number} of track {pattern.track.number}'
+            )
 
     def __len__(self):
         return len(self._events)
@@ -123,7 +125,11 @@ class EventSelection(EventTransforms, Sequence):
 
     def _get_active_events(self):
         if self.pattern.track.type != self._track_type:
-            raise DetachedObjectError('The track type changed. Select the events again before editing')
+            track = self.pattern.track
+            article = 'an' if self._track_type in ('MPE', 'AFTR') else 'a'
+            raise DetachedObjectError(
+                f'Track {track.number} is {track.type}. The events were selected on {article} {self._track_type} track'
+            )
         for event in self._events:
             event._check_attached()
         return self._events
@@ -149,8 +155,12 @@ class EventSelection(EventTransforms, Sequence):
         pitch=None,
         lane=None,
     ):
-        if not isinstance(pattern, type(self.pattern)) or pattern.track.type != self._track_type:
-            raise CopyError('The destination pattern must have the same track type as the selection')
+        if not isinstance(pattern, type(self.pattern)):
+            raise CopyError('Expected a destination pattern')
+        if pattern.track.type != self._track_type:
+            raise CopyError(
+                f'Cannot copy {self._track_type} events to {pattern.track.type} track {pattern.track.number}'
+            )
         events = self._get_active_events()
         origin = resolve_ticks(
             pattern.project,
@@ -162,9 +172,9 @@ class EventSelection(EventTransforms, Sequence):
         )
         validate_integer('Paste position in ticks', origin, 0, 65535)
         if pitch is not None and self._track_type == 'DRUM':
-            raise CopyError('Use lane to move drum hits')
+            raise CopyError('pitch does not apply to drum hits. Use lane')
         if lane is not None and self._track_type != 'DRUM':
-            raise CopyError('Use pitch to transpose notes')
+            raise CopyError('lane does not apply to notes. Use pitch')
         if not events:
             return EventSelection(pattern, (), origin_in_ticks=origin)
         pitch_shift = 0 if pitch is None else parse_note_number(pitch) - min(event.pitch for event in events)

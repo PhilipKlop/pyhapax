@@ -43,11 +43,9 @@ class Assignment:
 class InstrumentDefault:
     _location = 'project.dat track_lists[].[]'
 
-    destination = Destination(effects_on=EffectTrack.OWN, parameter_must_exist=True)
+    destination = Destination(effects_on=EffectTrack.NAMED, parameter_must_exist=True)
     value = DestinationValue(destination=destination, role=DestinationValueRole.INSTRUMENT_DEFAULT)
-    repeated_destination = RepeatedDestinationWarning(
-        destination=destination, consequence='The Hapax keeps the first instrument default.'
-    )
+    repeated_destination = RepeatedDestinationWarning(destination=destination)
 
 
 class TrackSettings:
@@ -91,7 +89,12 @@ class TrackSettings:
     _chord_modifiers = ListElements(
         key='chord_modifiers',
         each_must_be=OrNone(
-            IntegerRangeWithExclusions(0, 65535, unsafe=(511, 767, 65535), reason='Cannot use {value} on the LIVE CHORD page')
+            IntegerRangeWithExclusions(
+                0,
+                65535,
+                unsafe=(511, 767, 65535),
+                reason='Chord modifier must be between 0 and 65534 and cannot be 511 or 767. Got {value}',
+            )
         ),
         label='Chord modifier',
     )
@@ -115,11 +118,13 @@ class TrackSettings:
     @held_notes.setter
     def held_notes(self, notes):
         replacement = []
-        for note in require_iterable('held notes', notes):
+        for index, note in enumerate(require_iterable('held notes', notes)):
             try:
                 channel, pitch, velocity = note
             except (TypeError, ValueError) as error:
-                raise InvalidValueError('Each held note requires a channel, pitch and velocity') from error
+                raise InvalidValueError(
+                    f'Held note {index} requires a channel, pitch and velocity. Got {note!r}'
+                ) from error
             replacement.append(
                 dict(
                     channel=HeldNote.channel.accept(channel),
@@ -145,7 +150,9 @@ class TrackSettings:
 
     def set_cv_output(self, output_type, number):
         if self.type == 'MPE':
-            raise InvalidValueError('Select the CV output before switching to MPE')
+            raise InvalidValueError(
+                f'Track {self.number} is an MPE track. set_cv_output requires a POLY, DRUM or AFTR track'
+            )
         validate_choice('Output', output_type, ('CV', 'GATE', 'CV/GATE'))
         self.raw['output'] = dict(
             type=output_type,

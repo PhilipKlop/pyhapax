@@ -3,8 +3,10 @@ from fractions import Fraction
 
 from ..definitions import TIMING_AND_DISPLAY_UNITS as TIMING_AND_DISPLAY_UNITS
 from .errors import InvalidValueError
+from .messages import format_message
 from .numbers import is_integer, validate_integer
 
+NUMERATOR_LABEL, DENOMINATOR_LABEL = 'Time signature numerator', 'Time signature denominator'
 TIME_SIGNATURE_NUMERATOR_LIMITS = (1, 255)
 TIME_SIGNATURE_DENOMINATORS = (1, 2, 4, 8, 16, 32, 64, 128, 256)
 TICKS_PER_SIXTEENTH_NOTE = TIMING_AND_DISPLAY_UNITS['ticks_per_sixteenth_note']
@@ -18,9 +20,11 @@ class TimeSignature:
     denominator: int
 
     def __post_init__(self):
-        validate_integer('Time signature numerator', self.numerator, *TIME_SIGNATURE_NUMERATOR_LIMITS)
+        validate_integer(NUMERATOR_LABEL, self.numerator, *TIME_SIGNATURE_NUMERATOR_LIMITS)
         if not is_integer(self.denominator) or self.denominator not in TIME_SIGNATURE_DENOMINATORS:
-            raise InvalidValueError(f'Time signature denominator must be a power of two from 1 to 256. Got {self.denominator!r}')
+            raise InvalidValueError(
+                format_message('wrong_denominator', label=DENOMINATOR_LABEL, value=repr(self.denominator))
+            )
 
     def __str__(self):
         return f'{self.numerator}/{self.denominator}'

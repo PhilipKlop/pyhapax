@@ -7,6 +7,8 @@ from ..errors import FormatError
 from .numbers import encode_field_value
 from .ranges import warn_if_outside_panel_range
 
+MAXIMUM_CABLE = 256
+
 
 def process_port(codec, field_definition, port_fields):
     din, usb = (
@@ -17,7 +19,7 @@ def process_port(codec, field_definition, port_fields):
         port_type = codec.io.read_number('I', field_definition)
         port_fields.update(build_port_entry(port_type, codec.io.read_number('B', field_definition), din, usb))
         return
-    port = port_fields.get('port')
+    port, value_key = port_fields.get('port'), 'cable'
     codec.register_known_fields(port_fields, 'port')
     if port in din:
         port_type, value = 0, din.index(port)
@@ -25,11 +27,14 @@ def process_port(codec, field_definition, port_fields):
         cable = port_fields.get('cable')
         if not is_integer(cable):
             raise FormatError('cable_not_whole', field='cable', value=cable)
+        if not 1 <= cable <= MAXIMUM_CABLE:
+            raise FormatError('value_does_not_fit', field='cable', value=cable, range={'from': 1, 'to': MAXIMUM_CABLE})
         port_type, value = find_code_for_name(port, usb), cable - 1
         codec.register_known_fields(port_fields, 'cable')
     elif is_integer(port):
         port_type, value = port, port_fields.get('value')
         codec.register_known_fields(port_fields, 'value')
+        value_key = 'value'
     else:
         raise FormatError('not_a_port', field='port', value=port, ports=list(din) + list(usb.values()))
     named_port = {
@@ -38,8 +43,8 @@ def process_port(codec, field_definition, port_fields):
     warn_if_outside_panel_range(codec, field_definition, named_port, port_fields)
     if 'storable_range' in field_definition or 'earlier_definitions' in field_definition:
         codec.validate_storable_range(dict(field_definition, key='port'), named_port, port_fields)
-    codec.io.write_number('I', port_type, field_definition)
-    codec.io.write_number('B', value, dict(field_definition, key='cable'))
+    codec.io.write_number('I', port_type, dict(field_definition, key='port'))
+    codec.io.write_number('B', value, dict(field_definition, key=value_key))
 
 
 def process_input(codec, field_definition, field_value):

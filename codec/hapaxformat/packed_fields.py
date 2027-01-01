@@ -8,10 +8,8 @@ from ..errors import FormatError
 from .streams import STRUCT_CODES_BY_ENCODING
 
 
-def describe_unnamed_bits(struct_format, named_bit_mask):
-    return 'bits ' + ', '.join(
-        str(bit) for bit in range(8 * struct.calcsize(struct_format)) if not named_bit_mask >> bit & 1
-    )
+def list_unnamed_bits(struct_format, named_bit_mask):
+    return [bit for bit in range(8 * struct.calcsize(struct_format)) if not named_bit_mask >> bit & 1]
 
 
 def split_joined_codes(codec, joins, project_object):
@@ -71,20 +69,20 @@ def process_bit_fields(codec, field_definition, project_object):
     stored = 0
     for bit_definition in field_definition['bits']:
         field_value = codec.get_field_value(bit_definition, project_object)
-        if (
-            not is_integer(field_value)
-            or field_value < 0
-            or ('bit' in bit_definition and field_value > 1)
-            or ('bit' not in bit_definition and field_value & named_bit_mask)
-        ):
-            raise FormatError(
-                'value_does_not_fit',
-                field=bit_definition['key'],
-                value=field_value,
-                encoding='1 bit'
-                if 'bit' in bit_definition
-                else describe_unnamed_bits(struct_format, named_bit_mask),
-            )
+        if not is_integer(field_value):
+            raise FormatError('not_whole_number', field=bit_definition['key'], value=field_value)
+        if 'bit' in bit_definition:
+            if field_value not in (0, 1):
+                raise FormatError(
+                    'value_does_not_fit',
+                    field=bit_definition['key'],
+                    value=field_value,
+                    range={'from': 0, 'to': 1},
+                )
+        else:
+            unnamed_bits = list_unnamed_bits(struct_format, named_bit_mask)
+            if field_value < 0 or field_value & ~sum(1 << bit for bit in unnamed_bits):
+                raise FormatError('wrong_bits', field=bit_definition['key'], value=field_value, bits=unnamed_bits)
         stored |= field_value << bit_definition.get('bit', 0)
     codec.path.append(field_definition['bits_of'])
     codec.io.write_number(struct_format, stored, field_definition)
@@ -105,21 +103,17 @@ def process_flagged_list(codec, field_definition, field_value, project_object):
         )
         return project_object[field_definition['key']]
     flags = codec.get_field_value(flag, project_object)
-    for field, values, is_invalid in (
-        (field_definition['key'], field_value, lambda item: item & mask),
-        (flag['key'], flags, lambda item: item not in (0, 1)),
+    for field, values, maximum in (
+        (field_definition['key'], field_value, mask - 1),
+        (flag['key'], flags, 1),
     ):
         if not isinstance(values, list) or len(values) != field_definition['length']:
             raise FormatError('not_byte_list', field=field, length=field_definition['length'], value=values)
         for item in values:
-            if not is_integer(item) or is_invalid(item):
-                raise FormatError(
-                    'value_does_not_fit',
-                    field=field,
-                    value=item,
-                    encoding='%d bit%s'
-                    % ((flag['bit'], 's') if field == field_definition['key'] else (1, '')),
-                )
+            if not is_integer(item):
+                raise FormatError('not_whole_number', field=field, value=item)
+            if not 0 <= item <= maximum:
+                raise FormatError('value_does_not_fit', field=field, value=item, range={'from': 0, 'to': maximum})
     codec.process_encoded_value(
         stored_entry, [item | on << flag['bit'] for item, on in zip(field_value, flags)]
     )

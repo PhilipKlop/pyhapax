@@ -10,12 +10,14 @@ from ..definitions.destinations import decode_destination_parts
 from ..storage.project_data import get_records
 from .effect_parameters import ANY_STORED_VALUE, EFFECT_PARAMETERS
 from .errors import DomainError, InvalidValueError
-from .locations import RecordContext, get_location
+from .locations import Correction, RecordContext, get_location
+from .messages import format_message
 from .numbers import is_integer, validate_integer
 from .settings import Declaration, Fault
 from .values import IntegerRange, format_boolean_fault
 
 DESTINATION_LABELS = tuple(label for label in get_table('DESTINATION_TYPES') if label != 'POLY AFTERTOUCH')
+AUTOMATION_VALUE_LABEL = 'Automation value'
 SEVEN_BITS, FOURTEEN_BITS, SIXTEEN_BITS = IntegerRange(0, 127), IntegerRange(0, 16383), IntegerRange(0, 65535)
 DESTINATION_PARTS = {
     'CC': {'number': SEVEN_BITS},
@@ -46,23 +48,21 @@ DESTINATION_VALUES = {
 }
 
 
-def create_destination(destination_type, fields):
-    if not isinstance(destination_type, str) or destination_type not in DESTINATION_PARTS:
-        raise InvalidValueError(f'Unsupported automation destination {destination_type!r}')
+def describe_field_problems(expected: Iterable[str], given: Iterable[str]) -> str:
+    missing, unexpected = sorted(set(expected) - set(given)), sorted(set(given) - set(expected))
+    groups = (('missing', missing), ('unexpected', unexpected))
+    return ', '.join(f'{name} {", ".join(fields)}' for name, fields in groups if fields)
+
+
+def create_destination(destination_type, fields, role='destination'):
     parts = DESTINATION_PARTS[destination_type]
     if parts.keys() != fields.keys():
-        missing = sorted(parts.keys() - fields.keys())
-        extra = sorted(fields.keys() - parts.keys())
-        problems = []
-        if missing:
-            problems.append('missing ' + ', '.join(missing))
-        if extra:
-            problems.append('unexpected ' + ', '.join(extra))
-        raise InvalidValueError(f'Invalid {destination_type} destination fields ({", ".join(problems)})')
+        problems = describe_field_problems(parts, fields)
+        raise InvalidValueError(f'Invalid {destination_type} {role} fields ({problems})')
     for key, must_be in parts.items():
         must_be.accept(key, fields[key])
     if destination_type == 'NRPN' and fields['bits'] not in (7, 14):
-        raise InvalidValueError('NRPN values must use 7 or 14 bits')
+        raise InvalidValueError(f'bits must be 7 or 14. Got {fields["bits"]}')
     return dict(type=destination_type, **fields)
 
 
@@ -76,7 +76,8 @@ def get_destination_value_rule(destination: dict[str, Any]) -> IntegerRange:
     if target == 'NRPN' and destination.get('bits') == 14:
         target = HIGH_RESOLUTION_NRPN
     if target not in DESTINATION_VALUES:
-        raise InvalidValueError(f'Unknown automation destination {target!r}')
+        types = ', '.join(('FX', *(name for name in DESTINATION_VALUES if name != HIGH_RESOLUTION_NRPN)))
+        raise InvalidValueError(f'Unknown automation destination {target!r}. Choose from {types}')
     return DESTINATION_VALUES[target]
 
 
@@ -169,19 +170,19 @@ class Destination(Declaration):
         named = fields.get('track')
         track = named if self.effects_on is EffectTrack.NAMED and is_integer(named) else owner
         if not has_effect(context, track, identifier):
-            yield 'effect_id', f'refers to missing effect {identifier} on track {track}'
+            yield 'effect_id', format_message('missing_effect', effect=identifier, number=track + 1)
         elif self.effects_on is EffectTrack.OWN_AND_NAMED and is_integer(named) and owner != named:
             if not has_effect(context, named, identifier):
-                yield 'track', f'track {named} has no effect {identifier}'
+                yield 'track', format_message('wrong_index', expected=owner, value=named)
             elif context.report_warning:
-                context.report_warning(f'{context.path} displays track {named} but changes track {owner}')
+                context.report_warning(f'{context.path}.track must be {owner}, got {named}')
 
     def iter_faults(self, record: dict[str, Any], context: RecordContext) -> Iterator[Fault]:
         target = self.find_target(record, context)
         target_type = target.fields.get('type')
         prefix = '' if self.fills_record else f'{self.key}.'
         if target_type in self.refused_types:
-            yield f'{prefix}type', f'cannot use {target_type} as a MATRIX destination'
+            yield f'{prefix}type', format_message('refused_destination', type=target_type)
         if target_type != 'FX':
             return
         boolean_fields = [
@@ -195,9 +196,18 @@ class Destination(Declaration):
             for key, message in self._find_effect_faults(target.fields, context):
                 yield prefix + key, message
         elif context.report_warning:
-            context.report_warning(f'{context.path} needs project.dat to check the effect and parameter')
-        if target.has_missing_parameter:
-            yield f'{prefix}parameter_index', 'missing effect parameter'
+            context.report_warning(
+                f'project.dat is missing. The effect_id and parameter_index of {context.path} are not checked'
+            )
+        named = target.fields.get('track')
+        track = named if self.effects_on is EffectTrack.NAMED else context.track_index
+        if target.has_missing_parameter and is_integer(track):
+            yield f'{prefix}parameter_index', format_message(
+                'missing_parameter',
+                effect=target.fields.get('effect_id'),
+                number=track + 1,
+                index=target.fields.get('parameter_index'),
+            )
 
 
 def iter_effect_slots(track: Any) -> Iterable[dict[str, Any]]:
@@ -222,15 +232,6 @@ class DestinationValueRole(Enum):
     POINT = 'point'
 
 
-CHOICES_ON_THE_AUTOMATION_PAGE_ONLY = {
-    'ECHO': ('VEL CURV', 'GATE CURV'),
-    'OUTPUT': ('OUTPUT',),
-    'SCALER': ('STICK',),
-    'SHAPER': ('CURVE',),
-}
-AUTOMATION_DISPLAY_MAXIMA = {('LFO', 'WAVEFOR'): 5, ('OUTPUT', 'CHANNEL'): 16}
-
-
 class DestinationValue(Declaration):
     def __init__(
         self,
@@ -244,45 +245,39 @@ class DestinationValue(Declaration):
         self.destination = destination
         self.role = role
         self.in_list = in_list
+        self.stores_panel_maximum = role is DestinationValueRole.POINT
 
     def accept(self, track: Any, destination: dict[str, Any], value: Any) -> int:
         if destination['type'] != 'FX':
-            return get_destination_value_rule(destination).accept('Automation value', value)
-        for effect in get_effect_track(track, destination).effects:
+            return get_destination_value_rule(destination).accept(AUTOMATION_VALUE_LABEL, value)
+        effect_track = get_effect_track(track, destination)
+        for effect in effect_track.effects:
             if effect.raw['effect_id'] == destination['effect_id']:
                 for position, parameter in enumerate(effect.raw['parameters']):
                     if parameter['index'] == destination['parameter_index']:
                         if isinstance(value, str):
                             value = effect._resolve_value(position, value)
                         return self._accept_effect_value(RELEASE, effect.type, position, value)
-        raise DomainError('The target effect parameter is missing')
-
-    def _get_point_maximum(self, release: dict[str, Any], effect: str, position: int) -> int:
-        name = release['effect_parameter_defaults'][effect][position][0]
-        choices = (*EFFECT_PARAMETERS.choices.get(effect, ()), *CHOICES_ON_THE_AUTOMATION_PAGE_ONLY.get(effect, ()))
-        if name not in choices:
-            return ANY_STORED_VALUE[1]
-        panel_maximum = release['effect_parameter_panel_ranges'][effect][position]['to']
-        return AUTOMATION_DISPLAY_MAXIMA.get((effect, name), panel_maximum)
+        raise DomainError(
+            f'Track {effect_track.number} has no effect_id {destination["effect_id"]} '
+            f'with parameter_index {destination["parameter_index"]}'
+        )
 
     def _accept_effect_value(
         self, release: dict[str, Any], effect: str, position: int, value: Any, report_warning: Any = None
     ) -> int:
         limits = release['effect_parameter_panel_ranges'][effect][position]
-        name = release['effect_parameter_defaults'][effect][position][0]
+        label = f'{effect} {release["effect_parameter_defaults"][effect][position][0]}'
         if self.role is DestinationValueRole.INSTRUMENT_DEFAULT:
-            return validate_integer(name, value, *EFFECT_PARAMETERS.get_limits(effect, position, release))
-        SIXTEEN_BITS.accept(name, value)
+            return validate_integer(label, value, *EFFECT_PARAMETERS.get_limits(effect, position, release))
+        SIXTEEN_BITS.accept(label, value)
         played = min(max(value, limits['from']), limits['to'])
-        if value == played:
+        if value == played or report_warning is None:
             return value
-        message = f'{effect} {name} {value} plays as {played}.'
-        if self.role is DestinationValueRole.POINT and value > self._get_point_maximum(release, effect, position):
-            raise InvalidValueError(
-                f"{message} Store {played} because pressing the point's pad can stop the Hapax."
-            )
-        if report_warning:
-            report_warning(message)
+        if self.stores_panel_maximum and value > played:
+            report_warning(format_message('converted_to_maximum', label=label, value=value, maximum=played))
+        else:
+            report_warning(f'{label} {value} is outside the range {limits["from"]} to {limits["to"]}')
         return value
 
     def _find_target(self, record: dict[str, Any], context: RecordContext) -> tuple[Target, str]:
@@ -312,7 +307,7 @@ class DestinationValue(Declaration):
 
     def _check_stored_value(self, target: Target, value: int, path: str, context: RecordContext) -> None:
         if target.fields['type'] != 'FX':
-            get_destination_value_rule(target.fields).accept('Automation value', value)
+            get_destination_value_rule(target.fields).accept(AUTOMATION_VALUE_LABEL, value)
         elif target.effect is not None:
             report = context.report_warning
             self._accept_effect_value(
@@ -320,23 +315,23 @@ class DestinationValue(Declaration):
                 target.effect,
                 target.position,
                 value,
-                None if report is None else lambda message: report(f'{path} {message}'),
+                None if report is None else lambda message: report(f'{path}: {message}'),
             )
-
+            if self.stores_panel_maximum:
+                maximum = context.release['effect_parameter_panel_ranges'][target.effect][target.position]['to']
+                if value > maximum:
+                    context.corrections.append(Correction(f'{context.path}.{self.key}', maximum))
 
     def get_stored_limits(self, effect: str, position: int) -> tuple[int, int]:
         if self.role is DestinationValueRole.INSTRUMENT_DEFAULT:
             return EFFECT_PARAMETERS.get_limits(effect, position)
-        if self.role is DestinationValueRole.POINT:
-            return 0, self._get_point_maximum(RELEASE, effect, position)
         return ANY_STORED_VALUE
 
 
 class RepeatedDestinationWarning(Declaration):
-    def __init__(self, *, destination: Destination, consequence: str) -> None:
+    def __init__(self, *, destination: Destination) -> None:
         super().__init__()
         self.destination = destination
-        self.consequence = consequence
 
     def iter_list_faults(self, records: list[Any], context: RecordContext) -> Iterable[Fault]:
         if context.report_warning is None:
@@ -351,7 +346,7 @@ class RepeatedDestinationWarning(Declaration):
             if identity in first_path_by_destination:
                 context.report_warning(
                     f'{path}.{self.destination.key} repeats '
-                    f'{first_path_by_destination[identity]}.{self.destination.key}. {self.consequence}'
+                    f'{first_path_by_destination[identity]}.{self.destination.key}'
                 )
             else:
                 first_path_by_destination[identity] = path

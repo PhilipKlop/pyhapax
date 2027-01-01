@@ -48,7 +48,7 @@ class ProjectEditor(ProjectSettings):
     def track_order(self, order):
         indices = [resolve_index(self.tracks, track, 'track') for track in require_iterable('track indices', order)]
         if len(indices) != TRACK_COUNT:
-            raise InvalidValueError(f'Expected {TRACK_COUNT} track indices')
+            raise InvalidValueError(f'Expected {TRACK_COUNT} track indices, got {len(indices)}')
         self.raw['track_order'] = indices
 
     def _check_capacity(self, **additions):
@@ -125,9 +125,10 @@ class ProjectEditor(ProjectSettings):
     def remove_section(self, section):
         if not isinstance(section, Section) or section.project is not self:
             raise InvalidValueError('Expected a section from this project')
-        if any(entry['section'] == section.number for entry in self.raw['song']):
-            raise DomainError('Remove song entries that use this section first')
-        remove_event(self.raw['sections'], section.raw)
+        entry_count = sum(entry['section'] == section.number for entry in self.raw['song'])
+        if entry_count:
+            raise DomainError(f'Section {section.number} is used by {entry_count} song entries')
+        remove_event(self.raw['sections'], section.raw, 'section')
 
     def add_section(self, name):
         sections = self.raw['sections']

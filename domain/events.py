@@ -15,7 +15,6 @@ from .timing import TICKS_PER_SIXTEENTH_NOTE, convert_units, resolve_ticks
 from .values import Boolean, CurveValue, IntegerRange, NamedChoice
 
 EXPRESSION_CURVE_NAMES = tuple(INITIAL_EXPRESSION_CURVES)
-REPEATED_POINT = 'The Hapax keeps the first point at this tick.'
 
 
 class TrackEvents:
@@ -33,21 +32,21 @@ class PatternEvents:
 class PitchbendPoint:
     _location = 'mpe.dat tracks[].patterns[].notes[].curves.pitchbend.points[]'
 
-    position = RepeatWarning(key='position_in_ticks', consequence=REPEATED_POINT)
+    position = RepeatWarning(key='position_in_ticks', value_name='tick')
     value = Setting(must_be=CurveValue(0, 16383), label='pitchbend')
 
 
 class TimbrePoint:
     _location = 'mpe.dat tracks[].patterns[].notes[].curves.timbre.points[]'
 
-    position = RepeatWarning(key='position_in_ticks', consequence=REPEATED_POINT)
+    position = RepeatWarning(key='position_in_ticks', value_name='tick')
     value = Setting(must_be=CurveValue(0, 127), label='timbre')
 
 
 class PressurePoint:
     _location = 'mpe.dat tracks[].patterns[].notes[].curves.pressure.points[]'
 
-    position = RepeatWarning(key='position_in_ticks', consequence=REPEATED_POINT)
+    position = RepeatWarning(key='position_in_ticks', value_name='tick')
     value = Setting(must_be=CurveValue(0, 127), label='pressure')
 
 
@@ -77,7 +76,7 @@ class TimedEvent:
 
     def _check_attached(self):
         if self._revision != self.pattern.project._revision:
-            require_attached(self._raw, self._get_stored_events())
+            require_attached(self._raw, self._get_stored_events(), self._type_name)
             self._revision = self.pattern.project._revision
 
     def _get_stored_events(self):
@@ -95,7 +94,7 @@ class TimedEvent:
 
     def _move_to_tick(self, tick):
         events = self._get_events()
-        remove_event(events, self.raw)
+        remove_event(events, self.raw, self._type_name)
         self._stored_position = tick
         insert_event(events, self.raw)
 
@@ -163,6 +162,8 @@ class PatternEvent(TimedEvent):
 
 class Note(PatternEvent):
     __slots__ = ()
+
+    _type_name = 'note'
 
     _location = 'notes.dat tracks[].patterns[].notes[]'
     _collection = EventCollection.NOTES
@@ -243,16 +244,17 @@ class MpeNote(Note):
             'beats': self.pattern.project.ticks_per_beat,
         }
         if unit not in multipliers:
-            raise InvalidValueError('Expected ticks, sixteenth_notes or beats')
+            raise InvalidValueError(f'unit must be ticks, sixteenth_notes or beats. Got {unit!r}')
         replacement = [
             self._create_expression_point(name, convert_units(position, multipliers[unit], 'ticks'), value)
             for position, value in points
         ]
-        if any(
-            left['position_in_ticks'] >= right['position_in_ticks']
-            for left, right in zip(replacement, replacement[1:])
-        ):
-            raise InvalidValueError('Each expression point must occur later than the previous point')
+        ticks = [point['position_in_ticks'] for point in replacement]
+        for previous, tick in zip(ticks, ticks[1:]):
+            if previous >= tick:
+                raise InvalidValueError(
+                    f'{name} point at tick {tick} must be later than the previous point at tick {previous}'
+                )
         self.pattern.project._check_capacity(curve_points=len(replacement) - len(current))
         current[:] = replacement
 

@@ -23,7 +23,7 @@ class PatternSettings:
     root_note = Setting(must_be=PitchName, write_policy=WritePolicy.PRESERVE_VALUE)
     color = Setting(must_be=IntegerRange(1, 16), label='Pattern colour', write_policy=WritePolicy.PRESERVE_VALUE)
     program_change = Setting(
-        must_be=OrNone(IntegerRangeWithExclusions(-128, 128, unsafe=(0,), reason='Program numbers start at 1')),
+        must_be=OrNone(IntegerRangeWithExclusions(-128, 128, unsafe=(0,), reason='Program change must be between 1 and 128. Got {value}')),
         label='Program change',
         write_policy=WritePolicy.CHECK_ENCODING,
     )

@@ -322,14 +322,14 @@ A MATRIX row also has a `source`, which supplies the modulation signal. `CV IN` 
 | `CC PAIR` | destination | `first_number` and `second_number`, the two controller numbers |
 | `CV IN` | destination, source | `number`, 1 for CV IN 1 and 2 for CV IN 2 |
 | `CV OUT` | destination | `number`, the output, 1 to 4 |
-| `FX` | destination | `project` (`A` or `B`), `track` (0–15), `effect_id` and `parameter_index`. Look up `parameter_index` in the [effect table](#effect-parameters). An automation lane can control an effect on another track. Preserve both fields when converting existing files. |
+| `FX` | destination | `project` (`A` or `B`), `track` (0–15), `effect_id` and `parameter_index`. Look up `parameter_index` in the [effect table](#effect-parameters). An automation lane or an instrument default can control an effect on another track. Preserve both fields when converting existing files. |
 | `LFO` | source | `lfo`, `"A"` or `"B"`, the project's LFO |
 | `POLY AFTERTOUCH` | destination, source | `key`, the key's pitch, such as `"C5"` |
 | `VOID` | destination | `number`, the one-based number of an [automation lane without a destination](https://squarp.net/hapax/manual/modeautomation/). Assign a destination to use the saved curve. |
 | `AFTERTOUCH`, `PITCHBEND`, `PC`, `VELOCITY` | destination, source | none |
 | `KEYTRACKING`, `FILL` | source | none |
 
-An FX automation lane addresses the stored track. MATRIX, ENV and LFO use their own track. ASSIGN changes the effect on the owning track but displays the value from the stored track. If those indices differ, both effects must exist and pyhapax reports a warning.
+An FX automation lane or instrument default addresses the stored track. MATRIX, ENV and LFO use their own track. ASSIGN changes the effect on the owning track but displays the value from the stored track. If those indices differ, both effects must exist and pyhapax reports a warning.
 
 The stored project identifies the slot used when saving. The Hapax updates the slot on load. Selecting B in the file cannot route modulation between projects.
 
@@ -408,13 +408,13 @@ The project contains two low-frequency oscillators, `lfo_a` and `lfo_b`. Each ca
 
 ## Validation
 
-`encode` and `upgrade` validate the input before writing. Errors identify the file, the zero-based path within the file and, for events, the track, pattern and tick position.
+`encode` and `upgrade` validate the input before writing. Errors identify the file, the zero-based path within the file and, for events, the track number, the pattern number and the tick.
 
 ```text
-hapax2json encode: notes.dat tracks.0.patterns.0.notes.1.pitch (track 1, pattern 0, position_in_ticks 48): "c3" is not a pitch; a pitch is written like "C3", "C#3" or "C10", and this one is "C3"
+hapax2json encode: notes.dat tracks.0.patterns.0.notes.1.pitch (track 2, pattern 1, tick 48): Use "C3" for the note "c3"
 ```
 
-Here, the first entry in the tracks array describes track index 1. Correct the second note's pitch to `"C3"`.
+Here, the first entry in the tracks array describes track 2. Correct the second note's pitch to `"C3"`.
 
 - **Errors** stop conversion. Examples include invalid JSON, missing or unknown fields, invalid names, incorrect types, values too large for their storage and settings the device cannot safely load or retain.
 - **Warnings** allow conversion. For example, the panel offers eight held notes, and pyhapax accepts up to 16. Settings the device ignores, such as MPE input on a POLY track, produce no warning.
@@ -533,23 +533,9 @@ The `effects` object inside `versions` groups versions by effect name, as in `"e
 
 ## Effect Automation
 
-Playback limits FX values to the range in the [effect table](#effect-parameters). Lane defaults and row values can store 0 to 65,535. For example, CHANCE LOT rows 6 and 7 both write a point at 5. For defaults and rows outside the playback range, the encoder keeps the stored value and reports the value the Hapax uses. The same applies to points that the AUTOM page can display.
+Playback limits FX values to the range in the [effect table](#effect-parameters). Lane defaults and row values can store 0 to 65,535. For example, CHANCE LOT rows 6 and 7 both write a point at 5. For defaults and rows outside the range, and for points below the range, the encoder keeps the stored value and reports the value the Hapax uses.
 
-Pressing a point above the display limit on the AUTOM page can stop the Hapax. The encoder refuses those points and suggests the equivalent playback value. For example, replace ARP RATE 127 with 10. The display limit equals the panel maximum for the parameters below, except where shown.
-
-| Effect | Parameters with a point limit |
-| --- | --- |
-| ARP | STYLE, RATE, RE-TRIG |
-| CHANCE | LOT, SYNC |
-| ECHO | RATE, VEL CURV, GATE CURV |
-| ENV | SIDECHAIN |
-| EUCLID | RATE |
-| LFO | WAVEFOR (5), RATE |
-| OUTPUT | OUTPUT, CHANNEL (16) |
-| REGISTER | RATE |
-| SCALER | SCALE, KEY, STICK |
-| SHAPER | CURVE |
-| SWING | SYNC |
+The encoder stores a point above the panel maximum as the panel maximum and reports the change. For example, the encoder stores a point of 127 on ARP RATE as 10. The Hapax plays both values alike. On the AUTOM page, pressing the pad of a point above the maximum can stop the Hapax or show a misleading name, such as ALL for a point of 16 on OUTPUT CHANNEL. hapaxOS can create such points itself: PASTE TO... copies the points of a CC lane onto ARP RATE with values up to 127.
 
 ## Effect Parameters
 

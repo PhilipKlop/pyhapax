@@ -14,7 +14,7 @@ from ...definitions.catalog import (
     rejects_unnamed_code,
 )
 from ..errors import FormatError
-from .streams import STRUCT_CODES_BY_ENCODING
+from .streams import NUMBER_LIMITS, STRUCT_CODES_BY_ENCODING
 
 
 def decode_field_value(code, field_definition, names):
@@ -33,11 +33,9 @@ def decode_field_value(code, field_definition, names):
 
 
 def encode_field_value(field_value, field_definition, names):
-    if isinstance(field_value, float) and not math.isfinite(field_value):
-        raise FormatError(
-            'invalid_value', field=field_definition.get('key'), reason='Expected a finite number'
-        )
     key = field_definition.get('key')
+    if isinstance(field_value, float) and not math.isfinite(field_value):
+        raise FormatError('not_a_number' if math.isnan(field_value) else 'too_large', field=key, value=field_value)
     if 'divisor' in field_definition or 'multiplier' in field_definition:
         if not is_number(field_value):
             raise FormatError('not_a_number', field=key, value=field_value)
@@ -45,7 +43,7 @@ def encode_field_value(field_value, field_definition, names):
             return field_value / field_definition['multiplier']
         scaled = field_value * field_definition['divisor']
         if isinstance(scaled, float) and not math.isfinite(scaled):
-            raise FormatError('invalid_value', field=key, reason='Scaled value exceeds the numeric range')
+            raise FormatError('too_large', field=key, value=field_value)
         code = round(scaled)
         if abs(code - scaled) > 1e-6:
             raise FormatError(
@@ -55,7 +53,7 @@ def encode_field_value(field_value, field_definition, names):
     if names is not None:
         code = get_stored_code(field_value, names)
         if is_stored_code(field_value) and not is_integer(code):
-            raise FormatError('invalid_value', field=key, reason='Expected an integer stored code')
+            raise FormatError('not_whole_code', field=key, value=field_value)
         if code is None and field_value is not None:
             raise FormatError('not_a_name', field=key, value=field_value, names=list_names(names))
         if code is not field_value:
@@ -94,8 +92,23 @@ def process_number(codec, field_definition, field_value):
     ):
         reject_unnamed_code(codec, refuse, code, names)
     if not codec.io.reading:
+        check_encoding_limits(struct_format, field_definition, field_value, code, names)
         codec.io.write_number(struct_format, code, field_definition)
     return value, code, names
+
+
+def check_encoding_limits(struct_format, field_definition, field_value, code, names):
+    minimum, maximum = NUMBER_LIMITS[struct_format]
+    if not is_number(code) or minimum <= code <= maximum:
+        return
+    if names is None:
+        minimum, maximum = (decode_field_value(limit, field_definition, None) for limit in (minimum, maximum))
+    raise FormatError(
+        'value_does_not_fit',
+        field=field_definition.get('key'),
+        value=field_value,
+        range={'from': minimum, 'to': maximum},
+    )
 
 
 def reject_unnamed_code(codec, refuse, code, names):

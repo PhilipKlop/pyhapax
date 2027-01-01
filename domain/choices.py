@@ -5,7 +5,8 @@ from .automation import DESTINATION_LABELS, LanePattern
 from .drums import DrumLane, Hit
 from .errors import NameLookupError
 from .events import EXPRESSION_CURVE_NAMES, Note
-from .modulation import MatrixRow, ProjectLfo
+from .modulation import MATRIX_SOURCES, MatrixRow, ProjectLfo
+from .names import describe_choices
 from .pattern_settings import PatternSettings
 from .pitch import NOTE_NAMES_BY_MIDI_NUMBER
 from .project_settings import ProjectSettings
@@ -92,17 +93,7 @@ def collect_setting_values():
             'effect.type': tuple(RELEASE['effect_parameter_defaults']),
             'effect.destination': (None, *DESTINATION_LABELS),
             'matrix.lfo': tuple(get_table('LFO_NAMES')),
-            'matrix.source': (
-                None,
-                'CC',
-                'CV IN',
-                'LFO',
-                'AFTERTOUCH',
-                'PITCHBEND',
-                'KEYTRACKING',
-                'VELOCITY',
-                'FILL',
-            ),
+            'matrix.source': (None, *MATRIX_SOURCES),
             'matrix.destination': (None,) + tuple(
                 label for label in DESTINATION_LABELS if label not in INVALID_MATRIX_DESTINATIONS
             ),
@@ -123,4 +114,4 @@ def get_setting_values(setting: str) -> tuple:
     try:
         return SETTING_VALUES[setting]
     except (KeyError, TypeError) as error:
-        raise NameLookupError(f'Unknown enumerated setting {setting!r}') from error
+        raise NameLookupError(f'Unknown setting {setting!r}. {describe_choices(setting, SETTING_VALUES)}') from error

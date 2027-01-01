@@ -14,16 +14,16 @@ def resolve_index(items, value, label):
     for index, item in enumerate(items):
         if item is value:
             return index
-    raise InvalidValueError(f'Expected a {label} from this collection or a zero-based index')
+    raise InvalidValueError(f'Expected a {label} of this project or an index from 0 to {len(items) - 1}. Got {value!r}')
 
 
 def insert_event(events, event):
     insort_right(events, event, key=get_position_in_ticks)
 
 
-def require_attached(record, records):
+def require_attached(record, records, type_name):
     if not any(item is record for item in records):
-        raise DetachedObjectError('This object no longer belongs to the project')
+        raise DetachedObjectError(f'This {type_name} no longer belongs to the project')
     return record
 
 
@@ -64,9 +64,9 @@ def remove_events(events, removed):
     events[:] = [event for event in events if id(event) not in identities]
 
 
-def remove_event(events, event):
+def remove_event(events, event, type_name):
     for index, candidate in enumerate(events):
         if candidate is event:
             del events[index]
             return
-    raise DetachedObjectError('The event does not belong to this list or was already removed')
+    raise DetachedObjectError(f'This {type_name} no longer belongs to the project')

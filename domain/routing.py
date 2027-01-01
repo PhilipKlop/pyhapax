@@ -87,7 +87,9 @@ def set_midi_input(track, port, channel=None, *, cable=None):
     inputs = track.raw['input']
     if track.type == 'MPE':
         if channel is not None:
-            raise InvalidValueError('Omit channel for MPE input. The MPE zone determines the channels')
+            raise InvalidValueError(
+                f'Track {track.number} is an MPE track. channel applies only to POLY, DRUM and AFTR tracks'
+            )
         inputs['mpe'] = source
     else:
         if isinstance(source, dict):

@@ -18,6 +18,25 @@ from pyhapax import (
 
 
 class ValidationTests(unittest.TestCase):
+    def test_missing_row_range_names_the_lane_and_the_destination(self):
+        project = Project()
+        project.tracks[0].add_effect('ARP')
+        location = {'file': 'autom.dat', 'path': ['tracks', 0, 'lanes', 0], 'numbers': {'track': 1, 'lane': 1}}
+        for destination, reason in (
+            ({'type': 'FX', 'effect_id': 5, 'track': 0, 'parameter_index': 1}, 'track 1 has no effect 5'),
+            ({'type': 'FX', 'effect_id': 1, 'track': 0, 'parameter_index': 200}, 'effect 1 on track 1 has no parameter 200'),
+            ({'type': 12}, 'destination type 12 is unknown'),
+        ):
+            with self.subTest(destination=destination), self.assertRaises(CodecError) as raised:
+                codec.hapaxformat.get_absent_value(
+                    codec.FORMAT_DEFINITION, 'lane', ['row_values'],
+                    {'destination': destination, 'track': project.tracks[0].raw, 'location': location},
+                )
+            self.assertEqual(
+                str(raised.exception),
+                f'autom.dat tracks.0.lanes.0.row_values (track 1, lane 1): {reason}. Choose a different destination',
+            )
+
     def setUp(self):
         self.project = Project.create()
         self.track = self.project.tracks[0]
@@ -237,7 +256,7 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(saved['project.dat']['content']['tracks'][0]['current_pattern'], 16)
         lane = saved['autom.dat']['content']['tracks'][0]['lanes'][0]
         self.assertEqual(lane['patterns'][16]['points'][0]['value'], 125)
-        with self.assertRaisesRegex(InvalidValueError, 'Track 1.*SNAPSHOT.*16.*select_pattern'):
+        with self.assertRaisesRegex(InvalidValueError, 'track 1 is SNAPSHOT'):
             _ = loaded.tracks[0].current_pattern
         with self.assertRaises(InvalidValueError):
             loaded.tracks[0].select_pattern(16)

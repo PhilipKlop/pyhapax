@@ -70,23 +70,25 @@ def encode_destination_parts(format_definition, destination):
                 if names is not None
                 else destination[key]
             )
-            if code is None:
+            if code is None and names is not None:
                 raise FormatError('not_a_name', field=key, value=destination[key], names=list_names(names))
             if names is None and is_integer(code):
                 code -= part.get('display_offset', 0)
             min_code, max_code = part.get('from', 0), part.get('to', (1 << part.get('width', 8)) - 1)
-            if not is_integer(code) or not min_code <= code <= max_code:
+            if not is_integer(code):
+                raise FormatError('not_whole_number', field=key, value=destination[key])
+            if not min_code <= code <= max_code:
                 display_offset = part.get('display_offset', 0)
                 raise FormatError(
                     'value_does_not_fit',
                     field=key,
                     value=destination[key],
-                    encoding='%d to %d' % (min_code + display_offset, max_code + display_offset),
+                    range={'from': min_code + display_offset, 'to': max_code + display_offset},
                 )
             data[part['byte']] |= code << part.get('shift', 0)
     for key, value in zip(DESTINATION_BYTE_KEYS, data.values()):
         if not is_integer(value) or not 0 <= value <= 255:
-            raise FormatError('value_does_not_fit', field=key, value=value, encoding='u8')
+            raise FormatError('value_does_not_fit', field=key, value=value, range={'from': 0, 'to': 255})
     return list(data.values())
 
 

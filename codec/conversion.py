@@ -53,7 +53,7 @@ def upgrade_project_versions(format_definition, project):
         try:
             upgraded_files[name] = hapaxformat.upgrade_project_file(format_definition, name, dict(entry, content=content))
         except FormatError as error:
-            if error.location or error.refusal == 'invalid_value':
+            if error.location:
                 raise InvalidValueError(format_error(error, entry)) from error
             raise
     return jsonformat.build_project_document(format_definition, upgraded_files)
@@ -102,10 +102,24 @@ def encode_project_files(project, report_warning=None):
     return _encode_entries(upgrade_json_schema(project)['files'], report_warning)
 
 
-def _iter_document_issues(entries, report_warning):
+def _iter_document_issues(entries, report_warning, corrections=None):
     files = {name: entry['content'] for name, entry in entries.items()}
     versions = entries.get('project.dat', {}).get('versions')
-    return iter_encoding_issues(FORMAT_DEFINITION, files, versions, report_warning)
+    return iter_encoding_issues(FORMAT_DEFINITION, files, versions, report_warning, corrections)
+
+
+def _apply_corrections(entries, corrections):
+    corrected = dict(entries)
+    for path, value in corrections:
+        name, _, keys = path.partition(' ')
+        if corrected[name] is entries[name]:
+            corrected[name] = dict(entries[name], content=copy.deepcopy(entries[name]['content']))
+        holder = corrected[name]['content']
+        *parents, last = keys.split('.')
+        for key in parents:
+            holder = holder[int(key) if isinstance(holder, list) else key]
+        holder[last] = value
+    return corrected
 
 
 def _encode_entry(name, entry, report_warning):
@@ -118,11 +132,12 @@ def _encode_entry(name, entry, report_warning):
 
 
 def _encode_entries(entries, report_warning=None):
-    for issue, error_type in _iter_document_issues(entries, report_warning):
+    corrections = []
+    for issue, error_type in _iter_document_issues(entries, report_warning, corrections):
         raise error_type(str(issue))
 
     encoded_files = {}
-    for name, entry in entries.items():
+    for name, entry in _apply_corrections(entries, corrections).items():
         try:
             encoded_files[name] = _encode_entry(name, entry, report_warning)
         except FormatError as error:

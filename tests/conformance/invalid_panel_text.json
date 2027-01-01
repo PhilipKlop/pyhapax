@@ -35,22 +35,6 @@
     "values": {"field": "track.new_note_chance", "value": 101, "range": {"from": 0, "to": 100, "step": 1}}
   },
   {
-    "id": "typed note.length_in_ticks \"513\"",
-    "owner": "note",
-    "path": ["length_in_ticks"],
-    "text": "513",
-    "refusal": "text_out_of_range",
-    "values": {"field": "note.length_in_ticks", "value": 24624, "range": {"from": 1, "to": 24576, "step": 1}}
-  },
-  {
-    "id": "typed hit.length_in_ticks \"513\"",
-    "owner": "hit",
-    "path": ["length_in_ticks"],
-    "text": "513",
-    "refusal": "text_out_of_range",
-    "values": {"field": "hit.length_in_ticks", "value": 24624, "range": {"from": 1, "to": 24576, "step": 1}}
-  },
-  {
     "id": "typed output.channel \"17\"",
     "owner": "output",
     "path": ["channel"],

@@ -125,8 +125,8 @@ def get_effect_definitions(format_definition, versions):
     return format_definition['releases'][release]
 
 
-def iter_encoding_issues(format_definition, files, versions=None, report_warning=None):
-    context = RecordContext(files, get_effect_definitions(format_definition, versions), report_warning)
+def iter_encoding_issues(format_definition, files, versions=None, report_warning=None, corrections=None):
+    context = RecordContext(files, get_effect_definitions(format_definition, versions), report_warning, corrections)
     for file_name, node in RECORD_TREE.items():
         if isinstance(files.get(file_name), dict):
             for issue in iter_record_issues(node, files[file_name], file_name, context):

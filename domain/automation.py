@@ -16,7 +16,7 @@ from .event_collections import (
     require_attached,
     resolve_index,
 )
-from .events import REPEATED_POINT, TimedEvent
+from .events import TimedEvent
 from .numbers import require_iterable
 from .settings import RepeatWarning, Setting
 from .timing import resolve_ticks
@@ -64,8 +64,37 @@ def resolve_effect_destination(destination, source_track, target_track):
         raise CopyError(f'Effect {effect_id} on track {target_track.number} is {target.type}, expected {source.type}')
     parameter_index = destination['parameter_index']
     if not any(parameter['index'] == parameter_index for parameter in target.raw['parameters']):
-        raise CopyError(f'Effect {effect_id} has no parameter {parameter_index}')
+        raise CopyError(f'{target.type} on track {target_track.number} has no parameter_index {parameter_index}')
     return dict(destination, track=target_track.index)
+
+
+def format_repeated_lane(lane):
+    return f'Track {lane.track.number} has more than one automation lane for {lane.name}'
+
+
+def describe_destination(destination):
+    if destination['type'] == 'CC':
+        return 'CC %d' % destination['number']
+    if destination['type'] == 'NRPN':
+        return 'NRPN %d:%d (%d-bit)' % (destination['msb'], destination['lsb'], destination['bits'])
+    return str(destination['type'])
+
+
+def get_destination_name(track, destination):
+    destination_type = destination['type']
+    if destination_type == 'FX':
+        for effect in get_effect_track(track, destination).effects:
+            if effect.raw['effect_id'] == destination['effect_id']:
+                for parameter in effect.raw['parameters']:
+                    if parameter['index'] == destination['parameter_index']:
+                        return f"{effect.type} {parameter['name'].strip()}"
+    if destination_type in ('CV IN', 'CV OUT', 'VOID'):
+        return f"{destination_type} {destination['number']}"
+    if destination_type == 'CC PAIR':
+        return f"CC PAIR {destination['first_number']}:{destination['second_number']}"
+    if destination_type == 'POLY AFTERTOUCH':
+        return f"{destination_type} {destination['key']}"
+    return describe_destination(destination)
 
 
 def copy_automation(source, target):
@@ -76,22 +105,29 @@ def copy_automation(source, target):
         return
     identify_destination = target.project._panel.identify_destination
     existing = target.track.automation_lanes
-    targets = {identify_destination(lane.raw['destination']): lane.raw for lane in existing}
-    if len(targets) != len(existing):
-        raise CopyError('The target has duplicate automation destinations')
+    targets = {}
+    for lane in existing:
+        key = identify_destination(lane.raw['destination'])
+        if key in targets:
+            raise CopyError(format_repeated_lane(lane))
+        targets[key] = lane.raw
     additions = []
     replacements = {}
     for lane in source.track.automation_lanes:
         destination = resolve_copy_destination(lane, target.track)
         key = identify_destination(destination)
         if key in replacements:
-            raise CopyError('The source has duplicate automation destinations')
+            raise CopyError(format_repeated_lane(lane))
         if key not in targets:
             targets[key] = create_lane(destination)
             additions.append(targets[key])
         replacements[key] = deepcopy(lane.raw['patterns'][source.index])
-    if len(existing) + len(additions) > MAX_LANES_PER_TRACK:
-        raise CapacityError('Copying this pattern requires more than 64 automation lanes')
+    lane_count = len(existing) + len(additions)
+    if lane_count > MAX_LANES_PER_TRACK:
+        raise CapacityError(
+            f'Track {target.track.number} exceeds the maximum of {MAX_LANES_PER_TRACK} automation lanes '
+            f'({lane_count} requested)'
+        )
     if additions:
         get_lane_list(target.track).extend(additions)
     for key, lane in targets.items():
@@ -116,9 +152,7 @@ class AutomationLane:
     _location = 'autom.dat tracks[].lanes[]'
 
     _destination = Destination(key='destination', effects_on=EffectTrack.NAMED, parameter_must_exist=True)
-    _repeated_destination = RepeatedDestinationWarning(
-        destination=_destination, consequence='Both lanes play. Panel edits by destination change the first lane.'
-    )
+    _repeated_destination = RepeatedDestinationWarning(destination=_destination)
     _default = DestinationValue(key='default', destination=_destination, role=DestinationValueRole.LANE_DEFAULT)
     _row_values = DestinationValue(
         key='row_values', destination=_destination, role=DestinationValueRole.ROW, in_list=True
@@ -138,34 +172,15 @@ class AutomationLane:
     @property
     def raw(self):
         lanes = self.track.project._data.get_lanes(self.track.index)
-        return require_attached(self._raw, lanes)
+        return require_attached(self._raw, lanes, 'automation lane')
 
     @property
     def name(self):
-        target = self.raw['destination']
-        destination_type = target['type']
-        if destination_type == 'FX':
-            for effect in get_effect_track(self.track, target).effects:
-                if effect.raw['effect_id'] == target['effect_id']:
-                    for parameter in effect.raw['parameters']:
-                        if parameter['index'] == target['parameter_index']:
-                            return f"{effect.type} {parameter['name'].strip()}"
-        if destination_type in ('CV IN', 'CV OUT', 'VOID'):
-            return f"{destination_type} {target['number']}"
-        if destination_type == 'CC PAIR':
-            return f"CC PAIR {target['first_number']}:{target['second_number']}"
-        if destination_type == 'POLY AFTERTOUCH':
-            return f"{destination_type} {target['key']}"
-        return self.destination
+        return get_destination_name(self.track, self.raw['destination'])
 
     @property
     def destination(self):
-        destination = self.raw['destination']
-        if destination['type'] == 'CC':
-            return 'CC %d' % destination['number']
-        if destination['type'] == 'NRPN':
-            return 'NRPN %d:%d (%d-bit)' % (destination['msb'], destination['lsb'], destination['bits'])
-        return str(destination['type'])
+        return describe_destination(self.raw['destination'])
 
     @property
     def row_values(self):
@@ -182,7 +197,7 @@ class AutomationLane:
             for value in require_iterable('automation pad values', values)
         ]
         if len(rows) != 8:
-            raise InvalidValueError('Supply eight automation pad values from bottom to top')
+            raise InvalidValueError(f'row_values must have 8 values, got {len(rows)}')
         self.raw['row_values'] = rows
 
     def set_destination(self, destination_type: str, **fields) -> None:
@@ -243,7 +258,7 @@ class AutomationLane:
     def _get_editable_points(self, pattern):
         settings = self._get_settings(pattern)
         if settings['locked']:
-            raise DomainError('Unlock automation before editing points')
+            raise DomainError(f'The automation of {self.name} in pattern {self._get_pattern(pattern).number} is locked')
         return settings['points']
 
     def get_points(self, pattern):
@@ -275,7 +290,7 @@ class AutomationLane:
     def remove_point(self, point):
         if not isinstance(point, AutomationPoint) or point.lane.raw is not self.raw:
             raise InvalidValueError('Expected a point from this lane')
-        remove_event(self._get_editable_points(point.pattern), point.raw)
+        remove_event(self._get_editable_points(point.pattern), point.raw, point._type_name)
         self.track.project._revision += 1
 
     def clear_points(self, pattern):
@@ -285,8 +300,12 @@ class AutomationLane:
     def copy_points(self, source, target):
         points = self._get_settings(source)['points']
         target = self._get_pattern(target)
-        if any(point['position_in_ticks'] >= target.length_in_ticks for point in points):
-            raise CopyError('Automation points extend beyond the target pattern')
+        for point in points:
+            if point['position_in_ticks'] >= target.length_in_ticks:
+                raise CopyError(
+                    f'Automation point at tick {point["position_in_ticks"]} is outside pattern {target.number} '
+                    f'({target.length_in_ticks} ticks)'
+                )
         current = self._get_editable_points(target)
         self.track.project._check_capacity(automation_points=len(points) - len(current))
         current[:] = deepcopy(points)
@@ -297,8 +316,9 @@ class AutomationPoint(TimedEvent):
     __slots__ = ('_lane',)
 
     _location = 'autom.dat tracks[].lanes[].patterns[].points[]'
+    _type_name = 'automation point'
 
-    _repeated_position = RepeatWarning(key='position_in_ticks', consequence=REPEATED_POINT)
+    _repeated_position = RepeatWarning(key='position_in_ticks', value_name='tick')
     _value = DestinationValue(key='value', destination=AutomationLane._destination, role=DestinationValueRole.POINT)
 
     @property

@@ -1,4 +1,5 @@
 from ...definitions.catalog import (
+    find_field_definition,
     find_releases_writing_versions,
     get_name_for_code,
     get_nested_entries,
@@ -18,11 +19,23 @@ from .packed_fields import (
 from .ports import process_input, process_lane_input, process_port
 from .ranges import (
     resolve_quantity,
+    use_setting_range,
     validate_storable_range,
     warn_if_outside_panel_range,
 )
 from .streams import STRUCT_CODES_BY_ENCODING, ObjectVisitor
 from .version_tags import process_effect_version, process_object_tag
+
+
+def describe_value_type(field_definition):
+    definition = field_definition or {}
+    if 'names' in definition:
+        return 'name_or_number'
+    if definition.get('encoding') in STRUCT_CODES_BY_ENCODING:
+        return 'number'
+    if definition.get('encoding') == 'text':
+        return 'text'
+    return 'list' if 'list' in definition or definition.get('encoding') == 'bytes' else 'object'
 
 
 class ProjectCodec:
@@ -77,6 +90,17 @@ class ProjectCodec:
 
     def get_current_object(self):
         return self.object_stack[-1] if self.object_stack else (None, None, None)
+
+    def describe_wrong_type(self, content):
+        object_type, object_version, _ = self.get_current_object()
+        keys = [part for part in self.path if isinstance(part, str)]
+        field_definition = find_field_definition(
+            self.format_definition, object_type, tuple(keys[-1:]), object_version
+        )
+        value = content
+        for part in self.path:
+            value = value[str(part) if isinstance(value, dict) else part]
+        return FormatError('wrong_value_type', value=value, expected=describe_value_type(field_definition))
 
     def resolve_names(self, specification):
         if specification is None:
@@ -146,7 +170,11 @@ class ProjectCodec:
                     get_nested_entries(self.format_definition, field_definition), project_object
                 )
         elif field_definition.get('encoding') == 'port' and 'key' not in field_definition:
-            process_port(self, field_definition, project_object)
+            try:
+                process_port(self, field_definition, project_object)
+            except FormatError as error:
+                use_setting_range(self, error, field_definition, project_object, project_object)
+                raise
         elif 'bits' in field_definition:
             process_bit_fields(self, field_definition, project_object)
         else:
@@ -224,7 +252,11 @@ class ProjectCodec:
         return result
 
     def process_value(self, field_definition, field_value, project_object):
-        result = self.process_unchecked_value(field_definition, field_value, project_object)
+        try:
+            result = self.process_unchecked_value(field_definition, field_value, project_object)
+        except FormatError as error:
+            use_setting_range(self, error, field_definition, field_value, project_object)
+            raise
         if (
             not self.io.reading
             and 'panel_range' in field_definition

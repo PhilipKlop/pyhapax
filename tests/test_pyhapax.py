@@ -293,12 +293,12 @@ class MigrationTests(unittest.TestCase):
     def test_upgrade_reports_unknown_routing_codes(self):
         for direction in ("input", "output"):
             with self.subTest(direction=direction):
-                track = {"output_code": 7, "output_channel": 0, "output_unused": 0}
+                track = {"number": 3, "output_code": 7, "output_channel": 0, "output_unused": 0}
                 track[direction + "_code"] = 255
                 with self.assertRaises(hapaxformat.FormatError) as error:
                     hapaxformat.upgrade_object(codec.FORMAT_DEFINITION, "track", "?", track)
                 self.assertEqual(error.exception.refusal, direction + "_code_refused")
-                self.assertIn(f"unknown {direction} code 255", codec.format_error(error.exception))
+                self.assertIn(f"track 4: unknown {direction} code 255", codec.format_error(error.exception))
 
 
 class CommandTests(unittest.TestCase):

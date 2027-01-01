@@ -4,6 +4,7 @@ from typing import Any
 
 from ..definitions import NAME_REQUIREMENTS as NAME_REQUIREMENTS
 from .errors import InvalidValueError, NameLookupError
+from .messages import format_message
 
 MIN_NAME_LENGTH = NAME_REQUIREMENTS['min_length']
 MAX_NAME_LENGTH = NAME_REQUIREMENTS['max_length']
@@ -21,8 +22,7 @@ def describe_choices(value: Any, choices: Collection[Any], render: Callable = re
         closest = find_closest_name(value, choices) if isinstance(value, str) else None
         if closest is not None:
             return f'The closest match is {render(closest)}'
-        return 'Examples of valid values include ' + ', '.join(map(render, tuple(choices)[:4]))
-    return 'Choose from ' + ', '.join(map(render, choices))
+    return format_message('all_choices', choices=', '.join(map(render, choices)))
 
 
 def find_by_name(objects, name, description):
@@ -47,7 +47,5 @@ def validate_project_folder_name(text):
             f'The project folder name {text!r} has {len(text)} characters. Use at most {MAX_NAME_LENGTH}'
         )
     if text.endswith(' '):
-        raise InvalidValueError(
-            f'Remove the trailing spaces from {text!r}. The Hapax saves the project in the folder {text.rstrip()!r}'
-        )
+        raise InvalidValueError(f'The project folder name {text!r} ends with a space')
     return text

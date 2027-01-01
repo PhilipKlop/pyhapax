@@ -19,8 +19,10 @@ def validate_schema_version(format_definition, document):
 
 
 def validate_project_files(format_definition, document):
-    if not isinstance(document.get('files'), dict) or set(document) != {'format', 'format_version', 'files'}:
-        raise FormatError('not_project_text')
+    if set(document) != {'format', 'format_version', 'files'}:
+        raise FormatError('not_project_text', keys=list(document))
+    if not isinstance(document['files'], dict):
+        raise FormatError('files_not_an_object', value=document['files'])
     unknown = [name for name in document['files'] if name not in list_project_filenames(format_definition)]
     if unknown:
         raise FormatError('unknown_files', files=unknown, known=list_project_filenames(format_definition))

@@ -17,6 +17,8 @@ from .modulation import resolve_destination
 from .numbers import validate_integer
 from .values import validate_boolean
 
+EFFECTS_PER_TRACK = 7
+
 
 def iter_modulation_routes(track):
     for effect in track.effects:
@@ -29,6 +31,10 @@ def iter_destinations(track):
     yield from track.raw['effects']['assign'].values()
     for route in iter_modulation_routes(track):
         yield route.get('destination')
+    yield from iter_destinations_on_any_track(track)
+
+
+def iter_destinations_on_any_track(track):
     for lane in track.automation_lanes:
         yield lane.raw['destination']
     for entry in track.project.raw['track_lists'][track.index]:
@@ -60,18 +66,26 @@ def remove_effect(track, effect, *, remove_references=False):
         if targets_effect(destination) and track.index in (owner.index, destination['track'])
     ]
     routes = [route for route in iter_modulation_routes(track) if targets_effect(route.get('destination'))]
-    entries = track.project.raw['track_lists'][track.index]
-    defaults = [entry for entry in entries if targets_effect(entry['destination'])]
-    if (lanes or assignments or routes or defaults) and not remove_references:
-        raise DomainError('Pass remove_references=True to delete the automation and routes targeting this effect')
+    defaults = [
+        (entries, entry)
+        for entries in track.project.raw['track_lists']
+        for entry in entries
+        if targets_effect(entry['destination']) and entry['destination']['track'] == track.index
+    ]
+    reference_count = sum(map(len, (lanes, assignments, routes, defaults)))
+    if reference_count and not remove_references:
+        raise DomainError(
+            f'{effect.type} in slot {effect.slot} is the destination of {reference_count} automation lanes, assignments, '
+            'MATRIX routes or instrument defaults. Use remove_references=True to delete the effect and these references'
+        )
     for lane in lanes:
         lane.track.remove_automation_lane(lane)
     for slots, key in assignments:
         del slots[key]
     for route in routes:
         route['destination'] = None
-    for entry in defaults:
-        entries.remove(entry)
+    for entries, entry in defaults:
+        entries[:] = [other for other in entries if other is not entry]
     del track.raw['effects']['slots'][str(effect.slot)]
 
 
@@ -92,8 +106,12 @@ def create_effect(track, effect_type, *, slot=None, source_id=None):
             raise CopyError(f'Effect slot {slot} already contains {slots[slot]["type"]}. Choose an empty slot')
     identifiers.add(source_id)
     identifier = next((number for number in range(1, 8) if number not in identifiers), None)
-    if slot is None or identifier is None:
-        raise CapacityError('No free effect slot or effect ID')
+    if slot is None:
+        raise CapacityError(
+            f'Track {track.number} exceeds the maximum of {EFFECTS_PER_TRACK} effects ({EFFECTS_PER_TRACK + 1} requested)'
+        )
+    if identifier is None:
+        raise CapacityError(f'No effect_id from 1 to {EFFECTS_PER_TRACK} is free on track {track.number}')
     parameters = [
         dict(index=index, name=name, value=default, current=default, pattern_locks={})
         for name, index, default in defaults[effect_type]
@@ -123,7 +141,7 @@ class Effect:
 
     @property
     def raw(self):
-        return require_attached(self._raw, self.track.raw['effects']['slots'].values())
+        return require_attached(self._raw, self.track.raw['effects']['slots'].values(), 'effect')
 
     @property
     def slot(self):
@@ -208,13 +226,16 @@ class Effect:
             label, separator, suffix = value.rpartition(' [')
             if separator and suffix.endswith(']') and len(suffix) <= 6 and suffix[:-1].isdecimal():
                 number = validate_integer(f'{self.type} {name}', int(suffix[:-1]), minimum, maximum)
-                if self._format_label(offset, number) != label:
-                    raise InvalidValueError(f'{name} label does not match stored value {number}')
+                expected_label = self._format_label(offset, number)
+                if expected_label != label:
+                    raise InvalidValueError(
+                        f'{self.type} {name} {value} does not match. The label of {number} is {expected_label}'
+                    )
                 return number
             try:
                 value = self.track.project._panel.parse_parameter(self.type, offset, value)
             except (ValueError, IndexError, KeyError, OverflowError) as error:
-                raise InvalidValueError(f'Unknown {self.type} {name} value {value!r}. Use a panel label or an integer from {minimum} to {maximum}') from error
+                raise InvalidValueError(f'Unknown {self.type} {name} value {value!r}. Use the name the Hapax shows or an integer from {minimum} to {maximum}') from error
         return validate_integer(f'{self.type} {name}', value, minimum, maximum)
 
     def parse_parameter_value(self, name: str, value: str) -> int:
@@ -252,7 +273,7 @@ class Effect:
 
     def set_destination(self, destination_type: str | None, **fields) -> None:
         if self.type not in ('LFO', 'ENV'):
-            raise InvalidValueError('Only LFO and ENV have effect destinations')
+            raise InvalidValueError(f'{self.type} has no destination. Only LFO and ENV have a destination')
         destination = resolve_destination(self.track, destination_type, fields)
         self.raw['destination'] = destination
 
@@ -283,7 +304,7 @@ class Effect:
         try:
             return self.track.project._panel.format_parameter(self.type, offset, value)
         except ValueError as error:
-            raise InvalidValueError(f'Cannot format {self.type} {self.parameter_names[offset]}') from error
+            raise InvalidValueError(f'{self.type} {self.parameter_names[offset]} {value} has no name on the Hapax') from error
 
     def format_parameter_value(self, name: str, value: int, *, panel_only: bool = False) -> str:
         offset, _ = self._find_parameter(name)

@@ -1,6 +1,11 @@
 from ...definitions.catalog import (
     calculate_pads_per_sixteenth_note,
+    get_latest_firmware_release,
+    get_nested_entries,
+    get_type_entries,
     is_integer,
+    is_number,
+    iter_nested_entries,
 )
 from ..errors import FormatError
 from .fields import (
@@ -13,6 +18,7 @@ from .fields import (
     is_in_range,
     resolve_destination_effect,
     resolve_field_range,
+    resolve_shown_range,
 )
 
 
@@ -42,7 +48,7 @@ def resolve_quantity(codec, name, firmware_release, holder):
         return (
             pattern['length_in_sixteenth_notes']
             * codec.format_definition['files']['units']['ticks_per_sixteenth_note']
-            if pattern
+            if pattern and is_integer(pattern['length_in_sixteenth_notes'])
             else None
         )
     if name == 'note_length_in_ticks':
@@ -64,18 +70,11 @@ def resolve_quantity(codec, name, firmware_release, holder):
             ),
             None,
         )
-        if track is None:
+        pattern = None if track is None else find_track_pattern(track)
+        if pattern is None:
             return None
-        pattern = next(
-            (
-                pattern_entry
-                for pattern_entry in track['patterns']
-                if pattern_entry.get('number') == track.get('current_pattern')
-            ),
-            None,
-        )
         pads = calculate_pads_per_sixteenth_note(track['step_resolution'])
-        if pattern is None or pads is None:
+        if pads is None or not is_integer(pattern.get('length_in_sixteenth_notes')):
             return None
         return -(-pattern['length_in_sixteenth_notes'] * pads // 16)
     if name in (
@@ -122,15 +121,17 @@ def find_current_pattern(enclosing_objects):
         ),
         None,
     )
-    if track is None:
-        return None
+    pattern = None if track is None else find_track_pattern(track)
+    return pattern if pattern is not None and 'length_in_sixteenth_notes' in pattern else None
+
+
+def find_track_pattern(track):
+    patterns = track['patterns'] if isinstance(track['patterns'], list) else []
     return next(
         (
-            pattern_entry
-            for pattern_entry in track['patterns']
-            if isinstance(pattern_entry, dict)
-            and pattern_entry.get('number') == track['current_pattern']
-            and 'length_in_sixteenth_notes' in pattern_entry
+            pattern
+            for pattern in patterns
+            if isinstance(pattern, dict) and pattern.get('number') == track.get('current_pattern')
         ),
         None,
     )
@@ -192,7 +193,7 @@ def validate_storable_range(codec, field_definition, field_value, holder):
         'out_of_range',
         field=field_definition.get('key', codec.path[-1]),
         value=field_value,
-        range=resolve_field_range(
+        range=resolve_shown_range(
             get_storable_range(field_definition, codec.compatible_releases[-1]), context
         ),
     )
@@ -221,12 +222,28 @@ def warn_if_outside_panel_range(codec, field_definition, field_value, holder):
         or not is_value_active(codec, field_definition, holder)
     ):
         return
+    context = create_range_context(codec, field_definition, holder, firmware_release, get_panel_range)
+    if not is_in_range(panel_range, field_value, context):
+        limit = resolve_field_range(panel_range, context)
+        if isinstance(limit, dict) and limit.get('to') == 'note_length_in_ticks':
+            return
+        warning = dict(
+            path=list(codec.path), value=field_value, range=resolve_shown_range(panel_range, context)
+        )
+        if 'by_destination' in panel_range:
+            destination = context.resolve_quantity('destination')
+            if isinstance(destination, dict):
+                warning['destination_type'] = destination.get('type')
+        codec.warnings.append(warning)
+
+
+def create_range_context(codec, field_definition, holder, firmware_release, get_range):
     names_entry = (
         field_definition.get('optional')
         if isinstance(field_definition.get('optional'), dict)
         else field_definition
     )
-    context = RangeContext(
+    return RangeContext(
         codec.format_definition,
         firmware_release,
         names_entry,
@@ -235,19 +252,99 @@ def warn_if_outside_panel_range(codec, field_definition, field_value, holder):
         list(codec.object_stack),
         codec.list_indices[-1] if codec.list_indices else None,
         lambda quantity_name: codec.resolve_quantity(quantity_name, firmware_release, holder),
-        get_panel_range,
+        get_range,
     )
-    if not is_in_range(panel_range, field_value, context):
-        limit = resolve_field_range(panel_range, context)
-        if isinstance(limit, dict) and limit.get('to') == 'note_length_in_ticks':
-            return
-        warning = dict(path=list(codec.path), value=field_value, range=limit)
-        if 'by_destination' in panel_range:
-            destination = context.resolve_quantity('destination')
-            if isinstance(destination, dict):
-                warning['destination_type'] = destination.get('type')
-        if isinstance(limit, dict) and limit.get('to') == 'length_in_ticks':
-            maximum = context.resolve_quantity(limit['to'])
-            if maximum is not None:
-                warning['range'] = dict(limit, to=maximum)
-        codec.warnings.append(warning)
+
+
+CONVERSION_KEYS = ('divisor', 'multiplier', 'display_offset', 'names')
+
+
+def use_setting_range(codec, error, field_definition, field_value, holder):
+    if error.has_setting_range:
+        return
+    setting_range = find_setting_range(codec, error.values['field'], field_definition, field_value, holder)
+    if setting_range is not None:
+        error.values['range'] = setting_range
+    error.has_setting_range = setting_range is not None or 'key' in field_definition
+
+
+def find_setting_range(codec, field, field_definition, field_value, holder):
+    firmware_release = (codec.compatible_releases or [get_latest_firmware_release(codec.format_definition)])[-1]
+    definition = find_ranged_definition(codec, field_definition, firmware_release)
+    if definition is None:
+        return None
+    panel_range, kept_range = (
+        find_shown_range(codec, field, definition, field_value, holder, firmware_release, range_name)
+        for range_name in SHOWN_RANGES
+    )
+    return kept_range if is_wider_range(kept_range, panel_range) else panel_range
+
+
+SHOWN_RANGES = {'panel_range': get_panel_range, 'storable_range': get_storable_range}
+
+
+def find_shown_range(codec, field, definition, field_value, holder, firmware_release, range_name):
+    field_range = SHOWN_RANGES[range_name](definition, firmware_release) or {}
+    if 'by_type' in field_range:
+        field_range = field_range['by_type'].get(str(field_value['type']), {}).get(field)
+    elif ('port' in field_range or 'cable' in field_range) and field != definition.get('key'):
+        field_range = field_range.get(field)
+    elif field == definition.get('flag_list', {}).get('key', ''):
+        field_range = definition['flag_list'].get(range_name)
+    if not field_range:
+        return None
+    context = create_range_context(codec, definition, holder, firmware_release, SHOWN_RANGES[range_name])
+    shown = resolve_shown_range(field_range, context)
+    if isinstance(shown, dict) and 'parts' in shown:
+        shown = shown['parts'][0]
+    return shown if is_complete_range(shown) else None
+
+
+def is_wider_range(kept_range, panel_range):
+    if kept_range is None or panel_range is None:
+        return False
+    panel_values = panel_range.get('values', [])
+    if 'from' in kept_range:
+        return 'from' in panel_range or all(map(is_number, panel_values))
+    added = [value for value in kept_range['values'] if value not in panel_values]
+    return (
+        'from' not in panel_range
+        and all(value in kept_range['values'] for value in panel_values)
+        and all(isinstance(value, str) for value in added)
+    )
+
+
+def is_complete_range(shown):
+    if not isinstance(shown, dict):
+        return False
+    if 'from' in shown or 'to' in shown:
+        return is_number(shown.get('from')) and is_number(shown.get('to'))
+    return bool(shown.get('values'))
+
+
+def find_ranged_definition(codec, field_definition, firmware_release):
+    if get_panel_range(field_definition, firmware_release):
+        return field_definition
+    object_type = codec.get_current_object()[0]
+    if object_type is None or 'key' not in field_definition:
+        return None
+    return next(
+        (
+            latest
+            for latest in iter_all_fields(
+                codec.format_definition, get_type_entries(codec.format_definition, object_type)
+            )
+            if get_panel_range(latest, firmware_release)
+            and all(latest.get(name) == field_definition.get(name) for name in ('key', *CONVERSION_KEYS))
+        ),
+        None,
+    )
+
+
+def iter_all_fields(format_definition, entries):
+    for entry in iter_nested_entries(entries):
+        yield entry
+        yield from iter_all_fields(format_definition, entry.get('each', []))
+        for inner in (entry, entry.get('list'), entry.get('optional')):
+            if isinstance(inner, dict) and ('struct' in inner or 'fields' in inner):
+                yield from iter_all_fields(format_definition, get_nested_entries(format_definition, inner))

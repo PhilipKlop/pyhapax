@@ -74,7 +74,7 @@ class DeviceRuleTests(unittest.TestCase):
         document = self.project.to_dict()
         settings = document['files']['project.dat']['content']
         del settings['tracks'][0]['effects']['slots']['1']
-        with self.assertRaisesRegex(InvalidValueError, 'missing effect'):
+        with self.assertRaisesRegex(InvalidValueError, 'has no such effect'):
             codec.encode_project_files(document)
         loaded = Project.from_dict(document)
         self.assertEqual(
@@ -89,9 +89,21 @@ class DeviceRuleTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory) / 'BAD FX'
-            with self.assertRaisesRegex(InvalidValueError, 'missing effect'):
+            with self.assertRaisesRegex(InvalidValueError, 'has no such effect'):
                 loaded.save(folder)
             self.assertFalse(folder.exists())
+
+    def test_instrument_default_takes_the_effect_of_another_track(self):
+        other = self.project.tracks[4]
+        lfo = other.add_effect('LFO')
+        self.track.add_effect('ARP')
+        self.track.set_instrument_default('FX', 18, effect=lfo, parameter='RATE')
+        with self.assertRaises(InvalidValueError):
+            self.track.set_instrument_default('FX', 19, effect=lfo, parameter='RATE')
+        saved = Project.from_dict(self.project.to_dict()).tracks[0].instrument_defaults
+        self.assertEqual([(entry['destination']['track'], entry['value']) for entry in saved], [(4, 18)])
+        other.remove_effect(lfo, remove_references=True)
+        self.assertEqual(self.track.instrument_defaults, [])
 
     def test_lane_references_use_track_numbers_and_allow_standalone_conversion(self):
         track = self.project.tracks[5]
@@ -104,14 +116,14 @@ class DeviceRuleTests(unittest.TestCase):
         self.assertEqual(lane_data['destination']['project'], 'B')
         self.assertEqual(lane_data['destination']['track'], 5)
         lane_data['destination']['track'] = 1
-        with self.assertRaisesRegex(InvalidValueError, 'missing effect 1 on track 1'):
+        with self.assertRaisesRegex(InvalidValueError, 'refers to effect 1 but track 2 has no such effect'):
             codec.encode_project_files(document)
         lane_data['destination'].update(track=5, effect_id=7)
-        with self.assertRaisesRegex(InvalidValueError, 'missing effect 7 on track 5'):
+        with self.assertRaisesRegex(InvalidValueError, 'refers to effect 7 but track 6 has no such effect'):
             codec.encode_project_files(document)
         warnings = []
         codec.encode_project_file('autom.dat', document['files']['autom.dat'], warnings.append)
-        self.assertTrue(any('needs project.dat' in warning for warning in warnings))
+        self.assertTrue(any('project.dat is missing' in warning for warning in warnings))
 
     def test_matrix_sources_and_destinations(self):
         row = self.track.matrix_rows[0]
@@ -132,7 +144,7 @@ class DeviceRuleTests(unittest.TestCase):
             with self.assertRaisesRegex(InvalidValueError, 'rows.0.destination.type'):
                 self.project.encode_project_files()
         row.raw['destination'] = dict(type='FX', byte_4=160, byte_5=1)
-        with self.assertRaisesRegex(InvalidValueError, 'missing effect 5'):
+        with self.assertRaisesRegex(InvalidValueError, 'refers to effect 5 but track 1 has no such effect'):
             self.project.encode_project_files()
 
     def test_parameter_order_and_indices(self):
@@ -287,7 +299,7 @@ class DeviceRuleTests(unittest.TestCase):
         point = lane.add_point(0, position_in_ticks=0, value='1/16')
         self.assertEqual(point.value, 7)
         with self.assertRaises(InvalidValueError):
-            point.value = 11
+            point.value = 65536
         lane.raw['destination']['project'] = 'B'
         document = self.project.to_dict()
         self.assertEqual(
@@ -311,16 +323,16 @@ class DeviceRuleTests(unittest.TestCase):
         lane = self.track.add_cc_automation_lane(74)
         point = lane.add_point(0, position_in_ticks=0, value=127)
         arp = self.project.tracks[1].add_effect('ARP')
-        with self.assertRaises(InvalidValueError):
-            lane.set_destination('FX', effect=arp, parameter='RATE')
-        self.assertEqual(lane.name, 'CC 74')
-        point.value = 10
-        lane.set_destination('FX', effect=arp, parameter='RATE')
-        self.assertEqual(lane.name, 'ARP RATE')
+        lane.default = 70
         other = Project.create().tracks[1].add_effect('ARP')
         with self.assertRaises(InvalidValueError):
             lane.set_destination('FX', effect=other, parameter='RATE')
-        point.raw['value'] = 11
+        self.assertEqual(lane.name, 'CC 74')
+        lane.default = None
+        lane.set_destination('FX', effect=arp, parameter='RATE')
+        self.assertEqual(lane.name, 'ARP RATE')
+        self.assertEqual(point.value, 127)
+        point.raw['value'] = 65536
         with self.assertRaisesRegex(InvalidValueError, 'points.0.value'):
             self.project.encode_project_files()
 
@@ -343,7 +355,7 @@ class DeviceRuleTests(unittest.TestCase):
         self.project.tracks[1].add_effect('ARP')
         warnings = []
         self.project.encode_project_files(warnings.append)
-        self.assertTrue(any('displays track 1 but changes track 0' in text for text in warnings))
+        self.assertTrue(any('track must be 0, got 1' in text for text in warnings))
 
     def test_automation_ranges_in_both_interfaces(self):
         for target, fields, maximum in (
@@ -378,7 +390,7 @@ class DeviceRuleTests(unittest.TestCase):
         warnings = []
         expected = codec.encode_project_files(document, warnings.append)
         self.assertEqual(len(warnings), 1)
-        self.assertTrue(any('sends velocity 127' in text for text in warnings))
+        self.assertTrue(any('exceeds the maximum of 127' in text for text in warnings))
         actual = []
         self.assertEqual(self.project.encode_project_files(actual.append), expected)
         self.assertEqual(warnings, actual)
@@ -406,7 +418,7 @@ class DeviceRuleTests(unittest.TestCase):
         self.track.elasticity = 655.35
         warnings = []
         self.project.encode_project_files(warnings.append)
-        self.assertTrue(any('plays at 200%' in message for message in warnings), warnings)
+        self.assertTrue(any('exceeds the maximum of 200%' in message for message in warnings), warnings)
         self.assertEqual(self.track.elasticity, 655.35)
 
     def test_snapshot_and_hidden_event(self):
@@ -471,7 +483,7 @@ class DeviceRuleTests(unittest.TestCase):
         warnings = []
         encoded = self.project.encode_project_files(warnings.append)
         self.assertEqual(len(warnings), 1)
-        self.assertIn('tick 384', warnings[0])
+        self.assertIn('exceeds the pattern length of 384 ticks', warnings[0])
         saved = codec.decode_project_file('project.dat', encoded['project.dat'])
         self.assertEqual(saved['content']['tracks'][0]['patterns'][0]['loop_end_in_ticks'], 768)
         pattern.length_in_sixteenth_notes = 1
@@ -525,63 +537,60 @@ class DeviceRuleTests(unittest.TestCase):
         with self.assertRaises(InvalidValueError):
             note.length_in_ticks = 65536
 
-    def test_automation_point_display_limits(self):
+    def test_effect_automation_points_are_stored_within_the_panel_range(self):
         for effect_name, limits in (
-            ('ARP', {'STYLE': 29, 'RATE': 10, 'RE-TRIG': 13}),
-            ('CHANCE', {'LOT': 5, 'SYNC': 5}),
-            ('ECHO', {'RATE': 43, 'VEL CURV': 3, 'GATE CURV': 3}),
-            ('ENV', {'SIDECHAIN': 128}),
-            ('EUCLID', {'RATE': 10}),
-            ('LFO', {'WAVEFOR': 5, 'RATE': 18}),
-            ('OUTPUT', {'OUTPUT': 10, 'CHANNEL': 16}),
-            ('REGISTER', {'RATE': 11}),
-            ('SCALER', {'SCALE': 66, 'KEY': 11, 'STICK': 2}),
-            ('SHAPER', {'CURVE': 1}),
-            ('SWING', {'SYNC': 8}),
+            ('ARP', {'STYLE': 29, 'RATE': 10, 'GATE': 200}),
+            ('CHANCE', {'LOT': 5}),
+            ('LFO', {'WAVEFOR': 4, 'RATE': 18}),
+            ('OUTPUT', {'OUTPUT': 10, 'CHANNEL': 15, 'CABLE': 15}),
         ):
-            project = Project.create()
-            effect = project.tracks[0].add_effect(effect_name)
             for parameter, maximum in limits.items():
-                with self.subTest(effect=effect_name, parameter=parameter):
-                    lane = effect.add_automation_lane(parameter)
-                    point = lane.add_point(0, position_in_ticks=0, value=maximum)
-                    with self.assertRaisesRegex(InvalidValueError, 'Store .*pad'):
-                        point.value = maximum + 1
-                    self.assertEqual(point.value, maximum)
-            project.encode_project_files()
+                project = Project.create()
+                lane = project.tracks[0].add_effect(effect_name).add_automation_lane(parameter)
+                point = lane.add_point(0, position_in_ticks=0, value=maximum)
+                warnings = []
+                expected = project.encode_project_files(warnings.append)
+                self.assertEqual(warnings, [])
+                for value in (maximum + 1, 65535):
+                    with self.subTest(effect=effect_name, parameter=parameter, value=value):
+                        point.value = value
+                        warnings.clear()
+                        self.assertEqual(project.encode_project_files(warnings.append), expected)
+                        self.assertEqual(warnings, [
+                            f'autom.dat tracks.0.lanes.0.patterns.0.points.0.value: {effect_name} {parameter} {value} '
+                            f'exceeds the maximum of {maximum} and has been converted to {maximum}'
+                        ])
+                        self.assertEqual(point.value, value)
+                        self.assertEqual(project.validate(), ())
 
-    def test_repair_unsafe_automation_point_after_import(self):
+    def test_imported_automation_points_are_stored_within_the_panel_range(self):
         lane = self.track.add_effect('ARP').add_automation_lane('RATE')
         lane.add_point(0, position_in_ticks=0, value=10)
+        expected = self.project.encode_project_files()
         document = self.project.to_dict()
         stored = document['files']['autom.dat']['content']['tracks'][0]['lanes'][0]
         stored['patterns'][0]['points'][0]['value'] = 127
         imported = Project.from_dict(document)
-        for encode in (lambda: codec.encode_project_files(document), imported.encode_project_files):
-            with self.assertRaisesRegex(
-                InvalidValueError, 'points.0.value ARP RATE 127 plays as 10. Store 10'
-            ):
-                encode()
-        point = imported.tracks[0].automation_lanes[0].get_points(0)[0]
-        self.assertEqual(point.value, 127)
-        point.value = 10
-        self.assertEqual(imported.encode_project_files(), self.project.encode_project_files())
+        for encode in (lambda report: codec.encode_project_files(document, report), imported.encode_project_files):
+            warnings = []
+            self.assertEqual(encode(warnings.append), expected)
+            self.assertEqual(len(warnings), 1)
+            self.assertIn('ARP RATE 127 exceeds the maximum of 10 and has been converted to 10', warnings[0])
+        self.assertEqual(stored['patterns'][0]['points'][0]['value'], 127)
+        self.assertEqual(imported.to_dict(), self.project.to_dict())
 
-    def test_effect_lane_defaults_rows_and_numeric_points_keep_stored_values(self):
+    def test_effect_lane_defaults_and_rows_keep_stored_values(self):
         lane = self.track.add_effect('CHANCE').add_automation_lane('LOT')
         lane.default = 65535
         lane.row_values = range(8)
-        gate = self.track.add_effect('ARP').add_automation_lane('GATE')
-        gate.add_point(0, position_in_ticks=0, value=65535)
         warnings = []
         encoded = self.project.encode_project_files(warnings.append)
-        self.assertEqual(len(warnings), 4, warnings)
-        self.assertTrue(all('plays as' in message for message in warnings))
+        self.assertEqual(len(warnings), 3, warnings)
+        self.assertTrue(all('is outside the range' in message for message in warnings))
         document = self.project.to_dict()
-        lanes = document['files']['autom.dat']['content']['tracks'][0]['lanes']
-        self.assertEqual(lanes[0]['default'], 65535)
-        self.assertEqual(lanes[0]['row_values'], list(range(8)))
-        self.assertEqual(lanes[1]['patterns'][0]['points'][0]['value'], 65535)
+        stored = document['files']['autom.dat']['content']['tracks'][0]['lanes'][0]
+        self.assertEqual(stored['default'], 65535)
+        self.assertEqual(stored['row_values'], list(range(8)))
         actual = []
         self.assertEqual(codec.encode_project_files(document, actual.append), encoded)
         self.assertEqual(actual, warnings)
@@ -596,13 +605,13 @@ class DeviceRuleTests(unittest.TestCase):
             self.assertEqual(event.length_in_ticks, 65535)
             warnings = []
             self.project.encode_project_files(warnings.append)
-            limit = 'one loop' if index < 2 else 'one pattern'
-            self.assertTrue(any(limit in warning for warning in warnings), warnings)
+            maximum = ': 65535 exceeds the maximum of 24576 ticks'
+            self.assertTrue(any(maximum in warning for warning in warnings), warnings)
             if index < 2:
                 event.length_in_ticks = 0
                 warnings.clear()
                 self.project.encode_project_files(warnings.append)
-                self.assertTrue(any('milliseconds' in warning for warning in warnings))
+                self.assertTrue(any(': 0 is below the minimum of 1 tick' in warning for warning in warnings))
             else:
                 with self.assertRaises(InvalidValueError):
                     event.length_in_ticks = 0
@@ -611,7 +620,7 @@ class DeviceRuleTests(unittest.TestCase):
                 event.raw['length_in_ticks'] = 0
                 warnings.clear()
                 self.assertTrue(self.project.validate(warnings.append))
-                self.assertTrue(any('until STOP' in warning for warning in warnings))
+                self.assertTrue(any(': 0 is below the minimum of 1 tick' in warning for warning in warnings))
                 with self.assertRaisesRegex(InvalidValueError, 'length_in_ticks'):
                     self.project.encode_project_files()
                 event.length_in_ticks = 1

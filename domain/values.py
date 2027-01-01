@@ -12,6 +12,7 @@ from ..definitions.catalog import (
     read_stored_number,
 )
 from .errors import InvalidValueError
+from .messages import format_message
 from .names import describe_choices
 from .numbers import is_integer, is_number, validate_integer
 from .timing import convert_units
@@ -27,11 +28,11 @@ class ValueRule(Protocol[ValueType]):
 
 
 def format_range_fault(minimum: int, maximum: int, value: Any) -> str:
-    return f'must be between {minimum} and {maximum}, got {value}'
+    return format_message('outside_range', minimum=minimum, maximum=maximum, value=value)
 
 
 def format_boolean_fault(value: bool) -> str:
-    return f'must be a number, got {value}'
+    return format_message('boolean_for_number', value=value)
 
 
 def find_boolean_fault(value: Any) -> str | None:
@@ -99,7 +100,7 @@ class IntegerRangeWithExclusions:
     def accept(self, label: str, value: Any) -> int:
         validate_integer(label, value, self.minimum, self.maximum)
         if value in self.unsafe:
-            raise InvalidValueError(self.reason.format(value=value))
+            raise InvalidValueError(format_message('unsafe_value', reason=self.reason.format(value=value)))
         return value
 
     def find_fault(self, label: str, value: Any) -> str | None:
@@ -133,11 +134,14 @@ class FixedPoint:
             parts = convert_units(value, self.parts_per_unit, self.parts_name)
             return validate_integer(label, parts, self.minimum, self.maximum) / self.parts_per_unit
         except InvalidValueError:
-            minimum = self.minimum / self.parts_per_unit
-            maximum = self.maximum / self.parts_per_unit
+            minimum, maximum, increment = (
+                f'{parts / self.parts_per_unit:g}' for parts in (self.minimum, self.maximum, 1)
+            )
             raise InvalidValueError(
-                f'{label} must be between {minimum:g}% and {maximum:g}% '
-                f'in increments of {1 / self.parts_per_unit:g}%. Got {value!r}'
+                format_message(
+                    'outside_percent_range',
+                    label=label, minimum=minimum, maximum=maximum, increment=increment, value=repr(value),
+                )
             ) from None
 
     def find_fault(self, label: str, value: Any) -> str | None:
@@ -165,7 +169,9 @@ class NamedChoice:
     def find_fault(self, label: str, value: Any) -> str | None:
         if value is None or isinstance(value, str) or self.has_named_value(value):
             return None
-        return f'has unknown code {read_stored_number(value)!r}. {describe_choices(value, self.choices)}'
+        return format_message(
+            'unknown_code', value=repr(read_stored_number(value)), choices=describe_choices(value, self.choices)
+        )
 
 
 @dataclass(frozen=True)
@@ -173,7 +179,9 @@ class RequiredNamedChoice(NamedChoice):
     def find_fault(self, label: str, value: Any) -> str | None:
         if self.has_named_value(value):
             return None
-        return f'must be one of {", ".join(self.choices)}, got {read_stored_number(value)!r}'
+        return format_message(
+            'outside_choices', choices=', '.join(self.choices), value=repr(read_stored_number(value))
+        )
 
 
 @dataclass(frozen=True)
@@ -196,7 +204,9 @@ class IntegerOrNamedChoice:
         if is_integer(code) and 0 <= code < len(self.choices):
             return None
         larger = ' or '.join(map(str, list_names(names)))
-        return f'must be 0 to {self.count - 1}, {larger}, got {read_stored_number(value)!r}'
+        return format_message(
+            'outside_range_and_choices', maximum=self.count - 1, choices=larger, value=repr(read_stored_number(value))
+        )
 
 
 @dataclass(frozen=True)
@@ -247,7 +257,7 @@ class Switch:
 
     def find_fault(self, label: str, value: Any) -> str | None:
         if is_integer(value) and value > self.maximum:
-            return f'cannot use {value}. Choose true or false'
+            return format_message('unsafe_switch', value=value)
         return None
 
 
@@ -258,7 +268,7 @@ class Latin1Text:
             raise InvalidValueError(f'{label} must be text. Got {value!r}')
         for index, character in enumerate(value):
             if character == '\x00':
-                raise InvalidValueError(f'Remove the zero byte at index {index} from {label}')
+                raise InvalidValueError(f'{label} contains a zero byte at index {index}')
             if ord(character) > 255:
                 raise InvalidValueError(f'{label} contains {character!r} at index {index}. Use a Latin-1 character')
         return value
@@ -272,7 +282,7 @@ class Float32Percent:
     def accept(self, label: str, value: Any) -> float:
         largest = float.fromhex('0x1.fffffep+127') * 100
         if not is_number(value) or not -largest <= value <= largest:
-            raise InvalidValueError(f'{label} must be a finite percentage between {-largest:g} and {largest:g}. Got {value!r}')
+            raise InvalidValueError(f'{label} must be a finite number. Got {value!r}')
         return float(value)
 
     def find_fault(self, label: str, value: Any) -> str | None:
